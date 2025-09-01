@@ -1,10 +1,11 @@
 
 import { Typography } from '@mui/material';
+import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 
 export function TelaLotes() {
 
   return (
-    <Typography>Teste Lotes</Typography>
+    <TelaLayoutBase titulo={'LOTES'} subtitulo={'/ENTRADAS'}></TelaLayoutBase>
   )
 }
 

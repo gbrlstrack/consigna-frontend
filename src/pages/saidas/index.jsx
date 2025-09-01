@@ -1,10 +1,11 @@
 
 import { Typography } from '@mui/material';
+import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 
 export function TelaSaidas() {
 
   return (
-    <Typography>Teste Saidas</Typography>
+    <TelaLayoutBase titulo={'SAÍDAS'} subtitulo={'/PEÇAS'}></TelaLayoutBase>
   )
 }
 

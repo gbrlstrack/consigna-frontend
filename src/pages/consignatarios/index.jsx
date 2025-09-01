@@ -1,10 +1,11 @@
 
 import { Typography } from '@mui/material';
+import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 
 export function TelaConsignatarios() {
 
   return (
-    <Typography>Teste Consignatarios</Typography>
+    <TelaLayoutBase titulo={'CONSIGNATÁRIOS'} subtitulo={'/FORNECEDORES'}></TelaLayoutBase>
   )
 }
 

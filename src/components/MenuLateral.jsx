@@ -61,7 +61,7 @@ export function MenuLateral( {children}) {
             </Box>
         </Drawer>
 
-         <Box height={'100vh'} marginLeft={MenorSm ? 0 : tema.spacing(29)}>
+         <Box height={'100vh'} marginLeft={MenorSm ? 0 : tema.spacing(34)}>
             { children }
          </Box>
         </>   
