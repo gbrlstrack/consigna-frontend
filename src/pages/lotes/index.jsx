@@ -5,7 +5,9 @@ import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 export function TelaLotes() {
 
   return (
-    <TelaLayoutBase titulo={'LOTES'} subtitulo={'/ENTRADAS'}></TelaLayoutBase>
+    <TelaLayoutBase titulo={'LOTES'} subtitulo={'/ENTRADAS'}>
+      
+    </TelaLayoutBase>
   )
 }
 

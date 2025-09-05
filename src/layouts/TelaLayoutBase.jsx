@@ -13,7 +13,7 @@ export const TelaLayoutBase = ( { children, titulo, subtitulo }) => {
                 </Typography>
             </Box>
 
-            <Box> 
+            <Box marginTop={'5vh'}> 
                 {children}
             </Box>
         </Box>

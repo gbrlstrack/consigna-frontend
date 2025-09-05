@@ -35,19 +35,19 @@ export function MenuLateral( {children}) {
                 <Box flex={'1'}>
                     <List component={'nav'}>
 
-                        <MenuItem label={'Consignatarios'} icone={<PersonAddIcon></PersonAddIcon>} para='/consignatarios'
+                        <MenuItem label={'Consignatários'} icone={<PersonAddIcon></PersonAddIcon>} para='/consignatarios'
                         onClick={MenorSm ? togleDrawerAberto : undefined}></MenuItem>
 
                         <MenuItem label={'Lotes'} icone={<InventoryIcon></InventoryIcon>} para='/lotes'
                         onClick={MenorSm ? togleDrawerAberto : undefined}></MenuItem>
 
-                        <MenuItem label={'Saidas'} icone={<ExitToAppIcon></ExitToAppIcon>} para='/saidas'
+                        <MenuItem label={'Saídas'} icone={<ExitToAppIcon></ExitToAppIcon>} para='/saidas'
                         onClick={MenorSm ? togleDrawerAberto : undefined}></MenuItem>
 
-                        <MenuItem label={'Usuario'} icone={<AccountCircleIcon></AccountCircleIcon>} para='/usuarios'
+                        <MenuItem label={'Usuário'} icone={<AccountCircleIcon></AccountCircleIcon>} para='/usuarios'
                         onClick={MenorSm ? togleDrawerAberto : undefined}></MenuItem>
 
-                        <MenuItem label={'Relatorios'} icone={<DescriptionIcon></DescriptionIcon>} para='/relatorios'
+                        <MenuItem label={'Relatórios'} icone={<DescriptionIcon></DescriptionIcon>} para='/relatorios'
                         onClick={MenorSm ? togleDrawerAberto : undefined}></MenuItem>
 
                     </List>

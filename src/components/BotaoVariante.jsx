@@ -29,7 +29,7 @@ export const BotaoVariante = styled(Button)(({ variacaoBotao, theme }) => {
         fontWeight: 'bold',
         color:theme.palette.corTextoLateral
       },
-    },
+    }, 
   };
 
   return colorStyles[variacaoBotao];
