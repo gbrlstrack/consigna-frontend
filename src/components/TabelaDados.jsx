@@ -20,7 +20,7 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar 
             <TableHead>
 
               <TableRow sx={{'& .MuiTableCell-head': {backgroundColor: tema.palette.corPrimaria, 
-                color: tema.palette.corLateral, fontWeight: 'bold'}}}>
+                color: tema.palette.corLateral, fontWeight: 'bold', padding:'8px'}}}>
 
                 <TableCell style={{ minWidth: 120}}></TableCell>  
 
@@ -38,7 +38,7 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar 
 
               {linhas.map((linha) => (
 
-                <TableRow hover tabIndex={-1} key={linha.id}>
+                <TableRow hover tabIndex={-1} key={linha.id} sx={{'& .MuiTableCell-body': { padding: '8px' }}}>
                   
                   <TableCell align="center">
 

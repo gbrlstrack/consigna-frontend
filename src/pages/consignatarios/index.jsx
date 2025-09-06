@@ -10,8 +10,8 @@ export function TelaConsignatarios() {
 
   const testeNomeColuna = [
     { key: 'name', label: 'NOME', minWidth: 250 },
-    { key: 'cnpj', label: 'CNPJ / CPF', minWidth: 170 },
-    { key: 'phone', label: 'TELEFONE', minWidth: 150 },
+    { key: 'cnpj', label: 'CNPJ / CPF', minWidth: 175 },
+    { key: 'phone', label: 'TELEFONE', minWidth: 170 },
     { key: 'email', label: 'E-MAIL', minWidth: 220 },
     { key: 'city', label: 'CIDADE', minWidth: 150 },
     { key: 'teste', label: 'TESTE', minWidth: 150},
