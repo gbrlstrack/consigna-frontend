@@ -10,9 +10,9 @@ const MenorSm = useMediaQuery(tema.breakpoints.down('sm'));
     <TextField value={value} onChange={onChange} placeholder={placeholder} size={"small"} variant={"outlined"}
       sx={{
         width: MenorSm ? "85%" : "50%",
-        borderRadius: "25px",
+        borderRadius: "15px",
         "& .MuiOutlinedInput-root": {
-          borderRadius: "25px",
+          borderRadius: "15px",
           "& fieldset": {
             borderColor: "black",
           },
