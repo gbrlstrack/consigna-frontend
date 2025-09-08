@@ -1,12 +1,17 @@
-
-import { Box, Typography } from '@mui/material';
+import { useState } from "react";
+import { Box } from '@mui/material';
 import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 import { BarraPesquisa } from '../../components/BarraPesquisa';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
+import NovoConsignatarioDrawer from "../../components/NovoConsignatarioDrawer";
 
 export function TelaConsignatarios() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  // --- Estado real dos consignatários ---
+  const [consignatarios, setConsignatarios] = useState([ { id: 1, name: 'TESTE DA SILVA LTDA', cnpj: 'XX.XXX.XXX/0001-XX', phone: '(99) 99999-9999', email: 'contato@testedasilva.com.br', city: 'São Paulo', teste: 'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A. COM NOME MUITO GRANDE', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, ]);
 
   const testeNomeColuna = [
     { key: 'name', label: 'NOME', minWidth: 250 },
@@ -16,15 +21,21 @@ export function TelaConsignatarios() {
     { key: 'city', label: 'CIDADE', minWidth: 150 },
   ];
 
-  const testeConsignatarios = [
-    { id: 1, name: 'TESTE DA SILVA LTDA', cnpj: 'XX.XXX.XXX/0001-XX', phone: '(99) 99999-9999', email: 'contato@testedasilva.com.br', city: 'São Paulo'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A. COM NOME MUITO GRANDE', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
-  ];
+  // --- Função para adicionar consignatário ---
+  const adicionarConsignatario = (novo) => {
+    const id = consignatarios.length > 0 ? consignatarios[consignatarios.length - 1].id + 1 : 1;
+
+    const consignatarioParaTabela = {
+      id,
+      name: novo.nome,
+      cnpj: novo.cpf_cnpj,
+      phone: novo.telefone,
+      email: novo.email,
+      city: ''
+    };
+
+    setConsignatarios(prev => [...prev, consignatarioParaTabela]);
+  };
 
   const testeEditar = (supplier) => {
     console.log('Editando:', supplier);
@@ -39,18 +50,34 @@ export function TelaConsignatarios() {
   return (
     <TelaLayoutBase titulo={'CONSIGNATÁRIOS'} subtitulo={'/FORNECEDORES'}>
       <Box display={'flex'} flexDirection={'column'} gap={'4vh'}>
+        <BarraPesquisa placeholder={'Pesquisar por consignatario...'} />
+        
+        {/* Botão que abre o Drawer */}
+        <BotaoVariante
+          variacaoBotao='botaoPadrao'
+          startIcon={<AddCircleOutlineIcon />}
+          sx={{ width:'120px' }}
+          onClick={() => setDrawerOpen(true)}
+        >
+          NOVO
+        </BotaoVariante>
 
-        <BarraPesquisa placeholder={'Pesquisar por consignatario...'} ></BarraPesquisa>
-
-        <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon/>}
-        sx={{width:'120px'}}>NOVO</BotaoVariante>
+        {/* Drawer */}
+        <NovoConsignatarioDrawer
+          open={drawerOpen}
+          onClose={() => setDrawerOpen(false)}
+          onSave={adicionarConsignatario}
+        />
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={testeNomeColuna} linhas={testeConsignatarios} 
-        onEditar={testeEditar} onDeletar={testeDeletar}></TabelaDados>
+        <TabelaDados
+          colunas={testeNomeColuna}
+          linhas={consignatarios}
+          onEditar={testeEditar}
+          onDeletar={testeDeletar}
+        />
       </Box>
     </TelaLayoutBase>
-  )
+  );
 }
-

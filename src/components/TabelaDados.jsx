@@ -1,11 +1,9 @@
-
 import React from 'react';
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, IconButton, Box, useTheme} from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { BotaoVariante } from './BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-
 
 export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar }) {
 
@@ -80,4 +78,3 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar 
       </Paper>
   );
 }
-
