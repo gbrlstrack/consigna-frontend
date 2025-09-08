@@ -10,8 +10,7 @@ import NovoConsignatarioDrawer from "../../components/NovoConsignatarioDrawer";
 export function TelaConsignatarios() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // --- Estado real dos consignatários ---
-  const [consignatarios, setConsignatarios] = useState([ { id: 1, name: 'TESTE DA SILVA LTDA', cnpj: 'XX.XXX.XXX/0001-XX', phone: '(99) 99999-9999', email: 'contato@testedasilva.com.br', city: 'São Paulo', teste: 'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, { id: 2, name: 'FORNECEDOR EXEMPLO S.A. COM NOME MUITO GRANDE', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'}, ]);
+  const [consignatarios, setConsignatarios] = useState([]);
 
   const testeNomeColuna = [
     { key: 'name', label: 'NOME', minWidth: 250 },
