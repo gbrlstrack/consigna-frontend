@@ -7,8 +7,9 @@ import {
   ToggleButton,
   ToggleButtonGroup,
   Button,
-  useMediaQuery
+  useMediaQuery, useTheme,
 } from "@mui/material";
+import { BotaoVariante } from "./BotaoVariante";
 
 export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
   // Estados dos campos
@@ -17,6 +18,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
   const [cpf_cnpj, setCpfCnpj] = useState('');
   const [telefone, setTelefone] = useState('');
   const [email, setEmail] = useState('');
+  const tema = useTheme();
 
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
@@ -58,7 +60,6 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           height: '1024px',
           display: 'flex',
           flexDirection: 'column',
-          fontFamily: "Poppins, sans-serif",
         }}
       >
         {/* Conteúdo rolável */}
@@ -73,7 +74,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           }}
         >
           <Typography
-            sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: "#755501" }}
+            sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}
           >
             NOVO CONSIGNATÁRIO
           </Typography>
@@ -104,11 +105,12 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: "#000000" }}>
             Pessoa física ou jurídica?
           </Typography>
+
           <ToggleButtonGroup
             value={tipoPessoa}
             exclusive
             onChange={handleTipoPessoa}
-            sx={{ display: 'flex', gap: 2 }}
+            sx={{ display: 'flex', flexDirection:'row', gap: '4vh' }}
           >
             <ToggleButton
               value="fisica"
@@ -217,21 +219,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
             Salvar
           </Button>
 
-          <Button
-            sx={{
-              width: '147px',
-              height: '45px',
-              fontSize: isSmallScreen ? '20px' : '24px',
-              backgroundColor: "#FFFFFF",
-              color: "#FF0000",
-              border: "2px solid #FF0000",
-              '&:hover': { backgroundColor: "#FFE5E5" }
-            }}
-            variant="outlined"
-            onClick={() => { resetForm(); onClose(); }}
-          >
-            Cancelar
-          </Button>
+          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}>Cancelar</BotaoVariante>
         </Box>
       </Box>
     </Drawer>

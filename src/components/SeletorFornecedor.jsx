@@ -7,19 +7,19 @@ export const SeletorFornecedor = ({ fornecedores, value, onChange }) => {
 
   return (
     <Autocomplete
-      options={fornecedores} 
+      options={fornecedores}
       value={value}
       onChange={(event, newValue) => onChange(newValue)}
-      getOptionLabel={(option) => option.nome || ""} 
+      getOptionLabel={(option) => option?.nome || ""}
       renderInput={(params) => (
         <TextField
           {...params}
-          placeholder="Selecione um fornecedor..."
+          placeholder="Selecione um consignatário..."
           variant="outlined"
           size="small"
           sx={{
             width: MenorSm ? "80%" : "50%",
-            backgroundColor: 'white',
+            backgroundColor: "white",
             "& .MuiOutlinedInput-root": {
               "& fieldset": {
                 borderColor: tema.palette.corPrimaria,
@@ -32,13 +32,15 @@ export const SeletorFornecedor = ({ fornecedores, value, onChange }) => {
               },
             },
           }}
-          InputProps={{
-            ...params.InputProps,
-            startAdornment: (
-              <InputAdornment position="start">
-                <SearchIcon sx={{ color: "black" }} />
-              </InputAdornment>
-            ),
+          slotProps={{
+            input: {
+              ...params.InputProps, 
+              startAdornment: (
+                <InputAdornment position="start">
+                  <SearchIcon sx={{ color: "black" }} />
+                </InputAdornment>
+              ),
+            },
           }}
         />
       )}

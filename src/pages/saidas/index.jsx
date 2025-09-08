@@ -5,9 +5,21 @@ import { BarraPesquisa } from '../../components/BarraPesquisa';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
-
+import { SeletorTipoSaida } from '../../components/SeletorTipoSaida';
+import { useState, useEffect } from "react";
 
 export function TelaSaidas() {
+
+  const [tipos, setTipos] = useState([]);
+  const [tipoSelecionado, setTipoSelecionado] = useState(null);
+  let valorTotal = 5;
+
+  useEffect(() => {
+      setTipos([
+      { id: 1, nome: "Venda" },
+      { id: 2, nome: "Retorno" },
+      ]);
+  }, []);
 
   const NomeColunasSaidas = [
     { key: 'descricao', label: 'DESCRICAO', minWidth: 200 },
@@ -29,6 +41,7 @@ export function TelaSaidas() {
 
   return (
     <TelaLayoutBase titulo={'SAÍDAS'} subtitulo={'/PEÇAS'}>
+
       <Box display={'flex'} flexDirection={'column'} gap={'2vh'}>
 
         <Typography variant='h6' color='corTextoPrimario'>Peças Disponíveis</Typography>
@@ -39,8 +52,21 @@ export function TelaSaidas() {
 
       </Box>
 
-      <Box marginBlockStart={'15px'}>
-        
+      <Box marginBlockStart={'15px'} display={'flex'} flexDirection={'column'} gap={'2vh'}>
+        <Typography variant='h6' color='corTextoPrimario'>Registro da Saída</Typography>
+
+        <TabelaDados onDeletar={testeAdicionar} colunas={NomeColunasSaidas} linhas={dadosSaidas}></TabelaDados>
+
+        <Box display={'flex'} flexDirection={'row'} marginBlockEnd={'20px'} justifyContent="space-between">
+            <Typography variant='h6' marginBlockStart={'auto'}>Valor Total: R${valorTotal}</Typography>
+            
+
+            <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>
+                <SeletorTipoSaida tipo={tipos} value={tipoSelecionado} onChange={setTipoSelecionado}></SeletorTipoSaida>
+                <BotaoVariante variacaoBotao='botaoCancelar' sx={{width: '100px'}}>LIMPAR</BotaoVariante>
+                <BotaoVariante variacaoBotao='botaoSalvar' sx={{width: '100px'}}>SALVAR</BotaoVariante>     
+            </Box>
+        </Box>
       </Box>
       
     </TelaLayoutBase>
