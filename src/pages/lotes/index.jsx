@@ -5,8 +5,11 @@ import { BarraPesquisa } from '../../components/BarraPesquisa';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
+import { useNavigate } from "react-router-dom";
 
 export function TelaLotes() {
+
+  const navegacao = useNavigate();
 
   const NomeColunasLotes = [
     { key: 'nLote', label: 'N° LOTE', minWidth: 60 },
@@ -34,6 +37,10 @@ export function TelaLotes() {
     alert(`Deletar Lote: ${supplier.nLote}`);
   };
 
+  const navegarNovoLote = () => {
+    navegacao('/novo-lote');
+  }
+
   return (
     <TelaLayoutBase titulo={'LOTES'} subtitulo={'/ENTRADAS'}>
       <Box display={'flex'} flexDirection={'column'} gap={'4vh'}>
@@ -41,7 +48,7 @@ export function TelaLotes() {
         <BarraPesquisa placeholder={'Pesquisar por Lotes...'} ></BarraPesquisa>
 
         <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon/>}
-        sx={{width:'120px'}}>NOVO</BotaoVariante>
+        sx={{width:'120px'}} onClick={navegarNovoLote}>NOVO</BotaoVariante>
       </Box>
 
       <Box marginBlockStart={'15px'}>

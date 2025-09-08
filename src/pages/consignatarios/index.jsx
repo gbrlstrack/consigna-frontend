@@ -14,17 +14,16 @@ export function TelaConsignatarios() {
     { key: 'phone', label: 'TELEFONE', minWidth: 170 },
     { key: 'email', label: 'E-MAIL', minWidth: 220 },
     { key: 'city', label: 'CIDADE', minWidth: 150 },
-    { key: 'teste', label: 'TESTE', minWidth: 150},
   ];
 
   const testeConsignatarios = [
-    { id: 1, name: 'TESTE DA SILVA LTDA', cnpj: 'XX.XXX.XXX/0001-XX', phone: '(99) 99999-9999', email: 'contato@testedasilva.com.br', city: 'São Paulo', teste: 'teste'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'},
-    { id: 2, name: 'FORNECEDOR EXEMPLO S.A. COM NOME MUITO GRANDE', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro', teste:'teste'},
+    { id: 1, name: 'TESTE DA SILVA LTDA', cnpj: 'XX.XXX.XXX/0001-XX', phone: '(99) 99999-9999', email: 'contato@testedasilva.com.br', city: 'São Paulo'},
+    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
+    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
+    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
+    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
+    { id: 2, name: 'FORNECEDOR EXEMPLO S.A.', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
+    { id: 2, name: 'FORNECEDOR EXEMPLO S.A. COM NOME MUITO GRANDE', cnpj: 'YY.YYY.YYY/0001-YY', phone: '(88) 88888-8888', email: 'compras@exemplo.com', city: 'Rio de Janeiro'},
   ];
 
   const testeEditar = (supplier) => {

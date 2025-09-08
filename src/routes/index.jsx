@@ -5,6 +5,7 @@ import { TelaLotes } from '../pages/lotes/index.jsx';
 import { TelaSaidas } from '../pages/saidas/index.jsx';
 import { TelaUsuarios } from '../pages/usuarios/index.jsx';
 import { TelaRelatorios } from '../pages/relatorios/index.jsx';
+import { TelaNovoLote } from '../pages/novo-lote/index.jsx';
 
 export const RotasApp = () => {
     return (
@@ -15,6 +16,7 @@ export const RotasApp = () => {
             <Route path="/saidas" element={<TelaSaidas />} />
             <Route path="/usuarios" element={<TelaUsuarios />} />
             <Route path="/relatorios" element={<TelaRelatorios />} />
+            <Route path="/novo-lote" element={<TelaNovoLote />} />
             <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
     );
