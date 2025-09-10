@@ -22,10 +22,10 @@ export function TelaSaidas() {
   }, []);
 
   const NomeColunasSaidas = [
-    { key: 'descricao', label: 'DESCRICAO', minWidth: 200 },
+    { key: 'descricao', label: 'DESCRIÇÃO', minWidth: 200 },
     { key: 'valor', label: 'VALOR', minWidth: 60 },
     { key: 'quantidade', label: 'QTD', minWidth: 60 },
-    { key: 'codigo', label: 'CODIGO', minWidth: 120 },
+    { key: 'codigo', label: 'CÓDIGO', minWidth: 120 },
     { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
     { key: 'lote', label: 'LOTE', minWidth: 60 },
   ];
@@ -48,14 +48,16 @@ export function TelaSaidas() {
       
         <BarraPesquisa placeholder={'Pesquisar por Peças...'} ></BarraPesquisa>
 
-        <TabelaDados onAdicionar={testeAdicionar} colunas={NomeColunasSaidas} linhas={dadosSaidas}></TabelaDados>
+        <TabelaDados onAdicionar={testeAdicionar} colunas={NomeColunasSaidas} linhas={dadosSaidas}
+        mensagemVazia={'Sem dados de peças'}></TabelaDados>
 
       </Box>
 
       <Box marginBlockStart={'15px'} display={'flex'} flexDirection={'column'} gap={'2vh'}>
         <Typography variant='h6' color='corTextoPrimario'>Registro da Saída</Typography>
 
-        <TabelaDados onDeletar={testeAdicionar} colunas={NomeColunasSaidas} linhas={dadosSaidas}></TabelaDados>
+        <TabelaDados onDeletar={testeAdicionar} colunas={NomeColunasSaidas} linhas={dadosSaidas}
+        mensagemVazia={'Nenhuma peça adicionada'}></TabelaDados>
 
         <Box display={'flex'} flexDirection={'row'} marginBlockEnd={'20px'} justifyContent="space-between">
             <Typography variant='h6' marginBlockStart={'auto'}>Valor Total: R${valorTotal}</Typography>
@@ -63,8 +65,8 @@ export function TelaSaidas() {
 
             <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>
                 <SeletorTipoSaida tipo={tipos} value={tipoSelecionado} onChange={setTipoSelecionado}></SeletorTipoSaida>
+                <BotaoVariante variacaoBotao='botaoSalvar' sx={{width: '100px'}}>SALVAR</BotaoVariante>
                 <BotaoVariante variacaoBotao='botaoCancelar' sx={{width: '100px'}}>LIMPAR</BotaoVariante>
-                <BotaoVariante variacaoBotao='botaoSalvar' sx={{width: '100px'}}>SALVAR</BotaoVariante>     
             </Box>
         </Box>
       </Box>

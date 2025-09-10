@@ -20,11 +20,6 @@ export function TelaLotes() {
   ];
 
   const testeLotes = [
-    { id: 1, nLote: '001', consignatario: 'Fazenda Boa Esperança', status: 'Ativo', dataEntrada: '2025-09-01' },
-    { id: 1, nLote: '002', consignatario: 'Agropecuária São João', status: 'Pendente', dataEntrada: '2025-08-28' },
-    { id: 1, nLote: '003', consignatario: 'Sitio Santa Maria', status: 'Finalizado', dataEntrada: '2025-08-20' },
-    { id: 1, nLote: '004', consignatario: 'Cooperativa Verde Vale', status: 'Ativo', dataEntrada: '2025-09-03' },
-    { id: 1, nLote: '005', consignatario: 'Agro Rural Brasil', status: 'Cancelado', dataEntrada: '2025-07-15' },
   ] ;
 
   const testeEditar = (supplier) => {
@@ -53,7 +48,7 @@ export function TelaLotes() {
 
       <Box marginBlockStart={'15px'}>
         <TabelaDados colunas={NomeColunasLotes} linhas={testeLotes} 
-        onEditar={testeEditar} onDeletar={testeDeletar}></TabelaDados>
+        onEditar={testeEditar} onDeletar={testeDeletar} mensagemVazia={'Sem dados de lotes'}></TabelaDados>
       </Box>
     </TelaLayoutBase>
   )

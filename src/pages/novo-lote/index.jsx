@@ -17,11 +17,7 @@ export function TelaNovoLote() {
     let quantidadePeças = 5;
 
     useEffect(() => {
-        setFornecedores([
-        { id: 1, nome: "Fornecedor A" },
-        { id: 2, nome: "Fornecedor B" },
-        { id: 3, nome: "Fornecedor C" },
-        ]);
+        setFornecedores([]);
     }, []);
 
     const NomeColunasNovoLote = [
@@ -77,7 +73,7 @@ export function TelaNovoLote() {
 
                 <Box>
                     <TabelaDados colunas={NomeColunasNovoLote} linhas={testeConsignatarios}
-                    onEditar={testeEditar} onDeletar={testeDeletar}></TabelaDados>
+                    onEditar={testeEditar} onDeletar={testeDeletar} mensagemVazia={'Sem peças cadastradas'}></TabelaDados>
                 </Box>
 
                 <Box display={'flex'} flexDirection={'row'} marginBlockEnd={'20px'} justifyContent="space-between">

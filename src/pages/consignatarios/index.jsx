@@ -13,24 +13,21 @@ export function TelaConsignatarios() {
   const [consignatarios, setConsignatarios] = useState([]);
 
   const testeNomeColuna = [
-    { key: 'name', label: 'NOME', minWidth: 250 },
-    { key: 'cnpj', label: 'CNPJ / CPF', minWidth: 175 },
-    { key: 'phone', label: 'TELEFONE', minWidth: 170 },
+    { key: 'nome', label: 'NOME', minWidth: 250 },
+    { key: 'documento', label: 'CNPJ / CPF', minWidth: 175 },
+    { key: 'telefone', label: 'TELEFONE', minWidth: 170 },
     { key: 'email', label: 'E-MAIL', minWidth: 220 },
-    { key: 'city', label: 'CIDADE', minWidth: 150 },
   ];
 
-  // --- Função para adicionar consignatário ---
   const adicionarConsignatario = (novo) => {
     const id = consignatarios.length > 0 ? consignatarios[consignatarios.length - 1].id + 1 : 1;
 
     const consignatarioParaTabela = {
       id,
-      name: novo.nome,
-      cnpj: novo.cpf_cnpj,
-      phone: novo.telefone,
+      nome: novo.nome,
+      documento: novo.cpf_cnpj,
+      telefone: novo.telefone,
       email: novo.email,
-      city: ''
     };
 
     setConsignatarios(prev => [...prev, consignatarioParaTabela]);
@@ -51,32 +48,17 @@ export function TelaConsignatarios() {
       <Box display={'flex'} flexDirection={'column'} gap={'4vh'}>
         <BarraPesquisa placeholder={'Pesquisar por consignatario...'} />
         
-        {/* Botão que abre o Drawer */}
-        <BotaoVariante
-          variacaoBotao='botaoPadrao'
-          startIcon={<AddCircleOutlineIcon />}
-          sx={{ width:'120px' }}
-          onClick={() => setDrawerOpen(true)}
-        >
-          NOVO
-        </BotaoVariante>
+        <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />} sx={{ width:'120px' }} 
+        onClick={() => setDrawerOpen(true)}> NOVO </BotaoVariante>
 
-        {/* Drawer */}
-        <NovoConsignatarioDrawer
-          open={drawerOpen}
-          onClose={() => setDrawerOpen(false)}
-          onSave={adicionarConsignatario}
-        />
+        <NovoConsignatarioDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} onSave={adicionarConsignatario}/>
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados
-          colunas={testeNomeColuna}
-          linhas={consignatarios}
-          onEditar={testeEditar}
-          onDeletar={testeDeletar}
-        />
+        <TabelaDados colunas={testeNomeColuna} linhas={consignatarios} onEditar={testeEditar} 
+        onDeletar={testeDeletar} mensagemVazia={'Sem dados de consignatários'}/>
       </Box>
+
     </TelaLayoutBase>
   );
 }
