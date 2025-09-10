@@ -7,12 +7,14 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import { SeletorTipoSaida } from '../../components/SeletorTipoSaida';
 import { useState, useEffect } from "react";
+import { TabelaPecasSaidas } from '../../components/TabelaPecasSaidas';
 
 export function TelaSaidas() {
 
   const [tipos, setTipos] = useState([]);
   const [tipoSelecionado, setTipoSelecionado] = useState(null);
-  let valorTotal = 5;
+  const [pesquisa, setPesquisa] = useState("");
+  
 
   useEffect(() => {
       setTipos([
@@ -21,7 +23,7 @@ export function TelaSaidas() {
       ]);
   }, []);
 
-  const NomeColunasSaidas = [
+  const nomeColunasSaidas = [
     { key: 'descricao', label: 'DESCRIÇÃO', minWidth: 200 },
     { key: 'valor', label: 'VALOR', minWidth: 60 },
     { key: 'quantidade', label: 'QTD', minWidth: 60 },
@@ -30,14 +32,58 @@ export function TelaSaidas() {
     { key: 'lote', label: 'LOTE', minWidth: 60 },
   ];
 
-  const dadosSaidas = [
-    
+  const pecasDisponiveis = [
+    {id: 1, descricao: 'Camiseta padrao', valor:35.00, quantidade: 3, repasse: 30.00, lote:5},
+    {id: 2, descricao: 'Sapato padrao', valor:80.00, quantidade: 2, repasse: 60.00, lote:5}
   ]
 
-  const testeAdicionar = (supplier) => {
-    console.log('Editando:', supplier);
-    alert(`Editar Lote: ${supplier.name}`);
+  const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
+
+  const valorTotal = pecasAdicionadas.reduce(
+    (total, p) => total + p.quantidade * p.valor, 
+    0
+  );
+
+  const valorTotalFormatado = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  }).format(valorTotal);
+
+  const pecasDisponiveisFiltradas = pecasDisponiveis.filter(p =>
+    nomeColunasSaidas.some(col =>
+    String(p[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
+    )
+  );
+
+  const adicionarPeca = (peca) => {
+    setPecasAdicionadas(prev => {
+      const existe = prev.find(p => p.id === peca.id);
+      if (existe) {
+        return prev.map(p =>
+          p.id === peca.id ? { ...p, quantidade: p.quantidade + 1 } : p
+        );
+      }
+      return [...prev, { ...peca, quantidade: 1 }];
+    });
   };
+
+  const removerPeca = (peca) => {
+    setPecasAdicionadas(prev => prev.filter(p => p.id !== peca.id));
+  };
+
+  const alterarValor = (peca, novoValor) => {
+    setPecasAdicionadas(prev =>
+      prev.map(p => p.id === peca.id ? { ...p, valor: novoValor } : p)
+    );
+  };
+
+  const alterarQtd = (peca, novaQtd) => {
+    const qtd = isNaN(novaQtd) || novaQtd < 1 ? 1 : novaQtd;
+    setPecasAdicionadas(prev =>
+      prev.map(p => p.id === peca.id ? { ...p, quantidade: qtd } : p)
+    );
+  };
+
 
   return (
     <TelaLayoutBase titulo={'SAÍDAS'} subtitulo={'/PEÇAS'}>
@@ -46,9 +92,10 @@ export function TelaSaidas() {
 
         <Typography variant='h6' color='corTextoPrimario'>Peças Disponíveis</Typography>
       
-        <BarraPesquisa placeholder={'Pesquisar por Peças...'} ></BarraPesquisa>
+        <BarraPesquisa placeholder={'Pesquisar por Peças...'} value={pesquisa}
+          onChange={(e) => setPesquisa(e.target.value)}></BarraPesquisa>
 
-        <TabelaDados onAdicionar={testeAdicionar} colunas={NomeColunasSaidas} linhas={dadosSaidas}
+        <TabelaDados onAdicionar={adicionarPeca} colunas={nomeColunasSaidas} linhas={pecasDisponiveisFiltradas}
         mensagemVazia={'Sem dados de peças'}></TabelaDados>
 
       </Box>
@@ -56,11 +103,11 @@ export function TelaSaidas() {
       <Box marginBlockStart={'15px'} display={'flex'} flexDirection={'column'} gap={'2vh'}>
         <Typography variant='h6' color='corTextoPrimario'>Registro da Saída</Typography>
 
-        <TabelaDados onDeletar={testeAdicionar} colunas={NomeColunasSaidas} linhas={dadosSaidas}
-        mensagemVazia={'Nenhuma peça adicionada'}></TabelaDados>
+        <TabelaPecasSaidas onAlterarQtd={alterarQtd} onDeletar={removerPeca} colunas={nomeColunasSaidas} 
+        linhas={pecasAdicionadas} mensagemVazia={'Nenhuma peça adicionada'} onAlterarValor={alterarValor}/>
 
         <Box display={'flex'} flexDirection={'row'} marginBlockEnd={'20px'} justifyContent="space-between">
-            <Typography variant='h6' marginBlockStart={'auto'}>Valor Total: R${valorTotal}</Typography>
+            <Typography variant='h6' marginBlockStart={'auto'}>Valor Total: {valorTotalFormatado}</Typography>
             
 
             <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>

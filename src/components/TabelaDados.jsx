@@ -59,7 +59,7 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar,
                       <BotaoVariante
                         variacaoBotao="botaoPadrao"
                         startIcon={<AddCircleOutlineIcon />}
-                        sx={{ width: '50px' }}
+                        sx={{ width: '100px', height: '30px' }}
                         onClick={() => onAdicionar(linha)}
                       >
                         ADD
