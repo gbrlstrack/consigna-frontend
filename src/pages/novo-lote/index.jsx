@@ -9,16 +9,22 @@ import { TabelaDados } from '../../components/TabelaDados';
 import { SeletorFornecedor } from '../../components/SeletorFornecedor';
 import { useState, useEffect } from "react";
 import { InputVariante } from '../../components/InputVariante';
+import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 
 export function TelaNovoLote() {  
 
     const [fornecedores, setFornecedores] = useState([]);
     const [fornecedorSelecionado, setFornecedorSelecionado] = useState(null);
-    let quantidadePeças = 5;
+    const [openConfirm, setOpenConfirm] = useState(false);
+    const [pecasCadastradas, setPecasCadastradas] = useState([]);
 
     useEffect(() => {
         setFornecedores([]);
     }, []);
+
+    const quantidadePecas = pecasCadastradas.reduce(
+        (total, peca) => total + (peca.quantidade ?? 1), 0
+    );
 
     const NomeColunasNovoLote = [
         { key: 'descricao', label: 'DESCRICAO', minWidth: 200 },
@@ -27,7 +33,6 @@ export function TelaNovoLote() {
         { key: 'codigo', label: 'CODIGO', minWidth: 120 },
         { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
     ];
-
 
     const testeEditar = (supplier) => {
         console.log('Editando:', supplier);
@@ -39,8 +44,11 @@ export function TelaNovoLote() {
         alert(`Deletar fornecedor: ${supplier.name}`);
     };
 
-    const testeConsignatarios = [
-    ];
+    const limparPecas = () => {
+        setPecasCadastradas([]);
+        setFornecedorSelecionado(null); 
+        setOpenConfirm(false);
+    };
 
     return (
         <TelaLayoutBase titulo={'NOVO LOTE'} subtitulo={'/cadastro de peças'}>
@@ -72,20 +80,25 @@ export function TelaNovoLote() {
                 <Typography variant='h6' marginTop={'10px'}>PEÇAS DO LOTES</Typography>
 
                 <Box>
-                    <TabelaDados colunas={NomeColunasNovoLote} linhas={testeConsignatarios}
+                    <TabelaDados colunas={NomeColunasNovoLote}
                     onEditar={testeEditar} onDeletar={testeDeletar} mensagemVazia={'Sem peças cadastradas'}></TabelaDados>
                 </Box>
 
                 <Box display={'flex'} flexDirection={'row'} marginBlockEnd={'20px'} justifyContent="space-between">
-                    <Typography variant='h7' marginBlockStart={'auto'}>Quantidade de peças: {quantidadePeças}</Typography>
+                    <Typography variant='h6' marginBlockStart={'auto'}>Quantidade de peças: {quantidadePecas}</Typography>
 
                     <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>
-                        <BotaoVariante variacaoBotao='botaoCancelar' sx={{width: '100px'}}>LIMPAR</BotaoVariante>
+                        <BotaoVariante variacaoBotao='botaoCancelar' sx={{width: '100px'}} 
+                        onClick={()=>setOpenConfirm(true)}>LIMPAR</BotaoVariante>
+
                         <BotaoVariante variacaoBotao='botaoSalvar' sx={{width: '100px'}}>SALVAR</BotaoVariante>     
                     </Box>
                 </Box>
 
             </Box>
+
+            <ModalConfirmacao open={openConfirm} onClose={() => setOpenConfirm(false)} onConfirm={limparPecas}
+                    titulo="Confirmar Limpeza" mensagem="Limpar peças já cadastradas?"></ModalConfirmacao>
 
         </TelaLayoutBase>
     )

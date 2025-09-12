@@ -8,13 +8,15 @@ import { TabelaDados } from '../../components/TabelaDados';
 import { SeletorTipoSaida } from '../../components/SeletorTipoSaida';
 import { useState, useEffect } from "react";
 import { TabelaPecasSaidas } from '../../components/TabelaPecasSaidas';
+import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 
 export function TelaSaidas() {
 
   const [tipos, setTipos] = useState([]);
   const [tipoSelecionado, setTipoSelecionado] = useState(null);
   const [pesquisa, setPesquisa] = useState("");
-  
+  const [openConfirm, setOpenConfirm] = useState(false);
+  const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
 
   useEffect(() => {
       setTipos([
@@ -37,11 +39,8 @@ export function TelaSaidas() {
     {id: 2, descricao: 'Sapato padrao', valor:80.00, quantidade: 2, repasse: 60.00, lote:5}
   ]
 
-  const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
-
   const valorTotal = pecasAdicionadas.reduce(
-    (total, p) => total + p.quantidade * p.valor, 
-    0
+    (total, p) => total + p.quantidade * p.valor, 0
   );
 
   const valorTotalFormatado = new Intl.NumberFormat('pt-BR', {
@@ -69,6 +68,12 @@ export function TelaSaidas() {
 
   const removerPeca = (peca) => {
     setPecasAdicionadas(prev => prev.filter(p => p.id !== peca.id));
+  };
+
+  const limparPecas = () => {
+    setPecasAdicionadas([]);
+    setTipoSelecionado(null); 
+    setOpenConfirm(false);
   };
 
   const alterarValor = (peca, novoValor) => {
@@ -111,12 +116,20 @@ export function TelaSaidas() {
             
 
             <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>
+
                 <SeletorTipoSaida tipo={tipos} value={tipoSelecionado} onChange={setTipoSelecionado}></SeletorTipoSaida>
+
                 <BotaoVariante variacaoBotao='botaoSalvar' sx={{width: '100px'}}>SALVAR</BotaoVariante>
-                <BotaoVariante variacaoBotao='botaoCancelar' sx={{width: '100px'}}>LIMPAR</BotaoVariante>
+
+                <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => setOpenConfirm(true)} 
+                sx={{width: '100px'}}>LIMPAR</BotaoVariante>
+
             </Box>
         </Box>
       </Box>
+
+      <ModalConfirmacao open={openConfirm} onClose={() => setOpenConfirm(false)} onConfirm={limparPecas}
+        titulo="Confirmar Limpeza" mensagem="Limpar peças adicionadas?"></ModalConfirmacao>
       
     </TelaLayoutBase>
   )

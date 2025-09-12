@@ -33,7 +33,7 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar,
           </TableHead>
 
           <TableBody>
-            {linhas.length === 0 ? (
+            {(linhas || []).length === 0 ? (
               <TableRow>
                 <TableCell colSpan={colunas.length + 1} align="center" sx={{ padding: '20px', fontStyle: 'italic', color: tema.palette.corTextoSegundario }}>
                   {mensagemVazia || 'Nenhum dado disponível'}
