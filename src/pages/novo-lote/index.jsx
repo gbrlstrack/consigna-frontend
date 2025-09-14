@@ -10,9 +10,11 @@ import { SeletorFornecedor } from '../../components/SeletorFornecedor';
 import { useState, useEffect } from "react";
 import { InputVariante } from '../../components/InputVariante';
 import { ModalConfirmacao } from '../../components/ModalConfirmacao';
+import CadastroPecasDrawer from "../../components/CadastroPecasDrawer";
 
 export function TelaNovoLote() {  
 
+    const [drawerOpen, setDrawerOpen] = useState(false);
     const [fornecedores, setFornecedores] = useState([]);
     const [fornecedorSelecionado, setFornecedorSelecionado] = useState(null);
     const [openConfirm, setOpenConfirm] = useState(false);
@@ -64,7 +66,15 @@ export function TelaNovoLote() {
 
                 <Box display={'flex'} flexDirection={'row'} gap={'3vh'}>
                     <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon/>}
-                    sx={{width:'170px', height:'40px', marginTop:'auto'}}>ADICIONAR PEÇAS</BotaoVariante>
+                    sx={{width:'170px', height:'40px', marginTop:'auto'}}
+                    onClick={() => setDrawerOpen(true)}
+                    >ADICIONAR PEÇAS</BotaoVariante>
+
+                     {/* Drawer */}
+                            <CadastroPecasDrawer
+                              open={drawerOpen}
+                              onClose={() => setDrawerOpen(false)}
+                            />
 
                     <Box>
                         <Typography>Data criação</Typography>
@@ -103,4 +113,3 @@ export function TelaNovoLote() {
         </TelaLayoutBase>
     )
 }
-
