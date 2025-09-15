@@ -53,7 +53,8 @@ export function TelaConsignatarios() {
         <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />} sx={{ width:'120px' }} 
         onClick={() => setDrawerOpen(true)}> NOVO </BotaoVariante>
 
-        <NovoConsignatarioDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)}/>
+        <NovoConsignatarioDrawer open={drawerOpen} onClose={() => setDrawerOpen(false) } 
+        onSave={(novoConsignatario) => {setConsignatarios(prev => [novoConsignatario, ...prev]); }}/>
       </Box>
 
       <Box marginBlockStart={'15px'}>

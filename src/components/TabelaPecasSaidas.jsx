@@ -25,7 +25,7 @@ export function TabelaPecasSaidas({ colunas, linhas, onAlterarQtd, onAlterarValo
             >
               <TableCell style={{ minWidth: 60 }}></TableCell>
               {colunas.map((coluna) => (
-                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth }}>
+                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth, color: tema.palette.corTextoLateral }}>
                   {coluna.label}
                 </TableCell>
               ))}

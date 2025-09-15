@@ -25,7 +25,7 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar,
             >
               <TableCell style={{ minWidth: 120 }}></TableCell>
               {colunas.map((coluna) => (
-                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth }}>
+                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth, color:tema.palette.corTextoLateral}}>
                   {coluna.label}
                 </TableCell>
               ))}
