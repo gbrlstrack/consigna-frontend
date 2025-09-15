@@ -10,6 +10,8 @@ import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 import CadastroPecasDrawer from "../../components/CadastroPecasDrawer";
 import { listarConsignatarios } from "../../services/consignatario";
 import { saveLote } from '../../services/lote';
+import useLote from '../../hooks/useLote';
+import useUsers from '../../hooks/useUsers';
 
 export function TelaNovoLote() {
 
@@ -18,6 +20,8 @@ export function TelaNovoLote() {
     const [consignatarioSelecionado, setConsignatarioSelecionado] = useState(null);
     const [openConfirm, setOpenConfirm] = useState(false);
     const [pecasCadastradas, setPecasCadastradas] = useState([]);
+    const { save } = useLote()
+    const { userList } = useUsers()
 
     useEffect(() => {
         listarConsignatarios()
@@ -57,9 +61,10 @@ export function TelaNovoLote() {
         const loteData = {
             pecas: pecasCadastradas,
             consignatarioId: consignatarioSelecionado.id,
-            usuarioId: 1 
+            //TODO: Automatizar com o usuario logado
+            usuarioId: userList[0].id
         }
-        saveLote(loteData)
+        save(loteData)
     }
 
     return (
