@@ -1,25 +1,24 @@
 import { useState } from "react";
-import {Drawer, Typography, Box, useMediaQuery, useTheme} from "@mui/material";
+import { Drawer, Typography, Box, useMediaQuery, useTheme } from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
 
 export default function CadastroPecasDrawer({ open, onClose, onSave }) {
-
-  const [nome, setNome] = useState('');
+  const [descricao, setDescricao] = useState('');
   const [categoria, setCategoria] = useState('');
   const [quantidade, setQuantidade] = useState('');
   const [palavras_chave, setPalavrasChave] = useState('');
   const [codigo_de_barras, setCodigoDeBarras] = useState('');
-  const [valor_solicitado, setValorSolicitado] = useState('');
+  const [valorSolicitado, setValorSolicitado] = useState('');
   const [margem_lucro, setMargemLucro] = useState('');
-  const [valor_de_venda, setValorDeVenda] = useState('');
-  const [valor_minimo, setValorMinimo] = useState('');
+  const [valorDeVenda, setValorDeVenda] = useState('');
+  const [valorMinimo, setValorMinimo] = useState('');
   const tema = useTheme();
 
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
   const resetForm = () => {
-    setNome('');
+    setDescricao('');
     setCategoria('');
     setQuantidade('');
     setPalavrasChave('');
@@ -32,17 +31,16 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
   const handleSalvar = () => {
     const nova_peca = {
-      nome,
+      descricao,
       categoria,
       quantidade,
       palavras_chave,
       codigo_de_barras,
-      valor_solicitado,
+      valorSolicitado,
       margem_lucro,
-      valor_de_venda,
-      valor_minimo,
+      valorDeVenda,
+      valorMinimo,
     };
-
     if (onSave) {
       onSave(nova_peca);
     }
@@ -65,12 +63,22 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', 
           color: tema.palette.corTextoPrimario }}>Informações Gerais</Typography>
 
-          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
+            <Typography
+              sx={{
+                fontWeight: 400,
+                fontSize: isSmallScreen ? '20px' : '24px',
+                color: tema.palette.corTextoSegundario
+              }}
+            >
+              Descrição
+            </Typography>
 
-            <Typography sx={{ fontWeight: 400,  fontSize: isSmallScreen ? '20px' : '24px', 
-            color: tema.palette.corTextoSegundario }}>Descrição</Typography>
-            <InputVariante value={nome} onChange={(e) => setNome(e.target.value)} size="small"/>
-
+            <InputVariante
+              value={descricao}
+              onChange={(e) => setDescricao(e.target.value)}
+              size="small"
+            />
           </Box>
 
           <Box sx={{ display: "flex", gap: 2 }}>
@@ -92,32 +100,44 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
           </Box>
 
-          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>
-
-            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-              color: tema.palette.corTextoSegundario }}>Palavras chave </Typography>
-            <InputVariante value={palavras_chave} onChange={(e) => setPalavrasChave(e.target.value)} size="small"/>
-            
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
+              Palavras chave
+            </Typography>
+            <InputVariante
+              value={palavras_chave}
+              onChange={(e) => setPalavrasChave(e.target.value)}
+              size="small"
+            />
           </Box>
-          
-          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>
 
-            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-              color: tema.palette.corTextoSegundario }}>Códigos de Barras </Typography>
-            <InputVariante value={codigo_de_barras} onChange={(e) => setCodigoDeBarras(e.target.value)} size='small'/>
-
+          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
+              Códigos de Barras
+            </Typography>
+            <InputVariante
+              value={codigo_de_barras}
+              onChange={(e) => setCodigoDeBarras(e.target.value)}
+              size='small'
+            />
           </Box>
-          
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', 
-          color: tema.palette.corTextoPrimario }}>Informações de valor </Typography>
+
+          <Typography
+            sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}
+          >
+            Informações de valor
+          </Typography>
 
           <Box sx={{ display: "flex", gap: 2 }}>
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-                color: tema.palette.corTextoSegundario }}>Valor repasse</Typography>
-              <InputVariante value={valor_solicitado} onChange={(e) => setValorSolicitado(e.target.value)} size="small"/>
-
+              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
+                Valor repasse
+              </Typography>
+              <InputVariante
+                value={valorSolicitado}
+                onChange={(e) => setValorSolicitado(e.target.value)}
+                size="small"
+              />
             </Box>
 
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
@@ -132,27 +152,33 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           <Box sx={{ display: "flex", gap: 2 }}>
 
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-                color: tema.palette.corTextoSegundario }}>Valor de Venda </Typography>
-              <InputVariante value={valor_de_venda} onChange={(e)=>setValorDeVenda(e.target.value)} size="small"/>
-
+              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
+                Valor de Venda
+              </Typography>
+              <InputVariante
+                value={valorDeVenda}
+                onChange={(e) => setValorDeVenda(e.target.value)}
+                size="small"
+              />
             </Box>
 
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-                color: tema.palette.corTextoSegundario }}>Valor mínimo</Typography>
-              <InputVariante value={valor_minimo} onChange={(e)=>setValorMinimo(e.target.value)} size="small"/>
-
+              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
+                Valor mínimo
+              </Typography>
+              <InputVariante
+                value={valorMinimo}
+                onChange={(e) => setValorMinimo(e.target.value)}
+                size="small"
+              />
             </Box>
 
           </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
-       
-          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose();}}
+        <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
+
+          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => { handleSalvar(); onClose(); }}
             size='large'>Salvar</BotaoVariante>
 
           <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}

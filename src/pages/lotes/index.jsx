@@ -6,23 +6,17 @@ import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { listarLotes } from '../../services/lote';
+import { useState } from "react";
+import useLote from '../../hooks/useLote';
 
 export function TelaLotes() {
 
   const navegacao = useNavigate();
   const [pesquisa, setPesquisa] = useState("");
-  const [lotes, setLotes] = useState([]);
-
-  useEffect(() => {
-      listarLotes()
-        .then((resp) => {setLotes(resp.data)})
-        .catch((erro) => console.log(erro));
-    }, [])
+  const { destroy, lotesList } = useLote()
 
   const nomeColunasLotes = [
-    { key: 'nLote', label: 'N° LOTE', minWidth: 60 },
+    { key: 'id', label: 'N° LOTE', minWidth: 60 },
     { key: 'consignatario', label: 'CONSIGNATÁRIO', minWidth: 250 },
     { key: 'status', label: 'STATUS', minWidth: 80 },
     { key: 'dataEntrada', label: 'DATA DE ENTRADA', minWidth: 60 },
@@ -32,14 +26,15 @@ export function TelaLotes() {
   const testeEditar = () => {
   };
 
-  const testeDeletar = () => {
+  const handleClickDelete = (lote) => {
+    destroy(lote.id)
   };
 
-  const lotesFiltrados = lotes.filter(l =>
+  const lotesFiltrados = lotesList?.filter(l =>
     nomeColunasLotes.some(col =>
-    String(l[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
+      String(l[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
     )
-  );
+  ).map((lote) => ({ ...lote, consignatario: lote.consignatario.nome }));
 
   const navegarNovoLote = () => {
     navegacao('/novo-lote');
@@ -52,13 +47,13 @@ export function TelaLotes() {
         <BarraPesquisa placeholder={'Pesquisar por Lotes...'} value={pesquisa}
           onChange={(e) => setPesquisa(e.target.value)}></BarraPesquisa>
 
-        <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon/>}
-        sx={{width:'120px'}} onClick={navegarNovoLote}>NOVO</BotaoVariante>
+        <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />}
+          sx={{ width: '120px' }} onClick={navegarNovoLote}>NOVO</BotaoVariante>
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={nomeColunasLotes} linhas={lotesFiltrados} 
-        onEditar={testeEditar} onDeletar={testeDeletar} mensagemVazia={'Sem dados de lotes'}></TabelaDados>
+        <TabelaDados colunas={nomeColunasLotes} linhas={lotesFiltrados}
+          onEditar={testeEditar} onDeletar={handleClickDelete} mensagemVazia={'Sem dados de lotes'}></TabelaDados>
       </Box>
     </TelaLayoutBase>
   )
