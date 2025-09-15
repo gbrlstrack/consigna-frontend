@@ -35,10 +35,10 @@ export function TelaSaidas() {
 
   const nomeColunasSaidas = [
     { key: 'descricao', label: 'DESCRIÇÃO', minWidth: 200 },
-    { key: 'valor', label: 'VALOR', minWidth: 60 },
+    { key: 'valorDeVenda', label: 'VALOR', minWidth: 60 },
     { key: 'quantidade', label: 'QTD', minWidth: 60 },
     { key: 'codigo', label: 'CÓDIGO', minWidth: 120 },
-    { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
+    { key: 'valorDeRepasse', label: 'VALOR REPASSE', minWidth: 60 },
     { key: 'lote', label: 'LOTE', minWidth: 60 },
   ];
 
