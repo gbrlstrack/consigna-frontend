@@ -9,7 +9,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   const [quantidade, setQuantidade] = useState('');
   const [palavras_chave, setPalavrasChave] = useState('');
   const [codigo_de_barras, setCodigoDeBarras] = useState('');
-  const [valorSolicitado, setValorSolicitado] = useState('');
+  const [valorDeRepasse, setValorDeRepasse] = useState('');
   const [margem_lucro, setMargemLucro] = useState('');
   const [valorDeVenda, setValorDeVenda] = useState('');
   const [valorMinimo, setValorMinimo] = useState('');
@@ -23,7 +23,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
     setQuantidade('');
     setPalavrasChave('');
     setCodigoDeBarras('');
-    setValorSolicitado('');
+    setValorDeRepasse('');
     setMargemLucro('');
     setValorDeVenda('');
     setValorMinimo('');
@@ -36,7 +36,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
       quantidade,
       palavras_chave,
       codigo_de_barras,
-      valorSolicitado,
+      valorDeRepasse,
       margem_lucro,
       valorDeVenda,
       valorMinimo,
@@ -157,8 +157,8 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
                 Valor repasse
               </Typography>
               <InputVariante
-                value={valorSolicitado}
-                onChange={(e) => setValorSolicitado(e.target.value)}
+                value={valorDeRepasse}
+                onChange={(e) => setValorDeRepasse(e.target.value)}
                 size="small"
               />
             </Box>

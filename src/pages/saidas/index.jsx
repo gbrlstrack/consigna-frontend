@@ -21,16 +21,16 @@ export function TelaSaidas() {
   const [pecasDisponiveis, setPecasDisponiveis] = useState([]);
 
   useEffect(() => {
-      listarPecas()
-        .then((resp) => {setPecasDisponiveis(resp.data)})
-        .catch((erro) => console.log(erro));
-    }, [])
+    listarPecas()
+      .then((resp) => { setPecasDisponiveis(resp.data) })
+      .catch((erro) => console.log(erro));
+  }, [])
 
   useEffect(() => {
-      setTipos([
+    setTipos([
       { id: 1, nome: "Venda" },
       { id: 2, nome: "Retorno" },
-      ]);
+    ]);
   }, []);
 
   const nomeColunasSaidas = [
@@ -39,7 +39,7 @@ export function TelaSaidas() {
     { key: 'quantidade', label: 'QTD', minWidth: 60 },
     { key: 'codigo', label: 'CÓDIGO', minWidth: 120 },
     { key: 'valorDeRepasse', label: 'VALOR REPASSE', minWidth: 60 },
-    { key: 'lote', label: 'LOTE', minWidth: 60 },
+    { key: 'loteId', label: 'LOTE', minWidth: 60 },
   ];
 
   const valorTotal = pecasAdicionadas.reduce(
@@ -53,9 +53,9 @@ export function TelaSaidas() {
 
   const pecasDisponiveisFiltradas = pecasDisponiveis.filter(p =>
     nomeColunasSaidas.some(col =>
-    String(p[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
+      String(p[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
     )
-  );
+  )
 
   const adicionarPeca = (peca) => {
     setPecasAdicionadas(prev => {
@@ -75,7 +75,7 @@ export function TelaSaidas() {
 
   const limparPecas = () => {
     setPecasAdicionadas([]);
-    setTipoSelecionado(null); 
+    setTipoSelecionado(null);
     setAbrirModal(false);
   };
 
@@ -99,41 +99,41 @@ export function TelaSaidas() {
       <Box display={'flex'} flexDirection={'column'} gap={'2vh'}>
 
         <Typography variant='h6' color='corTextoPrimario'>Peças Disponíveis</Typography>
-      
+
         <BarraPesquisa placeholder={'Pesquisar por Peças...'} value={pesquisa}
           onChange={(e) => setPesquisa(e.target.value)}></BarraPesquisa>
 
         <TabelaDados onAdicionar={adicionarPeca} colunas={nomeColunasSaidas} linhas={pecasDisponiveisFiltradas}
-        mensagemVazia={'Sem dados de peças'}></TabelaDados>
+          mensagemVazia={'Sem dados de peças'}></TabelaDados>
 
       </Box>
 
       <Box marginBlockStart={'15px'} display={'flex'} flexDirection={'column'} gap={'2vh'}>
         <Typography variant='h6' color='corTextoPrimario'>Registro da Saída</Typography>
 
-        <TabelaPecasSaidas onAlterarQtd={alterarQtd} onDeletar={removerPeca} colunas={nomeColunasSaidas} 
-        linhas={pecasAdicionadas} mensagemVazia={'Nenhuma peça adicionada'} onAlterarValor={alterarValor}/>
+        <TabelaPecasSaidas onAlterarQtd={alterarQtd} onDeletar={removerPeca} colunas={nomeColunasSaidas}
+          linhas={pecasAdicionadas} mensagemVazia={'Nenhuma peça adicionada'} onAlterarValor={alterarValor} />
 
         <Box display={'flex'} flexDirection={'row'} marginBlockEnd={'20px'} justifyContent="space-between">
-            <Typography variant='h6' marginBlockStart={'auto'}>Valor Total: {valorTotalFormatado}</Typography>
-            
+          <Typography variant='h6' marginBlockStart={'auto'}>Valor Total: {valorTotalFormatado}</Typography>
 
-            <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>
 
-                <SeletorTipoSaida tipo={tipos} value={tipoSelecionado} onChange={setTipoSelecionado}></SeletorTipoSaida>
+          <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>
 
-                <BotaoVariante variacaoBotao='botaoSalvar' sx={{width: '100px'}}>SALVAR</BotaoVariante>
+            <SeletorTipoSaida tipo={tipos} value={tipoSelecionado} onChange={setTipoSelecionado}></SeletorTipoSaida>
 
-                <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => setAbrirModal(true)} 
-                sx={{width: '100px'}}>LIMPAR</BotaoVariante>
+            <BotaoVariante variacaoBotao='botaoSalvar' sx={{ width: '100px' }}>SALVAR</BotaoVariante>
 
-            </Box>
+            <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => setAbrirModal(true)}
+              sx={{ width: '100px' }}>LIMPAR</BotaoVariante>
+
+          </Box>
         </Box>
       </Box>
 
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} onConfirm={limparPecas}
         titulo="Confirmar Limpeza" mensagem="Limpar peças adicionadas?"></ModalConfirmacao>
-      
+
     </TelaLayoutBase>
   )
 }
