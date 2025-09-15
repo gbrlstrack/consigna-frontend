@@ -4,7 +4,7 @@ export const validarNome = (nome) => nome.trim().length >= 3;
 export const validarDocumento = (documento, tipo) => {
   const somenteNumeros = documento.replace(/\D/g, "");
   if (tipo === "cpf") return somenteNumeros.length === 11;
-  if (tipo === "pj") return somenteNumeros.length === 14;
+  if (tipo === "cnpj") return somenteNumeros.length === 14;
   return false;
 };
 
