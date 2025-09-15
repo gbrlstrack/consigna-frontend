@@ -3,16 +3,15 @@ import {
   Drawer,
   Typography,
   Box,
-  TextField,
   ToggleButton,
   ToggleButtonGroup,
-  Button,
   useMediaQuery, useTheme,
 } from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
+import { InputVariante } from "./InputVariante";
 
 export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
-  // Estados dos campos
+
   const [tipoPessoa, setTipoPessoa] = useState(null);
   const [nome, setNome] = useState('');
   const [cpf_cnpj, setCpfCnpj] = useState('');
@@ -22,7 +21,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
 
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
-  // Funções de controle
+
   const handleTipoPessoa = (event, newTipo) => {
     if (newTipo !== null) setTipoPessoa(newTipo);
   };
@@ -62,7 +61,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           flexDirection: 'column',
         }}
       >
-        {/* Conteúdo rolável */}
+        
         <Box
           sx={{
             padding: 3,
@@ -80,29 +79,30 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           </Typography>
 
           <Typography
-            sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: "#755501" }}
+            sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}
           >
             Dados principais
           </Typography>
-
-          {/* Nome */}
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: "#000000" }}>
+          
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>       
+          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
             Nome completo
           </Typography>
-          <TextField
+          <InputVariante
             value={nome}
             onChange={(e) => setNome(e.target.value)}
             variant="outlined"
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root fieldset": {
-                borderColor: "#02732A"
+                borderColor: tema.palette.corPrimaria
               }
             }}
           />
+          </Box>  
 
-          {/* Tipo Pessoa */}
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: "#000000" }}>
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>  
+          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
             Pessoa física ou jurídica?
           </Typography>
 
@@ -120,12 +120,12 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
                 fontSize: isSmallScreen ? '20px' : '24px',
                 textTransform: "none",
                 border: '1px solid #02732A',
-                backgroundColor: "#FFFFFF",
-                color: "#000000",
+                backgroundColor: tema.palette.corTextoLateral,
+                color: tema.palette.corTextoSegundario,
                 '&.Mui-selected': {
-                  backgroundColor: "#02732A",
-                  color: "#FFFFFF",
-                  '&:hover': { backgroundColor: "#02732A" }
+                  backgroundColor: tema.palette.corPrimaria,
+                  color: tema.palette.corTextoLateral,
+                  '&:hover': { backgroundColor: tema.palette.corPrimaria }
                 }
               }}
             >
@@ -140,85 +140,75 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
                 fontSize: isSmallScreen ? '20px' : '24px',
                 textTransform: "none",
                 border: '1px solid #02732A',
-                backgroundColor: "#FFFFFF",
-                color: "#000000",
+                backgroundColor: tema.palette.corTextoLateral,
+                color: tema.palette.corTextoSegundario,
                 '&.Mui-selected': {
-                  backgroundColor: "#02732A",
-                  color: "#FFFFFF",
-                  '&:hover': { backgroundColor: "#02732A" }
+                  backgroundColor: tema.palette.corPrimaria,
+                  color: tema.palette.corTextoLateral,
+                  '&:hover': { backgroundColor: tema.palette.corPrimaria }
                 }
               }}
             >
               Jurídica
             </ToggleButton>
           </ToggleButtonGroup>
+          </Box>
 
-          {/* CPF/CNPJ */}
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: "#000000" }}>
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>  
+          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
             CPF/CNPJ
           </Typography>
-          <TextField
+          <InputVariante
             value={cpf_cnpj}
             onChange={(e) => setCpfCnpj(e.target.value)}
             variant="outlined"
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root fieldset": {
-                borderColor: "#02732A"
+                borderColor: tema.palette.corPrimaria
               }
             }}
           />
+        </Box>
 
-          {/* Telefone */}
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: "#000000" }}>
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>          
+          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
             Telefone
           </Typography>
-          <TextField
+          <InputVariante
             value={telefone}
             onChange={(e) => setTelefone(e.target.value)}
             variant="outlined"
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root fieldset": {
-                borderColor: "#02732A"
+                borderColor: tema.palette.corPrimaria
               }
             }}
           />
+        </Box>
 
-          {/* E-mail */}
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: "#000000" }}>
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>          
+          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
             E-mail
           </Typography>
-          <TextField
+          <InputVariante
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             variant="outlined"
             fullWidth
             sx={{
               "& .MuiOutlinedInput-root fieldset": {
-                borderColor: "#02732A"
+                borderColor: tema.palette.corPrimaria
               }
             }}
           />
         </Box>
 
-        {/* Botões */}
-        <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
-          <Button
-            sx={{
-              width: '147px',
-              height: '45px',
-              fontSize: isSmallScreen ? '20px' : '24px',
-              backgroundColor: "#02732A",
-              color: "#FFFFFF",
-              '&:hover': { backgroundColor: "#025F23" }
-            }}
-            variant="contained"
-            onClick={handleSalvar}
-          >
-            Salvar
-          </Button>
+        </Box>
 
+        <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
+          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose(); }}>Salvar</BotaoVariante>
           <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}>Cancelar</BotaoVariante>
         </Box>
       </Box>
