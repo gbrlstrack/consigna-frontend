@@ -6,12 +6,20 @@ import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { listarLotes } from '../../services/lote';
 
 export function TelaLotes() {
 
   const navegacao = useNavigate();
   const [pesquisa, setPesquisa] = useState("");
+  const [lotes, setLotes] = useState([]);
+
+  useEffect(() => {
+      listarLotes()
+        .then((resp) => {setLotes(resp.data)})
+        .catch((erro) => console.log(erro));
+    }, [])
 
   const nomeColunasLotes = [
     { key: 'nLote', label: 'N° LOTE', minWidth: 60 },
@@ -20,11 +28,6 @@ export function TelaLotes() {
     { key: 'dataEntrada', label: 'DATA DE ENTRADA', minWidth: 60 },
     { key: 'dataFechamento', label: 'DATA DE FECHAMENTO', minWidth: 60 }
   ];
-
-  const lotes = [
-    {id: 1, nLote: '1', consignatario: 'TESTE DA SILVA', status: 'Aberto'},
-    {id: 1, nLote: '1', consignatario: 'FORNECEDOR TESTE', status: 'fechado'}
-  ] ;
 
   const testeEditar = () => {
   };

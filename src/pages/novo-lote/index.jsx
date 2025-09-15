@@ -1,8 +1,5 @@
-
-
 import { Box, Typography } from '@mui/material';
 import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
-import { BarraPesquisa } from '../../components/BarraPesquisa';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
@@ -11,18 +8,21 @@ import { useState, useEffect } from "react";
 import { InputVariante } from '../../components/InputVariante';
 import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 import CadastroPecasDrawer from "../../components/CadastroPecasDrawer";
+import { listarConsignatarios } from "../../services/consignatario";
 
 export function TelaNovoLote() {  
 
     const [drawerOpen, setDrawerOpen] = useState(false);
-    const [fornecedores, setFornecedores] = useState([]);
-    const [fornecedorSelecionado, setFornecedorSelecionado] = useState(null);
+    const [consignatarios, setConsignatarios] = useState([]);
+    const [consignatarioSelecionado, setConsignatarioSelecionado] = useState(null);
     const [openConfirm, setOpenConfirm] = useState(false);
     const [pecasCadastradas, setPecasCadastradas] = useState([]);
 
     useEffect(() => {
-        setFornecedores([]);
-    }, []);
+        listarConsignatarios()
+          .then((resp) => {setConsignatarios(resp.data)})
+          .catch((erro) => console.log(erro));
+      }, [])
 
     const quantidadePecas = pecasCadastradas.reduce(
         (total, peca) => total + (peca.quantidade ?? 1), 0
@@ -36,19 +36,15 @@ export function TelaNovoLote() {
         { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
     ];
 
-    const testeEditar = (supplier) => {
-        console.log('Editando:', supplier);
-        alert(`Editar fornecedor: ${supplier.name}`);
+    const testeEditar = () => {
     };
 
-    const testeDeletar = (supplier) => {
-        console.log('Deletando:', supplier);
-        alert(`Deletar fornecedor: ${supplier.name}`);
+    const testeDeletar = () => {
     };
 
     const limparPecas = () => {
         setPecasCadastradas([]);
-        setFornecedorSelecionado(null); 
+        setConsignatarioSelecionado(null); 
         setOpenConfirm(false);
     };
 
@@ -60,7 +56,7 @@ export function TelaNovoLote() {
 
                 <Box display={'flex'} flexDirection={'column'} gap={'1vh'}>
                     <Typography variant='h7'>Consignatário</Typography>
-                    <SeletorFornecedor fornecedores={fornecedores} value={fornecedorSelecionado} onChange={setFornecedorSelecionado}>
+                    <SeletorFornecedor fornecedores={consignatarios} value={consignatarioSelecionado} onChange={setConsignatarioSelecionado}>
                     </SeletorFornecedor>
                 </Box>
 
@@ -108,7 +104,8 @@ export function TelaNovoLote() {
             </Box>
 
             <ModalConfirmacao open={openConfirm} onClose={() => setOpenConfirm(false)} onConfirm={limparPecas}
-                    titulo="Confirmar Limpeza" mensagem="Limpar peças já cadastradas?"></ModalConfirmacao>
+            titulo="Confirmar Limpeza" mensagem="Limpar peças já cadastradas?">
+            </ModalConfirmacao>
 
         </TelaLayoutBase>
     )

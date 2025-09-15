@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Box } from '@mui/material';
 import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 import { BarraPesquisa } from '../../components/BarraPesquisa';
@@ -6,17 +6,20 @@ import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import NovoConsignatarioDrawer from "../../components/NovoConsignatarioDrawer";
+import { deletarConsignatario, listarConsignatarios } from "../../services/consignatario";
 
 export function TelaConsignatarios() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pesquisa, setPesquisa] = useState("");
+  const [consignatarios, setConsignatarios] = useState([]);
 
-  const consignatarios = [
-    { id: 1, nome: 'TESTE DA SILVA LTDA', documento: 'XX.XXX.XXX/0001-XX', telefone: '(99) 99999-9999', email: 'contato@testedasilva.com.br',},
-    { id: 2, nome: 'FORNECEDOR EXEMPLO S.A.', documento: 'YY.YYY.YYY/0001-YY', telefone: '(88) 88888-8888', email: 'compras@exemplo.com'},
-  ]
+  useEffect(() => {
+    listarConsignatarios()
+      .then((resp) => {setConsignatarios(resp.data)})
+      .catch((erro) => console.log(erro));
+  }, [])
   
-  const testeNomeColuna = [
+  const NomeColunaConsignatarios = [
     { key: 'nome', label: 'NOME', minWidth: 250 },
     { key: 'documento', label: 'CNPJ / CPF', minWidth: 175 },
     { key: 'telefone', label: 'TELEFONE', minWidth: 170 },
@@ -24,15 +27,18 @@ export function TelaConsignatarios() {
   ];
 
   const consignatariosFiltrados = consignatarios.filter(c =>
-    testeNomeColuna.some(col =>
-    String(c[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
+    NomeColunaConsignatarios.some(col =>
+    String(c[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
     )
   );
 
   const testeEditar = () => {
   };
 
-  const testeDeletar = () => {
+  function handleDeletarConsignatario(id) {
+    deletarConsignatario(id)
+    .then(() => {listarConsignatarios().then((resp) => setConsignatarios(resp.data));})
+    .catch((erro) => {console.log(erro);});
   };
 
   return (
@@ -48,8 +54,8 @@ export function TelaConsignatarios() {
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={testeNomeColuna} linhas={consignatariosFiltrados} onEditar={testeEditar} 
-        onDeletar={testeDeletar} mensagemVazia={'Sem dados de consignatários'}/>
+        <TabelaDados colunas={NomeColunaConsignatarios} linhas={consignatariosFiltrados} onEditar={testeEditar} 
+        onDeletar={(linha) => handleDeletarConsignatario(linha.id)} mensagemVazia={'Sem dados de consignatários'}/>
       </Box>
 
     </TelaLayoutBase>

@@ -9,6 +9,7 @@ import { SeletorTipoSaida } from '../../components/SeletorTipoSaida';
 import { useState, useEffect } from "react";
 import { TabelaPecasSaidas } from '../../components/TabelaPecasSaidas';
 import { ModalConfirmacao } from '../../components/ModalConfirmacao';
+import { listarPecas } from '../../services/pecas';
 
 export function TelaSaidas() {
 
@@ -17,6 +18,13 @@ export function TelaSaidas() {
   const [pesquisa, setPesquisa] = useState("");
   const [openConfirm, setOpenConfirm] = useState(false);
   const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
+  const [pecasDisponiveis, setPecasDisponiveis] = useState([]);
+
+  useEffect(() => {
+      listarPecas()
+        .then((resp) => {setPecasDisponiveis(resp.data)})
+        .catch((erro) => console.log(erro));
+    }, [])
 
   useEffect(() => {
       setTipos([
@@ -33,11 +41,6 @@ export function TelaSaidas() {
     { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
     { key: 'lote', label: 'LOTE', minWidth: 60 },
   ];
-
-  const pecasDisponiveis = [
-    {id: 1, descricao: 'Camiseta padrao', valor:35.00, quantidade: 3, repasse: 30.00, lote:5},
-    {id: 2, descricao: 'Sapato padrao', valor:80.00, quantidade: 2, repasse: 60.00, lote:5}
-  ]
 
   const valorTotal = pecasAdicionadas.reduce(
     (total, p) => total + p.quantidade * p.valor, 0
