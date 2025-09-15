@@ -6,20 +6,14 @@ import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { deleteLote, listarLotes } from '../../services/lote';
+import { useState } from "react";
+import useLote from '../../hooks/useLote';
 
 export function TelaLotes() {
 
   const navegacao = useNavigate();
   const [pesquisa, setPesquisa] = useState("");
-  const [lotes, setLotes] = useState([]);
-
-  useEffect(() => {
-    listarLotes()
-      .then((resp) => { setLotes(resp.data) })
-      .catch((erro) => console.log(erro));
-  }, [])
+  const { destroy, lotesList } = useLote()
 
   const nomeColunasLotes = [
     { key: 'id', label: 'N° LOTE', minWidth: 60 },
@@ -33,10 +27,10 @@ export function TelaLotes() {
   };
 
   const handleClickDelete = (lote) => {
-    deleteLote(lote.id)
+    destroy(lote.id)
   };
 
-  const lotesFiltrados = lotes.filter(l =>
+  const lotesFiltrados = lotesList?.filter(l =>
     nomeColunasLotes.some(col =>
       String(l[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
     )

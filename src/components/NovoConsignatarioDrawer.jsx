@@ -1,106 +1,106 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {Drawer, Typography, Box, ToggleButton, ToggleButtonGroup,useMediaQuery, useTheme,} from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
+import { validarDocumento, validarEmail, validarNome, validarTelefone } from "../utils/validacoes";
+import { aplicarMascaraCNPJ, aplicarMascaraTelefone, aplicarMascaraCPF, removerMascara } from "../utils/mascaras";
+import { cadastrarConsignatario } from "../services/consignatario";
 
 export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
 
-  const [tipoPessoa, setTipoPessoa] = useState('fisica');
+  const [tipoDocumento, setTipoDocumento] = useState('cpf');
   const [nome, setNome] = useState('');
-  const [cpf_cnpj, setCpfCnpj] = useState('');
+  const [erros, setErros] = useState({});
+  const [documento, setDocumento] = useState('');
   const [telefone, setTelefone] = useState('');
   const [email, setEmail] = useState('');
   const tema = useTheme();
+  const [erroGeral, setErroGeral] = useState('');
+
+  useEffect(() => {
+    setErros({
+      nome: nome && !validarNome(nome) ? "Digite pelo menos 3 caracteres" : "",
+      documento: documento && !validarDocumento(documento, tipoDocumento)
+        ? 'Documento invalido' : '',
+      telefone: telefone && !validarTelefone(telefone) ? "Telefone inválido" : "",
+      email: email && !validarEmail(email) ? "E-mail inválido" : "",
+    });
+  }, [nome, documento, telefone, email, tipoDocumento]);
 
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
-
   const handleTipoPessoa = (event, newTipo) => {
-    if (newTipo !== null) setTipoPessoa(newTipo);
+    if (newTipo !== null) setTipoDocumento(newTipo);
   };
 
   const resetForm = () => {
     setNome('');
-    setCpfCnpj('');
+    setDocumento('');
     setTelefone('');
     setEmail('');
-    setTipoPessoa(null);
+    setTipoDocumento('cpf');
+    setErroGeral('');
   };
 
   const handleSalvar = () => {
-    const novo = {
-      nome,
-      cpf_cnpj,
-      telefone,
-      email,
-      tipoPessoa
-    };
+    setErroGeral(""); 
 
-    if (onSave) {
-      onSave(novo);
+    if (!validarNome(nome) || !validarDocumento(documento, tipoDocumento)) {
+      setErroGeral("Preencha os campos obrigatórios corretamente."); 
+      return; 
     }
 
+    const novoConsignatario = {
+      nome: nome,
+      email: email,
+      telefone: removerMascara(telefone),
+      tipoDocumento: tipoDocumento,
+      documento: removerMascara(documento),
+    };
+
+    try {
+      cadastrarConsignatario(novoConsignatario); 
+      if (onSave) onSave(novoConsignatario); 
+    } catch (erro) {
+      console.log(erro)
+      setErroGeral("Erro ao cadastrar consignatário. Tente novamente.");
+      return;
+   }
+
     resetForm();
-    onClose();
+    onClose(); 
   };
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
-      <Box
-        sx={{
-          width: isSmallScreen ? '90vw' : '600px',
-          height: '1024px',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
+      <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex', flexDirection: 'column',}}>
         
-        <Box
-          sx={{
-            padding: 3,
-            flex: 1,
-            overflowY: 'auto',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 3
-          }}
-        >
-          <Typography
-            sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}
-          >
-            NOVO CONSIGNATÁRIO
-          </Typography>
+        <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }} >
 
-          <Typography
-            sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}
-          >
-            Dados principais
-          </Typography>
-          
-          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>       
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            Nome completo
-          </Typography>
-          <InputVariante
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            size="small"
-          />
+            <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', 
+            color: tema.palette.corTextoPrimario }}>NOVO CONSIGNATÁRIO</Typography>
+
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', 
+            color: tema.palette.corTextoPrimario }}>Dados principais</Typography>
+            
+            <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}> 
+
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>Nome completo </Typography>
+
+            <InputVariante value={nome} onChange={(e) => setNome(e.target.value)} size="small"
+            error={!!erros.nome} helperText={erros.nome}/>
+
           </Box>  
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>  
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            Pessoa física ou jurídica?
-          </Typography>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>Pessoa física ou jurídica?</Typography>
 
-          <Box>
-              <ToggleButtonGroup
-                value={tipoPessoa}
-                exclusive
-                onChange={handleTipoPessoa}
-              >
+            <Box>
+              <ToggleButtonGroup value={tipoDocumento} exclusive onChange={handleTipoPessoa}>
                 <ToggleButton
-                  value="fisica"
+                  value="cpf"
                   sx={{
                     width: '147px',
                     height: '45px',
@@ -120,7 +120,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
                 </ToggleButton>
 
                 <ToggleButton
-                  value="juridica"
+                  value="cnpj"
                   sx={{
                     width: '147px',
                     height: '45px',
@@ -139,50 +139,56 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
                   Jurídica
                 </ToggleButton>
               </ToggleButtonGroup>
-          </Box>
 
-          
+            </Box>         
           </Box>
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>  
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            CPF/CNPJ
-          </Typography>
-          <InputVariante
-            value={cpf_cnpj}
-            onChange={(e) => setCpfCnpj(e.target.value)}
-            size="small"
-          />
-        </Box>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>CPF/CNPJ </Typography>
+
+            <InputVariante value={documento} size="small"
+            onChange={(e) => {
+              const valor = tipoDocumento === "cpf"
+                ? aplicarMascaraCPF(e.target.value)
+                : aplicarMascaraCNPJ(e.target.value);
+              setDocumento(valor);
+            }}
+            error={!!erros.documento} helperText={erros.documento}/>
+          </Box>
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>          
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            Telefone
-          </Typography>
-          <InputVariante
-            value={telefone}
-            onChange={(e) => setTelefone(e.target.value)}
-            size="small"
-          />
-        </Box>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>Telefone</Typography>
+
+            <InputVariante value={telefone} 
+            onChange={(e) => setTelefone(aplicarMascaraTelefone(e.target.value))} size="small"
+            error={!!erros.telefone} helperText={erros.telefone}/>
+          </Box>
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>          
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            E-mail
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>E-mail</Typography>
+
+            <InputVariante value={email} onChange={(e) => setEmail(e.target.value)} size="small"
+            error={!!erros.email} helperText={erros.email}/>
+          </Box>
+        </Box>
+
+        {erroGeral && (
+          <Typography sx={{color: "erro", textAlign: "center", fontWeight: "bold", marginBottom: 1,}}>
+            {erroGeral}
           </Typography>
-          <InputVariante
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            size="small"
-          />
-        </Box>
+        )}
 
-        </Box>
+        <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
+          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar()}}
+            size="large">Salvar</BotaoVariante>
 
-        <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
-          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose(); }}>Salvar</BotaoVariante>
-          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}>Cancelar</BotaoVariante>
+          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}
+            size="large">Cancelar</BotaoVariante>
         </Box>
+        
       </Box>
     </Drawer>
   );
