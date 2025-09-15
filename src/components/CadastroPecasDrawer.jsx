@@ -1,12 +1,5 @@
 import { useState } from "react";
-import {
-  Drawer,
-  Typography,
-  Box,
-  TextField,
-  Button,
-  useMediaQuery, useTheme,
-} from "@mui/material";
+import {Drawer, Typography, Box, useMediaQuery, useTheme} from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
 
@@ -38,7 +31,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   };
 
   const handleSalvar = () => {
-    const novo = {
+    const nova_peca = {
       nome,
       categoria,
       quantidade,
@@ -51,7 +44,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
     };
 
     if (onSave) {
-      onSave(novo);
+      onSave(nova_peca);
     }
 
     resetForm();
@@ -103,13 +96,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
                 <InputVariante
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
-                  variant="outlined"
-                  fullWidth
-                  sx={{
-                    "& .MuiOutlinedInput-root fieldset": {
-                      borderColor: tema.palette.corPrimaria
-                    }
-                  }}
+                  size="small"
                 />
           </Box>
 
@@ -122,13 +109,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               <InputVariante
                 value={categoria}
                 onChange={(e) => setCategoria(e.target.value)}
-                variant="outlined"
-                fullWidth
-                sx={{
-                  "& .MuiOutlinedInput-root fieldset": {
-                    borderColor: tema.palette.corPrimaria
-                  }
-                }}
+                size="small"
               />
             </Box>
 
@@ -139,13 +120,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               <InputVariante
                 value={quantidade}
                 onChange={(e) => setQuantidade(e.target.value)}
-                variant="outlined"
-                fullWidth
-                sx={{
-                  "& .MuiOutlinedInput-root fieldset": {
-                    borderColor: tema.palette.corPrimaria
-                  }
-                }}
+                size="small"
               />
             </Box>
           </Box>
@@ -157,13 +132,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           <InputVariante
             value={palavras_chave}
             onChange={(e) => setPalavrasChave(e.target.value)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              "& .MuiOutlinedInput-root fieldset": {
-                borderColor: tema.palette.corPrimaria
-              }
-            }}
+            size="small"
           />
           </Box>
           
@@ -174,13 +143,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           <InputVariante
             value={codigo_de_barras}
             onChange={(e) => setCodigoDeBarras(e.target.value)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              "& .MuiOutlinedInput-root fieldset": {
-                borderColor: tema.palette.corPrimaria
-              }
-            }}
+            size='small'
           />
           </Box>
           
@@ -198,13 +161,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               <InputVariante
                 value={valor_solicitado}
                 onChange={(e) => setValorSolicitado(e.target.value)}
-                variant="outlined"
-                fullWidth
-                sx={{
-                  "& .MuiOutlinedInput-root fieldset": {
-                    borderColor: tema.palette.corPrimaria
-                  }
-                }}
+                size="small"
               />
             </Box>
 
@@ -215,13 +172,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               <InputVariante
                 value={margem_lucro}
                 onChange={(e) => setMargemLucro(e.target.value)}
-                variant="outlined"
-                fullWidth
-                sx={{
-                  "& .MuiOutlinedInput-root fieldset": {
-                    borderColor: tema.palette.corPrimaria
-                  }
-                }}
+                size="small"
               />
             </Box>
           </Box>
@@ -235,13 +186,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               <InputVariante
                 value={valor_de_venda}
                 onChange={(e) => setValorDeVenda(e.target.value)}
-                variant="outlined"
-                fullWidth
-                sx={{
-                  "& .MuiOutlinedInput-root fieldset": {
-                    borderColor: tema.palette.corPrimaria
-                  }
-                }}
+                size="small"
               />
             </Box>
 
@@ -252,13 +197,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               <InputVariante
                 value={valor_minimo}
                 onChange={(e) => setValorMinimo(e.target.value)}
-                variant="outlined"
-                fullWidth
-                sx={{
-                  "& .MuiOutlinedInput-root fieldset": {
-                    borderColor: tema.palette.corPrimaria
-                  }
-                }}
+                size="small"
               />
             </Box>
           </Box>
@@ -266,8 +205,11 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
         <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
        
-          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose(); }}>Salvar</BotaoVariante>
-          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}>Cancelar</BotaoVariante>
+          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose();}}
+            size='large'>Salvar</BotaoVariante>
+
+          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}
+            size='large'>Cancelar</BotaoVariante>
         </Box>
       </Box>
     </Drawer>

@@ -1,18 +1,11 @@
 import { useState } from "react";
-import {
-  Drawer,
-  Typography,
-  Box,
-  ToggleButton,
-  ToggleButtonGroup,
-  useMediaQuery, useTheme,
-} from "@mui/material";
+import {Drawer, Typography, Box, ToggleButton, ToggleButtonGroup,useMediaQuery, useTheme,} from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
 
 export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
 
-  const [tipoPessoa, setTipoPessoa] = useState(null);
+  const [tipoPessoa, setTipoPessoa] = useState('fisica');
   const [nome, setNome] = useState('');
   const [cpf_cnpj, setCpfCnpj] = useState('');
   const [telefone, setTelefone] = useState('');
@@ -91,13 +84,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           <InputVariante
             value={nome}
             onChange={(e) => setNome(e.target.value)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              "& .MuiOutlinedInput-root fieldset": {
-                borderColor: tema.palette.corPrimaria
-              }
-            }}
+            size="small"
           />
           </Box>  
 
@@ -106,52 +93,55 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
             Pessoa física ou jurídica?
           </Typography>
 
-          <ToggleButtonGroup
-            value={tipoPessoa}
-            exclusive
-            onChange={handleTipoPessoa}
-            sx={{ display: 'flex', flexDirection:'row', gap: '4vh' }}
-          >
-            <ToggleButton
-              value="fisica"
-              sx={{
-                width: '147px',
-                height: '45px',
-                fontSize: isSmallScreen ? '20px' : '24px',
-                textTransform: "none",
-                border: '1px solid #02732A',
-                backgroundColor: tema.palette.corTextoLateral,
-                color: tema.palette.corTextoSegundario,
-                '&.Mui-selected': {
-                  backgroundColor: tema.palette.corPrimaria,
-                  color: tema.palette.corTextoLateral,
-                  '&:hover': { backgroundColor: tema.palette.corPrimaria }
-                }
-              }}
-            >
-              Física
-            </ToggleButton>
+          <Box>
+              <ToggleButtonGroup
+                value={tipoPessoa}
+                exclusive
+                onChange={handleTipoPessoa}
+              >
+                <ToggleButton
+                  value="fisica"
+                  sx={{
+                    width: '147px',
+                    height: '45px',
+                    fontSize: isSmallScreen ? '20px' : '24px',
+                    textTransform: "none",
+                    border: '1px solid #02732A',
+                    backgroundColor: tema.palette.corTextoLateral,
+                    color: tema.palette.corTextoSegundario,
+                    '&.Mui-selected': {
+                      backgroundColor: tema.palette.corPrimaria,
+                      color: tema.palette.corTextoLateral,
+                      '&:hover': { backgroundColor: tema.palette.corPrimaria }
+                    }
+                  }}
+                >
+                  Física
+                </ToggleButton>
 
-            <ToggleButton
-              value="juridica"
-              sx={{
-                width: '147px',
-                height: '45px',
-                fontSize: isSmallScreen ? '20px' : '24px',
-                textTransform: "none",
-                border: '1px solid #02732A',
-                backgroundColor: tema.palette.corTextoLateral,
-                color: tema.palette.corTextoSegundario,
-                '&.Mui-selected': {
-                  backgroundColor: tema.palette.corPrimaria,
-                  color: tema.palette.corTextoLateral,
-                  '&:hover': { backgroundColor: tema.palette.corPrimaria }
-                }
-              }}
-            >
-              Jurídica
-            </ToggleButton>
-          </ToggleButtonGroup>
+                <ToggleButton
+                  value="juridica"
+                  sx={{
+                    width: '147px',
+                    height: '45px',
+                    fontSize: isSmallScreen ? '20px' : '24px',
+                    textTransform: "none",
+                    border: '1px solid #02732A',
+                    backgroundColor: tema.palette.corTextoLateral,
+                    color: tema.palette.corTextoSegundario,
+                    '&.Mui-selected': {
+                      backgroundColor: tema.palette.corPrimaria,
+                      color: tema.palette.corTextoLateral,
+                      '&:hover': { backgroundColor: tema.palette.corPrimaria }
+                    }
+                  }}
+                >
+                  Jurídica
+                </ToggleButton>
+              </ToggleButtonGroup>
+          </Box>
+
+          
           </Box>
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>  
@@ -161,13 +151,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           <InputVariante
             value={cpf_cnpj}
             onChange={(e) => setCpfCnpj(e.target.value)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              "& .MuiOutlinedInput-root fieldset": {
-                borderColor: tema.palette.corPrimaria
-              }
-            }}
+            size="small"
           />
         </Box>
 
@@ -178,13 +162,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           <InputVariante
             value={telefone}
             onChange={(e) => setTelefone(e.target.value)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              "& .MuiOutlinedInput-root fieldset": {
-                borderColor: tema.palette.corPrimaria
-              }
-            }}
+            size="small"
           />
         </Box>
 
@@ -195,13 +173,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
           <InputVariante
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              "& .MuiOutlinedInput-root fieldset": {
-                borderColor: tema.palette.corPrimaria
-              }
-            }}
+            size="small"
           />
         </Box>
 
