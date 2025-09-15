@@ -46,59 +46,31 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
-      <Box
-        sx={{
-          width: isSmallScreen ? '90vw' : '600px',
-          height: '1024px',
-          display: 'flex',
-          flexDirection: 'column',
-        }}
-      >
+      <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex', flexDirection: 'column',}}>
         
-        <Box
-          sx={{
-            padding: 3,
-            flex: 1,
-            overflowY: 'auto',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 3
-          }}
-        >
-          <Typography
-            sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}
-          >
-            NOVO CONSIGNATÁRIO
-          </Typography>
+        <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }} >
 
-          <Typography
-            sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}
-          >
-            Dados principais
-          </Typography>
-          
-          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>       
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            Nome completo
-          </Typography>
-          <InputVariante
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            size="small"
-          />
+            <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', 
+            color: tema.palette.corTextoPrimario }}>NOVO CONSIGNATÁRIO</Typography>
+
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', 
+            color: tema.palette.corTextoPrimario }}>Dados principais</Typography>
+            
+            <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}> 
+
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>Nome completo </Typography>
+
+            <InputVariante value={nome} onChange={(e) => setNome(e.target.value)} size="small"/>
+
           </Box>  
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>  
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            Pessoa física ou jurídica?
-          </Typography>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>Pessoa física ou jurídica?</Typography>
 
-          <Box>
-              <ToggleButtonGroup
-                value={tipoPessoa}
-                exclusive
-                onChange={handleTipoPessoa}
-              >
+            <Box>
+              <ToggleButtonGroup value={tipoPessoa} exclusive onChange={handleTipoPessoa}>
                 <ToggleButton
                   value="fisica"
                   sx={{
@@ -139,50 +111,37 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
                   Jurídica
                 </ToggleButton>
               </ToggleButtonGroup>
-          </Box>
 
-          
+            </Box>         
           </Box>
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>  
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            CPF/CNPJ
-          </Typography>
-          <InputVariante
-            value={cpf_cnpj}
-            onChange={(e) => setCpfCnpj(e.target.value)}
-            size="small"
-          />
-        </Box>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>CPF/CNPJ </Typography>
+            <InputVariante value={cpf_cnpj} onChange={(e) => setCpfCnpj(e.target.value)} size="small"/>
+          </Box>
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>          
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            Telefone
-          </Typography>
-          <InputVariante
-            value={telefone}
-            onChange={(e) => setTelefone(e.target.value)}
-            size="small"
-          />
-        </Box>
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>Telefone</Typography>
+            <InputVariante value={telefone} onChange={(e) => setTelefone(e.target.value)} size="small"/>
+          </Box>
 
           <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>          
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            E-mail
-          </Typography>
-          <InputVariante
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            size="small"
-          />
+            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
+              color: tema.palette.corTextoSegundario }}>E-mail</Typography>
+            <InputVariante value={email} onChange={(e) => setEmail(e.target.value)} size="small"/>
+          </Box>
         </Box>
 
+        <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
+          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose(); }}
+            size="large">Salvar</BotaoVariante>
+            
+          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}
+            size="large">Cancelar</BotaoVariante>
         </Box>
-
-        <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
-          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose(); }}>Salvar</BotaoVariante>
-          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}>Cancelar</BotaoVariante>
-        </Box>
+        
       </Box>
     </Drawer>
   );

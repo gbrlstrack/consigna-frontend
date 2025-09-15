@@ -150,14 +150,14 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
+        <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
        
           <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose();}}
             size='large'>Salvar</BotaoVariante>
 
           <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}
             size='large'>Cancelar</BotaoVariante>
-            
+
         </Box>
       </Box>
     </Drawer>
