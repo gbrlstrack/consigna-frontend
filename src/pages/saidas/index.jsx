@@ -16,7 +16,7 @@ export function TelaSaidas() {
   const [tipos, setTipos] = useState([]);
   const [tipoSelecionado, setTipoSelecionado] = useState(null);
   const [pesquisa, setPesquisa] = useState("");
-  const [openConfirm, setOpenConfirm] = useState(false);
+  const [abrirModal, setAbrirModal] = useState(false);
   const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
   const [pecasDisponiveis, setPecasDisponiveis] = useState([]);
 
@@ -76,7 +76,7 @@ export function TelaSaidas() {
   const limparPecas = () => {
     setPecasAdicionadas([]);
     setTipoSelecionado(null); 
-    setOpenConfirm(false);
+    setAbrirModal(false);
   };
 
   const alterarValor = (peca, novoValor) => {
@@ -124,14 +124,14 @@ export function TelaSaidas() {
 
                 <BotaoVariante variacaoBotao='botaoSalvar' sx={{width: '100px'}}>SALVAR</BotaoVariante>
 
-                <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => setOpenConfirm(true)} 
+                <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => setAbrirModal(true)} 
                 sx={{width: '100px'}}>LIMPAR</BotaoVariante>
 
             </Box>
         </Box>
       </Box>
 
-      <ModalConfirmacao open={openConfirm} onClose={() => setOpenConfirm(false)} onConfirm={limparPecas}
+      <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} onConfirm={limparPecas}
         titulo="Confirmar Limpeza" mensagem="Limpar peças adicionadas?"></ModalConfirmacao>
       
     </TelaLayoutBase>

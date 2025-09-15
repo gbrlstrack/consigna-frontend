@@ -7,11 +7,14 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import NovoConsignatarioDrawer from "../../components/NovoConsignatarioDrawer";
 import { deletarConsignatario, listarConsignatarios } from "../../services/consignatario";
+import { ModalConfirmacao } from "../../components/ModalConfirmacao";
 
 export function TelaConsignatarios() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [pesquisa, setPesquisa] = useState("");
   const [consignatarios, setConsignatarios] = useState([]);
+  const [abrirModal, setAbrirModal] = useState(false);
+  const [consignatarioDeletar, setConsignatarioDeletar] = useState(null);
 
   useEffect(() => {
     listarConsignatarios()
@@ -55,8 +58,12 @@ export function TelaConsignatarios() {
 
       <Box marginBlockStart={'15px'}>
         <TabelaDados colunas={NomeColunaConsignatarios} linhas={consignatariosFiltrados} onEditar={testeEditar} 
-        onDeletar={(linha) => handleDeletarConsignatario(linha.id)} mensagemVazia={'Sem dados de consignatários'}/>
+        onDeletar={(linha) => {setAbrirModal(true); setConsignatarioDeletar(linha)}} mensagemVazia={'Sem dados de consignatários'}/>
       </Box>
+
+      <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} 
+      onConfirm={()=> {handleDeletarConsignatario(consignatarioDeletar.id); setAbrirModal(false)}}
+      titulo="Deletar consignatario" mensagem="Deseja deletar esse consignatario?"></ModalConfirmacao>
 
     </TelaLayoutBase>
   );
