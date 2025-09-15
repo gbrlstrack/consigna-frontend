@@ -1,7 +1,7 @@
 import api from './api';
 
 export async function listarConsignatarios() {
-    return api.get("/consignatario")
+  return api.get("/consignatario")
 }
 
 export async function deletarConsignatario(id) {
@@ -9,5 +9,9 @@ export async function deletarConsignatario(id) {
 }
 
 export async function cadastrarConsignatario(dados) {
-  api.post('/consignatario', dados);
+  return api.post('/consignatario', dados);
+}
+
+export async function editarConsignatario(id, dados) {
+  return api.put(`/consignatario/${id}`, dados);
 }

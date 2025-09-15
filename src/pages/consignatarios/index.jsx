@@ -8,13 +8,16 @@ import { TabelaDados } from '../../components/TabelaDados';
 import NovoConsignatarioDrawer from "../../components/NovoConsignatarioDrawer";
 import { deletarConsignatario, listarConsignatarios } from "../../services/consignatario";
 import { ModalConfirmacao } from "../../components/ModalConfirmacao";
+import EditarConsignatarioDrawer from '../../components/EditarConsignatarioDrawer'
 
 export function TelaConsignatarios() {
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerNovoOpen, setDrawerNovoOpen] = useState(false);
+  const [drawerEditarOpen, setDrawerEditarOpen] = useState(false);
   const [pesquisa, setPesquisa] = useState("");
   const [consignatarios, setConsignatarios] = useState([]);
   const [abrirModal, setAbrirModal] = useState(false);
   const [consignatarioDeletar, setConsignatarioDeletar] = useState(null);
+  const [consignatarioEditar, setConsignatarioEditar] = useState(null);
 
   useEffect(() => {
     listarConsignatarios()
@@ -35,9 +38,6 @@ export function TelaConsignatarios() {
     )
   );
 
-  const testeEditar = () => {
-  };
-
   function handleDeletarConsignatario(id) {
     deletarConsignatario(id)
     .then(() => {listarConsignatarios().then((resp) => setConsignatarios(resp.data));})
@@ -51,17 +51,26 @@ export function TelaConsignatarios() {
           onChange={(e) => setPesquisa(e.target.value)}/>
         
         <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />} sx={{ width:'120px' }} 
-        onClick={() => setDrawerOpen(true)}> NOVO </BotaoVariante>
+        onClick={() => setDrawerNovoOpen(true)}> NOVO </BotaoVariante>
 
-        <NovoConsignatarioDrawer open={drawerOpen} onClose={() => setDrawerOpen(false) } 
-        onSave={(novoConsignatario) => {setConsignatarios(prev => [novoConsignatario, ...prev]); }}/>
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={NomeColunaConsignatarios} linhas={consignatariosFiltrados} onEditar={testeEditar} 
+        <TabelaDados colunas={NomeColunaConsignatarios} linhas={consignatariosFiltrados} 
+        onEditar={(linha) => {setConsignatarioEditar(linha); setDrawerEditarOpen(true)}} 
         onDeletar={(linha) => {setAbrirModal(true); setConsignatarioDeletar(linha)}} mensagemVazia={'Sem dados de consignatários'}/>
       </Box>
 
+      <NovoConsignatarioDrawer open={drawerNovoOpen} onClose={() => setDrawerNovoOpen(false) } 
+      onSave={(novoConsignatario) => {setConsignatarios(prev => [novoConsignatario, ...prev]); }}/>
+
+      {consignatarioEditar && (
+          <EditarConsignatarioDrawer open={drawerEditarOpen} onClose={() => setDrawerEditarOpen(false)}
+          consignatario={consignatarioEditar}
+          onSave={(editarConsignatario) => {setConsignatarios(prev => prev.map(c => c.id === consignatarioEditar.id ? 
+            { ...c, ...editarConsignatario } : c));}}/>
+      )}
+      
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} 
       onConfirm={()=> {handleDeletarConsignatario(consignatarioDeletar.id); setAbrirModal(false)}}
       titulo="Deletar consignatario" mensagem="Deseja deletar esse consignatario?"></ModalConfirmacao>
