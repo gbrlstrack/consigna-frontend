@@ -8,6 +8,7 @@ import {
   useMediaQuery, useTheme,
 } from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
+import { InputVariante } from "./InputVariante";
 
 export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
@@ -67,12 +68,10 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           flexDirection: 'column',
         }}
       >
-        {/* Conteúdo rolável */}
         <Box
           sx={{
             padding: 3,
             flex: 1,
-            overflowY: 'auto',
             display: 'flex',
             flexDirection: 'column',
             gap: 3
@@ -90,29 +89,37 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
             Informações Gerais
           </Typography>
 
-          {/* Descrição */}
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-            Descrição
-          </Typography>
-          <TextField
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            variant="outlined"
-            fullWidth
-            sx={{
-              "& .MuiOutlinedInput-root fieldset": {
-                borderColor: tema.palette.corPrimaria
-              }
-            }}
-          />
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>
+                <Typography 
+                  sx={{ 
+                    fontWeight: 400, 
+                    fontSize: isSmallScreen ? '20px' : '24px', 
+                    color: tema.palette.corTextoSegundario 
+                  }}
+                >
+                  Descrição
+                </Typography>
+
+                <InputVariante
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
+                  variant="outlined"
+                  fullWidth
+                  sx={{
+                    "& .MuiOutlinedInput-root fieldset": {
+                      borderColor: tema.palette.corPrimaria
+                    }
+                  }}
+                />
+          </Box>
+
 
           <Box sx={{ display: "flex", gap: 2 }}>
-            {/* Categoria */}
             <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
               <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
                 Categoria
               </Typography>
-              <TextField
+              <InputVariante
                 value={categoria}
                 onChange={(e) => setCategoria(e.target.value)}
                 variant="outlined"
@@ -125,12 +132,11 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               />
             </Box>
 
-            {/* Quantidade */}
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
               <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
                 QTD
               </Typography>
-              <TextField
+              <InputVariante
                 value={quantidade}
                 onChange={(e) => setQuantidade(e.target.value)}
                 variant="outlined"
@@ -144,11 +150,11 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
             </Box>
           </Box>
 
-          {/* Palavras chave */}
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>
           <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
             Palavras chave
           </Typography>
-          <TextField
+          <InputVariante
             value={palavras_chave}
             onChange={(e) => setPalavrasChave(e.target.value)}
             variant="outlined"
@@ -159,12 +165,13 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               }
             }}
           />
-
-          {/* Códigos de Barra */}
+          </Box>
+          
+          <Box sx={{display: "flex", flexDirection: "column", gap: 0.2}}>
           <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
             Códigos de Barras
           </Typography>
-          <TextField
+          <InputVariante
             value={codigo_de_barras}
             onChange={(e) => setCodigoDeBarras(e.target.value)}
             variant="outlined"
@@ -175,21 +182,20 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               }
             }}
           />
-
+          </Box>
+          
           <Typography
             sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}
           >
             Informações de valor
           </Typography>
 
-          {/* Valor repasse + Margem Lucro lado a lado */}
           <Box sx={{ display: "flex", gap: 2 }}>
-            {/* Valor repasse */}
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
               <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
                 Valor repasse
               </Typography>
-              <TextField
+              <InputVariante
                 value={valor_solicitado}
                 onChange={(e) => setValorSolicitado(e.target.value)}
                 variant="outlined"
@@ -202,12 +208,11 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               />
             </Box>
 
-            {/* Margem Lucro */}
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
               <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
                 Margem Lucro
               </Typography>
-              <TextField
+              <InputVariante
                 value={margem_lucro}
                 onChange={(e) => setMargemLucro(e.target.value)}
                 variant="outlined"
@@ -222,12 +227,12 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           </Box>
 
           <Box sx={{ display: "flex", gap: 2 }}>
-            {/* Valor de Venda */}
+
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
               <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
                 Valor de Venda
               </Typography>
-              <TextField
+              <InputVariante
                 value={valor_de_venda}
                 onChange={(e) => setValorDeVenda(e.target.value)}
                 variant="outlined"
@@ -240,12 +245,11 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
               />
             </Box>
 
-            {/* Valor mínimo */}
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
               <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
                 Valor mínimo
               </Typography>
-              <TextField
+              <InputVariante
                 value={valor_minimo}
                 onChange={(e) => setValorMinimo(e.target.value)}
                 variant="outlined"
@@ -260,23 +264,9 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           </Box>
         </Box>
 
-        {/* Botões */}
         <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
-          <Button
-            sx={{
-              width: '147px',
-              height: '45px',
-              fontSize: isSmallScreen ? '20px' : '24px',
-              backgroundColor: tema.palette.corPrimaria,
-              color: tema.palette.corTextoLateral,
-              '&:hover': { backgroundColor: "#025F23" }
-            }}
-            variant="contained"
-            onClick={handleSalvar}
-          >
-            Salvar
-          </Button>
-
+       
+          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar(); onClose(); }}>Salvar</BotaoVariante>
           <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}>Cancelar</BotaoVariante>
         </Box>
       </Box>
