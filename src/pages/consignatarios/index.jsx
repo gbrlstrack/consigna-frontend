@@ -65,10 +65,10 @@ export function TelaConsignatarios() {
       onSave={(novoConsignatario) => {setConsignatarios(prev => [novoConsignatario, ...prev]); }}/>
 
       {consignatarioEditar && (
-          <EditarConsignatarioDrawer open={drawerEditarOpen} onClose={() => setDrawerEditarOpen(false)}
-          consignatario={consignatarioEditar}
+          <EditarConsignatarioDrawer open={drawerEditarOpen} consignatario={consignatarioEditar}
+          onClose={() => {setDrawerEditarOpen(false); setConsignatarioEditar(null);} }
           onSave={(editarConsignatario) => {setConsignatarios(prev => prev.map(c => c.id === consignatarioEditar.id ? 
-            { ...c, ...editarConsignatario } : c));}}/>
+            { ...c, ...editarConsignatario } : c)); setDrawerEditarOpen(false); setConsignatarioEditar(null);}}/>
       )}
       
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} 
