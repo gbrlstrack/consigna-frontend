@@ -1,7 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Drawer, Typography, Box, useMediaQuery, useTheme } from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
+import { 
+  validarDescricao, validarQuantidade, validarCodigoDeBarras, validarValor, validarMargem,
+  calcularValorVenda, calcularMargemLucro 
+} from "../utils/validacoes";
 
 export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   const [descricao, setDescricao] = useState('');
@@ -13,177 +17,119 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   const [margem_lucro, setMargemLucro] = useState('');
   const [valorDeVenda, setValorDeVenda] = useState('');
   const [valorMinimo, setValorMinimo] = useState('');
+  const [erros, setErros] = useState({});
   const tema = useTheme();
-
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
+  useEffect(() => {
+    setErros({
+      descricao: !descricao ? "Descrição é obrigatória" : descricao && !validarDescricao(descricao) ? "Descrição deve ter ao menos 3 caracteres" : "",
+      quantidade: !quantidade ? "Quantidade obrigatoria" : quantidade && !validarQuantidade(quantidade) ? "Quantidade deve ser maior que 0" : "",
+      codigo_de_barras: codigo_de_barras && !validarCodigoDeBarras(codigo_de_barras) ? "Código de barras inválido" : "",
+      valorDeRepasse: !valorDeRepasse ? "Valor de repasse é obrigatório" : valorDeRepasse && !validarValor(valorDeRepasse) ? "Valor de repasse inválido" : "",
+      valorDeVenda: !valorDeVenda ? "Valor de venda é obrigatório" : valorDeVenda && !validarValor(valorDeVenda) ? "Valor de venda inválido" : "",
+      margem_lucro: margem_lucro && !validarMargem(margem_lucro) ? "Margem inválida" : ""
+    });
+  }, [descricao, quantidade, codigo_de_barras, valorDeRepasse, valorDeVenda, margem_lucro]);
+
   const resetForm = () => {
-    setDescricao('');
-    setCategoria('');
-    setQuantidade('');
-    setPalavrasChave('');
-    setCodigoDeBarras('');
-    setValorDeRepasse('');
-    setMargemLucro('');
-    setValorDeVenda('');
-    setValorMinimo('');
+    setDescricao(''); setCategoria(''); setQuantidade('');
+    setPalavrasChave(''); setCodigoDeBarras('');
+    setValorDeRepasse(''); setMargemLucro('');
+    setValorDeVenda(''); setValorMinimo('');
+    setErros({});
   };
 
   const handleSalvar = () => {
-    const nova_peca = {
-      descricao,
-      categoria,
-      quantidade,
-      palavras_chave,
-      codigo_de_barras,
-      valorDeRepasse,
-      margem_lucro,
-      valorDeVenda,
-      valorMinimo,
-    };
-    if (onSave) {
-      onSave(nova_peca);
-    }
+    const possuiErro = Object.values(erros).some(msg => msg !== "");
+    if (possuiErro) return;
 
+    const nova_peca = {
+      descricao, categoria, quantidade, palavras_chave,
+      codigo_de_barras, valorDeRepasse, margem_lucro,
+      valorDeVenda, valorMinimo
+    };
+
+    if (onSave) onSave(nova_peca);
     resetForm();
     onClose();
   };
 
+  const atualizarValorVenda = (novoRepasse, novaMargem) => {
+    const venda = calcularValorVenda(novoRepasse || valorDeRepasse, novaMargem || margem_lucro);
+    setValorDeVenda(venda.toString());
+  };
+
+  const atualizarMargem = (novoVenda, novoRepasse) => {
+    const margem = calcularMargemLucro(novoRepasse || valorDeRepasse, novoVenda || valorDeVenda);
+    setMargemLucro(margem.toString());
+  };
+
+  const somenteNumeros = (valor) => valor.replace(/\D/g, "");
+
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
-
-      <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex',
-          flexDirection: 'column',}}>
-
-        <Box sx={{padding: 3, flex: 1, display: 'flex', flexDirection: 'column', gap: 3}}>
-
-          <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', 
-          color: tema.palette.corTextoPrimario }}>CADASTRO DE PEÇAS</Typography>
-
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', 
-          color: tema.palette.corTextoPrimario }}>Informações Gerais</Typography>
+      <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
+          
+          <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}>CADASTRO DE PEÇAS</Typography>
+          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>Informações Gerais</Typography>
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
-            <Typography
-              sx={{
-                fontWeight: 400,
-                fontSize: isSmallScreen ? '20px' : '24px',
-                color: tema.palette.corTextoSegundario
-              }}
-            >
-              Descrição
-            </Typography>
-
-            <InputVariante
-              value={descricao}
-              onChange={(e) => setDescricao(e.target.value)}
-              size="small"
-            />
+            <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Descrição</Typography>
+            <InputVariante value={descricao} onChange={e => setDescricao(e.target.value)} size="small"
+              error={!!erros.descricao} helperText={erros.descricao} />
           </Box>
 
           <Box sx={{ display: "flex", gap: 2 }}>
             <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
-
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-                color: tema.palette.corTextoSegundario }}>Categoria </Typography>
-              <InputVariante value={categoria} onChange={(e) => setCategoria(e.target.value)} size="small"/>
-
+              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Categoria</Typography>
+              <InputVariante value={categoria} onChange={e => setCategoria(e.target.value)} size="small"/>
             </Box>
-
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-                color: tema.palette.corTextoSegundario }}>QTD</Typography>
-              <InputVariante value={quantidade} onChange={(e) => setQuantidade(e.target.value)} size="small"/>
-
+              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>QTD</Typography>
+              <InputVariante value={quantidade} onChange={e => setQuantidade(somenteNumeros(e.target.value))} size="small"
+                error={!!erros.quantidade} helperText={erros.quantidade} />
             </Box>
-
           </Box>
 
           <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
-            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-              Palavras chave
-            </Typography>
-            <InputVariante
-              value={palavras_chave}
-              onChange={(e) => setPalavrasChave(e.target.value)}
-              size="small"
-            />
+            <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Códigos de Barras</Typography>
+            <InputVariante value={codigo_de_barras} onChange={e => setCodigoDeBarras(somenteNumeros(e.target.value))} size="small"
+              error={!!erros.codigo_de_barras} helperText={erros.codigo_de_barras} />
           </Box>
 
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
-            <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-              Códigos de Barras
-            </Typography>
-            <InputVariante
-              value={codigo_de_barras}
-              onChange={(e) => setCodigoDeBarras(e.target.value)}
-              size='small'
-            />
-          </Box>
-
-          <Typography
-            sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}
-          >
-            Informações de valor
-          </Typography>
-
+          <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>Informações de valor</Typography>
           <Box sx={{ display: "flex", gap: 2 }}>
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-                Valor repasse
-              </Typography>
-              <InputVariante
-                value={valorDeRepasse}
-                onChange={(e) => setValorDeRepasse(e.target.value)}
-                size="small"
-              />
+              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Valor repasse</Typography>
+              <InputVariante value={valorDeRepasse} onChange={e => { setValorDeRepasse(somenteNumeros(e.target.value)); atualizarValorVenda(somenteNumeros(e.target.value), margem_lucro); }} size="small"
+                error={!!erros.valorDeRepasse} helperText={erros.valorDeRepasse} />
             </Box>
-
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', 
-                color: tema.palette.corTextoSegundario }}>Margem Lucro</Typography>
-              <InputVariante value={margem_lucro} onChange={(e) => setMargemLucro(e.target.value)} size="small"/>
-
+              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Margem Lucro</Typography>
+              <InputVariante value={margem_lucro} onChange={e => { setMargemLucro(somenteNumeros(e.target.value)); atualizarValorVenda(valorDeRepasse, somenteNumeros(e.target.value)); }} size="small"
+                error={!!erros.margem_lucro} helperText={erros.margem_lucro} />
             </Box>
           </Box>
 
           <Box sx={{ display: "flex", gap: 2 }}>
-
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-                Valor de Venda
-              </Typography>
-              <InputVariante
-                value={valorDeVenda}
-                onChange={(e) => setValorDeVenda(e.target.value)}
-                size="small"
-              />
+              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Valor de Venda</Typography>
+              <InputVariante value={valorDeVenda} onChange={e => { setValorDeVenda(somenteNumeros(e.target.value)); atualizarMargem(somenteNumeros(e.target.value), valorDeRepasse); }} size="small"
+                error={!!erros.valorDeVenda} helperText={erros.valorDeVenda} />
             </Box>
-
             <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>
-                Valor mínimo
-              </Typography>
-              <InputVariante
-                value={valorMinimo}
-                onChange={(e) => setValorMinimo(e.target.value)}
-                size="small"
-              />
+              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Valor mínimo</Typography>
+              <InputVariante value={valorMinimo} onChange={e => setValorMinimo(somenteNumeros(e.target.value))} size="small" />
             </Box>
-
           </Box>
+
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 2, padding: 3, borderTop: '1px solid #ddd' }}>
-
-          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => { handleSalvar(); onClose(); }}
-            size='large'>Salvar</BotaoVariante>
-
-          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}
-            size='large'>Cancelar</BotaoVariante>
-
+        <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
+          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={handleSalvar} size='large'>Salvar</BotaoVariante>
+          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }} size='large'>Cancelar</BotaoVariante>
         </Box>
       </Box>
     </Drawer>
