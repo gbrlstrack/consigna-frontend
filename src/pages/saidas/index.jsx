@@ -43,7 +43,7 @@ export function TelaSaidas() {
   ];
 
   const valorTotal = pecasAdicionadas.reduce(
-    (total, p) => total + p.quantidade * p.valor, 0
+    (total, p) => total + p.quantidade * p.valorDeVenda, 0
   );
 
   const valorTotalFormatado = new Intl.NumberFormat('pt-BR', {
