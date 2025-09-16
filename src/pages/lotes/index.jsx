@@ -56,7 +56,7 @@ export function TelaLotes() {
 
       <Box marginBlockStart={'15px'}>
         <TabelaDados colunas={nomeColunasLotes} linhas={lotesFiltrados}
-          onEditar={() => {}}
+          onEditar={(lote) => navegacao(`/editar-lote/${lote.id}`)}
           onDeletar={(lote) => { setLoteDeletar(lote); setAbrirModal(true); }}
           mensagemVazia={'Sem dados de lotes'} />
       </Box>
