@@ -62,7 +62,11 @@ export function TelaConsignatarios() {
       </Box>
 
       <NovoConsignatarioDrawer open={drawerNovoOpen} onClose={() => setDrawerNovoOpen(false) } 
-      onSave={(novoConsignatario) => {setConsignatarios(prev => [novoConsignatario, ...prev]); }}/>
+      onSave={() => {
+        listarConsignatarios()
+          .then(resp => setConsignatarios([...resp.data]))
+          .catch(err => console.log("Erro ao atualizar lista:", err));
+      }}/>
 
       {consignatarioEditar && (
           <EditarConsignatarioDrawer open={drawerEditarOpen} onClose={() => setDrawerEditarOpen(false)}
