@@ -1,7 +1,7 @@
 import { Autocomplete, TextField, InputAdornment, useMediaQuery, useTheme } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 
-export const SeletorFornecedor = ({ fornecedores, value, onChange }) => {
+export const SeletorFornecedor = ({ fornecedores, value, onChange, desable }) => {
   const tema = useTheme();
   const MenorSm = useMediaQuery(tema.breakpoints.down("sm"));
 
@@ -14,6 +14,7 @@ export const SeletorFornecedor = ({ fornecedores, value, onChange }) => {
       renderInput={(params) => (
         <TextField
           {...params}
+          disabled={desable}
           placeholder="Selecione um consignatário..."
           variant="outlined"
           size="small"
