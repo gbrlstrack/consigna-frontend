@@ -100,8 +100,7 @@ export function TelaEditarLote() {
                     <SeletorFornecedor
                         fornecedores={consignatarios}
                         value={consignatarioSelecionado}
-                        onChange={setConsignatarioSelecionado}
-                        disabled={statusLote !== "ATIVO"}
+                        desable={true}
                     />
                 </Box>
 
