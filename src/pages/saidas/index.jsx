@@ -9,7 +9,7 @@ import { SeletorTipoSaida } from '../../components/SeletorTipoSaida';
 import { useState, useEffect } from "react";
 import { TabelaPecasSaidas } from '../../components/TabelaPecasSaidas';
 import { ModalConfirmacao } from '../../components/ModalConfirmacao';
-import { listarPecas } from '../../services/pecas';
+import { listarPecas, pecaSaida } from '../../services/pecas';
 
 export function TelaSaidas() {
 
@@ -92,6 +92,12 @@ export function TelaSaidas() {
     );
   };
 
+  const handleClickSave = () => {
+    const status = tipoSelecionado.nome === "Retorno" ? "DEVOLVIDO_DONO" : "VENDIDO"
+    const data = pecasAdicionadas.map((peca) => ({ id: peca.id, status, quantidade: peca.quantidade }))
+
+    pecaSaida(data)
+  }
 
   return (
     <TelaLayoutBase titulo={'SAÍDAS'} subtitulo={'/PEÇAS'}>
@@ -122,7 +128,7 @@ export function TelaSaidas() {
 
             <SeletorTipoSaida tipo={tipos} value={tipoSelecionado} onChange={setTipoSelecionado}></SeletorTipoSaida>
 
-            <BotaoVariante variacaoBotao='botaoSalvar' sx={{ width: '100px' }}>SALVAR</BotaoVariante>
+            <BotaoVariante onClick={handleClickSave} variacaoBotao='botaoSalvar' sx={{ width: '100px' }}>SALVAR</BotaoVariante>
 
             <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => setAbrirModal(true)}
               sx={{ width: '100px' }}>LIMPAR</BotaoVariante>
