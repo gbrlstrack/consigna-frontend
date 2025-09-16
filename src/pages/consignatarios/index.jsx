@@ -9,6 +9,7 @@ import NovoConsignatarioDrawer from "../../components/NovoConsignatarioDrawer";
 import { deletarConsignatario, listarConsignatarios } from "../../services/consignatario";
 import { ModalConfirmacao } from "../../components/ModalConfirmacao";
 import EditarConsignatarioDrawer from '../../components/EditarConsignatarioDrawer'
+import { ModalErro } from "../../components/ModalErro";
 
 export function TelaConsignatarios() {
   const [drawerNovoOpen, setDrawerNovoOpen] = useState(false);
@@ -18,11 +19,17 @@ export function TelaConsignatarios() {
   const [abrirModal, setAbrirModal] = useState(false);
   const [consignatarioDeletar, setConsignatarioDeletar] = useState(null);
   const [consignatarioEditar, setConsignatarioEditar] = useState(null);
+  const [abrirModalErro, setAbrirModalErro] = useState(false);
+  const [erroGeral, setErroGeral] = useState('');
 
   useEffect(() => {
     listarConsignatarios()
       .then((resp) => {setConsignatarios(resp.data)})
-      .catch((erro) => console.log(erro));
+      .catch((erro) => {
+        console.log(erro); 
+        setErroGeral('Erro ao listar consignatarios. Tente novamente')
+        setAbrirModalErro(true)
+      });
   }, [])
   
   const NomeColunaConsignatarios = [
@@ -41,7 +48,11 @@ export function TelaConsignatarios() {
   function handleDeletarConsignatario(id) {
     deletarConsignatario(id)
     .then(() => {listarConsignatarios().then((resp) => setConsignatarios(resp.data));})
-    .catch((erro) => {console.log(erro);});
+    .catch((erro) => {
+      console.log(erro);
+      setErroGeral('Erro ao deletar consignatario. Tente novamente')
+      setAbrirModalErro(true)
+    });
   };
 
   return (
@@ -78,6 +89,9 @@ export function TelaConsignatarios() {
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} 
       onConfirm={()=> {handleDeletarConsignatario(consignatarioDeletar.id); setAbrirModal(false)}}
       titulo="Deletar consignatario" mensagem="Deseja deletar esse consignatario?"></ModalConfirmacao>
+
+      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} 
+      titulo="ERRO" mensagem={erroGeral}></ModalErro>
 
     </TelaLayoutBase>
   );
