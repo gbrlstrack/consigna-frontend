@@ -12,12 +12,12 @@ import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 import { ModalErro } from '../../components/ModalErro';
 import { listarConsignatarios } from "../../services/consignatario";
 import { getLoteById, updateLote } from "../../services/lote";
-import useUsers from '../../hooks/useUsers';
+//import useUsers from '../../hooks/useUsers';
 
 export function TelaEditarLote() {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { userList } = useUsers();
+    //const { userList } = useUsers();
 
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [drawerEditarOpen, setDrawerEditarOpen] = useState(false);
@@ -67,21 +67,8 @@ export function TelaEditarLote() {
         { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
     ];
 
-    const handleUpdateLote = () => {
-        if (statusLote !== "ATIVO") return;
-
-        const loteData = {
-            pecas: pecasCadastradas,
-            consignatarioId: consignatarioSelecionado?.id,
-            usuarioId: userList[0].id
-        };
-
-        updateLote(id, loteData)
-            .then(() => navigate('/lotes'))
-            .catch(() => {
-                setErroGeral('Erro ao atualizar lote');
-                setAbrirModalErro(true);
-            });
+    const voltar = () => {
+        navigate('/lotes');
     };
 
     const removerPeca = () => {
@@ -129,7 +116,6 @@ export function TelaEditarLote() {
                         colunas={NomeColunasNovoLote}
                         linhas={pecasCadastradas}
                         onEditar={(peca) => { setPecaEditar(peca); setDrawerEditarOpen(true); }}
-                        onDeletar={(peca) => { setPecaSelecionada(peca); setOpenConfirmRemover(true); }}
                         mensagemVazia={'Sem peças cadastradas'}
                     />
                 </Box>
@@ -141,12 +127,12 @@ export function TelaEditarLote() {
 
                     <Box display={'flex'} flexDirection={'row'} gap={'3vh'} mr={'40px'}>
                         <BotaoVariante
-                            onClick={handleUpdateLote}
+                            onClick={voltar}
                             variacaoBotao='botaoSalvar'
                             size='large'
                             disabled={statusLote !== "ATIVO"}
                         >
-                            SALVAR ALTERAÇÕES
+                            VOLTAR
                         </BotaoVariante>
                     </Box>
                 </Box>

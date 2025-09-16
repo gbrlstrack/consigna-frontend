@@ -73,6 +73,7 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
   };
 
   const handleSalvar = async () => {
+
     const possuiErro = Object.values(erros).some(msg => msg !== "");
     if (possuiErro) {
       setErroGeral("Corrija os erros antes de salvar.");
@@ -80,8 +81,8 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
       return;
     }
 
-    const pecaAtualizada = {
-      ...peca,
+  const pecaAtualizada = {
+      ...peca, 
       descricao,
       categoria,
       quantidade,
@@ -102,10 +103,11 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
       onClose();
     } catch (erro) {
       console.error("Erro ao editar peça", erro.response?.data || erro.message);
-      setErroGeral("Erro ao salvar a peça no banco.");
+      setErroGeral("Erro ao editar peça. Tente novamente");
       setAbrirModalErro(true);
     }
   };
+
 
 
   return (
