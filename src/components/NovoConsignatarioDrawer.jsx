@@ -5,6 +5,7 @@ import { InputVariante } from "./InputVariante";
 import { validarDocumento, validarEmail, validarNome, validarTelefone } from "../utils/validacoes";
 import { aplicarMascaraCNPJ, aplicarMascaraTelefone, aplicarMascaraCPF, removerMascara } from "../utils/mascaras";
 import { cadastrarConsignatario } from "../services/consignatario";
+import { ModalErro } from "./ModalErro";
 
 export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
 
@@ -16,6 +17,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
   const [email, setEmail] = useState('');
   const tema = useTheme();
   const [erroGeral, setErroGeral] = useState('');
+  const [abrirModalErro, setAbrirModalErro] = useState(false);
 
   useEffect(() => {
     setErros({
@@ -42,7 +44,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
     setErroGeral('');
   };
 
-  const handleSalvar = () => {
+  const handleSalvar = async () => {
     setErroGeral(""); 
 
     if (!validarNome(nome) || !validarDocumento(documento, tipoDocumento)) {
@@ -51,25 +53,25 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
     }
 
     const novoConsignatario = {
-      nome: nome,
-      email: email,
+      nome,
+      email,
       telefone: removerMascara(telefone),
-      tipoDocumento: tipoDocumento,
+      tipoDocumento,
       documento: removerMascara(documento),
     };
 
     try {
-      cadastrarConsignatario(novoConsignatario); 
-      if (onSave) onSave(novoConsignatario); 
+      const resposta = await cadastrarConsignatario(novoConsignatario);
+      if (onSave) onSave(resposta.data);
+      resetForm();
+      onClose();
     } catch (erro) {
-      console.log(erro)
+      console.log(erro);
       setErroGeral("Erro ao cadastrar consignatário. Tente novamente.");
-      return;
-   }
-
-    resetForm();
-    onClose(); 
+      setAbrirModalErro(true);
+    }
   };
+
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
@@ -190,6 +192,10 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
         </Box>
         
       </Box>
+
+      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} 
+      titulo="ERRO" mensagem={erroGeral}></ModalErro>
+
     </Drawer>
   );
 }
