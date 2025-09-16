@@ -7,6 +7,7 @@ import {
   calcularValorVenda, calcularMargemLucro 
 } from "../utils/validacoes";
 import { ModalErro } from "./ModalErro";
+import { editarPeca } from "../services/pecas";
 
 export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
   const [descricao, setDescricao] = useState('');
@@ -71,7 +72,7 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
     setMargemLucro(margem.toString());
   };
 
-  const handleSalvar = () => {
+  const handleSalvar = async () => {
     const possuiErro = Object.values(erros).some(msg => msg !== "");
     if (possuiErro) {
       setErroGeral("Corrija os erros antes de salvar.");
@@ -81,15 +82,31 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
 
     const pecaAtualizada = {
       ...peca,
-      descricao, categoria, quantidade, palavras_chave,
-      codigo_de_barras, valorDeRepasse, margem_lucro,
-      valorDeVenda, valorMinimo
+      descricao,
+      categoria,
+      quantidade,
+      palavras_chave,
+      codigo_de_barras,
+      valorDeRepasse,
+      margem_lucro,
+      valorDeVenda,
+      valorMinimo,
     };
 
-    if (onSave) onSave(pecaAtualizada);
-    resetForm();
-    onClose();
+    try {
+      const resp = await editarPeca(peca.id, pecaAtualizada);
+
+      if (onSave) onSave(resp.data);
+
+      resetForm();
+      onClose();
+    } catch (erro) {
+      console.error("Erro ao editar peça", erro.response?.data || erro.message);
+      setErroGeral("Erro ao salvar a peça no banco.");
+      setAbrirModalErro(true);
+    }
   };
+
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>

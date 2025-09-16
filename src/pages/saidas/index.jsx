@@ -93,7 +93,7 @@ export function TelaSaidas() {
   };
 
   const handleClickSave = () => {
-    const status = tipoSelecionado.nome === "Retorno" ? "DEVOLVIDO_DONO" : "VENDIDO"
+    const status = tipoSelecionado?.nome === "Retorno" ? "DEVOLVIDO_DONO" : "VENDIDO"
     const data = pecasAdicionadas.map((peca) => ({ id: peca.id, status, quantidade: peca.quantidade }))
 
     pecaSaida(data)
