@@ -5,6 +5,7 @@ import { InputVariante } from "./InputVariante";
 import { validarDocumento, validarEmail, validarNome, validarTelefone } from "../utils/validacoes";
 import { aplicarMascaraCNPJ, aplicarMascaraTelefone, aplicarMascaraCPF, removerMascara } from "../utils/mascaras";
 import { editarConsignatario } from "../services/consignatario";
+import { ModalErro } from "./ModalErro";
 
 export default function EditarConsignatarioDrawer({ open, onClose, onSave, consignatario }) {
 
@@ -16,6 +17,7 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
   const [email, setEmail] = useState('');
   const tema = useTheme();
   const [erroGeral, setErroGeral] = useState('');
+  const [abrirModalErro, setAbrirModalErro] = useState(false);
   
   useEffect(() => {
     if (consignatario) {
@@ -73,7 +75,8 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
       if (onSave) onSave(updateConsignatario); 
     } catch (erro) {
       console.log(erro)
-      setErroGeral("Erro ao salvar alterações. Tente novamente.");
+      setErroGeral("Erro editar consignatario. Tente novamente.");
+      setAbrirModalErro(true);
       return;
    }
 
@@ -200,6 +203,10 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
         </Box>
         
       </Box>
+
+      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} 
+      titulo="ERRO" mensagem={erroGeral}></ModalErro>
+
     </Drawer>
   );
 }

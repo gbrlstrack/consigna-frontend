@@ -13,3 +13,11 @@ export async function saveLote(data) {
 export async function deleteLote(id) {
     return api.delete(`${endpoint}/${id}`)
 }
+
+export async function getLoteById(id) {
+    return api.get(`${endpoint}/${id}`)
+}
+
+export async function updateLote(id, data) {
+    return api.put(`${endpoint}/${id}`, data)
+}
