@@ -4,6 +4,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { BotaoVariante } from './BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import { Margin } from '@mui/icons-material';
 
 export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar, mensagemVazia }) {
   const tema = useTheme();
@@ -23,12 +24,16 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar,
                 },
               }}
             >
-              <TableCell style={{ minWidth: 120 }}></TableCell>
+              <TableCell style={{ minWidth: 120, color: tema.palette.corTextoLateral}}
+              sx={{ '&.MuiTableCell-root': {marginLeft: 2, paddingLeft: 3}}}>
+                AÇÕES</TableCell>
+
               {colunas.map((coluna) => (
                 <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth, color:tema.palette.corTextoLateral}}>
                   {coluna.label}
                 </TableCell>
               ))}
+
             </TableRow>
           </TableHead>
 
