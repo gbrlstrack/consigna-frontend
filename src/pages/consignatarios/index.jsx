@@ -22,14 +22,22 @@ export function TelaConsignatarios() {
   const [abrirModalErro, setAbrirModalErro] = useState(false);
   const [erroGeral, setErroGeral] = useState('');
 
+  async function atualizarListaConsignatarios() {
+    try {
+      const resp = await listarConsignatarios();
+      const ordenados = resp.data.sort((a, b) =>
+        a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
+      );
+      setConsignatarios(ordenados);
+    } catch (erro) {
+      console.error("Erro ao listar consignatários:", erro);
+      setErroGeral("Erro ao carregar lista de consignatários");
+      setAbrirModalErro(true);
+    }
+  }
+
   useEffect(() => {
-    listarConsignatarios()
-      .then((resp) => {setConsignatarios(resp.data)})
-      .catch((erro) => {
-        console.log(erro); 
-        setErroGeral('Erro ao listar consignatarios. Tente novamente')
-        setAbrirModalErro(true)
-      });
+    atualizarListaConsignatarios();
   }, [])
   
   const NomeColunaConsignatarios = [
@@ -48,7 +56,7 @@ export function TelaConsignatarios() {
 
   function handleDeletarConsignatario(id) {
     deletarConsignatario(id)
-    .then(() => {listarConsignatarios().then((resp) => setConsignatarios(resp.data));})
+    .then(() => {atualizarListaConsignatarios()})
     .catch((erro) => {
       console.log(erro);
       setErroGeral('Erro ao deletar consignatario. Tente novamente')
@@ -74,18 +82,24 @@ export function TelaConsignatarios() {
       </Box>
 
       <NovoConsignatarioDrawer open={drawerNovoOpen} onClose={() => setDrawerNovoOpen(false) } 
-      onSave={() => {
-        listarConsignatarios()
-          .then(resp => setConsignatarios([...resp.data]))
-          .catch(err => console.log("Erro ao atualizar lista:", err));
-      }}/>
+      onSave={() => {atualizarListaConsignatarios()}}/>
 
       {consignatarioEditar && (
-          <EditarConsignatarioDrawer open={drawerEditarOpen} consignatario={consignatarioEditar}
-          onClose={() => {setDrawerEditarOpen(false); setConsignatarioEditar(null);} }
-          onSave={(editarConsignatario) => {setConsignatarios(prev => prev.map(c => c.id === consignatarioEditar.id ? 
-            { ...c, ...editarConsignatario } : c)); setDrawerEditarOpen(false); setConsignatarioEditar(null);}}/>
+        <EditarConsignatarioDrawer
+          open={drawerEditarOpen}
+          consignatario={consignatarioEditar}
+          onClose={() => {
+            setDrawerEditarOpen(false);
+            setConsignatarioEditar(null);
+          }}
+          onSave={async () => {
+            await atualizarListaConsignatarios();
+            setDrawerEditarOpen(false);
+            setConsignatarioEditar(null);
+          }}
+        />
       )}
+
       
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} 
       onConfirm={()=> {handleDeletarConsignatario(consignatarioDeletar.id); setAbrirModal(false)}}

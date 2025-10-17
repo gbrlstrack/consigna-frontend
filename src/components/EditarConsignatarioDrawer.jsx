@@ -54,7 +54,7 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
     setErroGeral('');
   };
 
-  const handleSalvar = () => {
+  const handleSalvar = async () => {
     setErroGeral(""); 
 
     if (!validarNome(nome) || !validarDocumento(documento, tipoDocumento)) {
@@ -71,8 +71,8 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
     };
 
     try {
-    editarConsignatario(consignatario.id, updateConsignatario); 
-      if (onSave) onSave(updateConsignatario); 
+    const atualizado = await editarConsignatario(consignatario.id, updateConsignatario); 
+      if (onSave) onSave(atualizado); 
     } catch (erro) {
       console.log(erro)
       setErroGeral("Erro editar consignatario. Tente novamente.");
