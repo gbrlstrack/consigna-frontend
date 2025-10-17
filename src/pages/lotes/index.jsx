@@ -18,6 +18,7 @@ export function TelaLotes() {
   const [loteDeletar, setLoteDeletar] = useState(null);
 
   const nomeColunasLotes = [
+    { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
     { key: 'id', label: 'N° LOTE', minWidth: 60 },
     { key: 'consignatario', label: 'CONSIGNATÁRIO', minWidth: 250 },
     { key: 'status', label: 'STATUS', minWidth: 80 },

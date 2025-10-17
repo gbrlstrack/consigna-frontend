@@ -23,11 +23,10 @@ export function TabelaPecasSaidas({ colunas, linhas, onAlterarQtd, onAlterarValo
                 },
               }}
             >
-              <TableCell style={{ minWidth: 120, color: tema.palette.corTextoLateral}}
-              sx={{ '&.MuiTableCell-root': {marginLeft: 2, paddingLeft: 3}}}>AÇÕES</TableCell>
 
               {colunas.map((coluna) => (
-                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth, color: tema.palette.corTextoLateral }}>
+                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth, color:tema.palette.corTextoLateral}}
+                sx={{textAlign: coluna.key == 'acoes' ? 'center' : 'left'}}>
                   {coluna.label}
                 </TableCell>
               ))}
@@ -45,15 +44,21 @@ export function TabelaPecasSaidas({ colunas, linhas, onAlterarQtd, onAlterarValo
             ) : (
               linhas.map((linha) => (
                 <TableRow hover tabIndex={-1} key={linha.id} sx={{ '& .MuiTableCell-body': { padding: '8px' } }}>
-                  <TableCell align="center">
-                    {onDeletar && (
-                      <IconButton aria-label="delete" color="error" onClick={() => onDeletar(linha)}>
-                        <DeleteIcon />
-                      </IconButton>
-                    )}
-                  </TableCell>
 
                   {colunas.map((coluna) => {
+
+                    if(coluna.key == 'acoes'){
+                      return(
+                        <TableCell align="center">
+                          {onDeletar && (
+                            <IconButton aria-label="delete" color="error" onClick={() => onDeletar(linha)}>
+                              <DeleteIcon />
+                            </IconButton>
+                          )}
+                        </TableCell>
+                      )
+                    }
+
                     if (coluna.key === 'quantidade') {
                       return (
                         <TableCell key={coluna.key}>

@@ -33,6 +33,7 @@ export function TelaConsignatarios() {
   }, [])
   
   const NomeColunaConsignatarios = [
+    { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
     { key: 'nome', label: 'NOME', minWidth: 250 },
     { key: 'documento', label: 'CNPJ / CPF', minWidth: 175 },
     { key: 'telefone', label: 'TELEFONE', minWidth: 170 },

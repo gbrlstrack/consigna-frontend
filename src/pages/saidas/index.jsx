@@ -34,6 +34,7 @@ export function TelaSaidas() {
   }, []);
 
   const nomeColunasSaidas = [
+    { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
     { key: 'descricao', label: 'DESCRIÇÃO', minWidth: 200 },
     { key: 'valorDeVenda', label: 'VALOR', minWidth: 60 },
     { key: 'quantidade', label: 'QTD', minWidth: 60 },

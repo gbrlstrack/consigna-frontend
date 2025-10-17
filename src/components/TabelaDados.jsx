@@ -24,12 +24,10 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar,
                 },
               }}
             >
-              <TableCell style={{ minWidth: 120, color: tema.palette.corTextoLateral}}
-              sx={{ '&.MuiTableCell-root': {marginLeft: 2, paddingLeft: 3}}}>
-                AÇÕES</TableCell>
 
               {colunas.map((coluna) => (
-                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth, color:tema.palette.corTextoLateral}}>
+                <TableCell key={coluna.key} style={{ minWidth: coluna.minWidth, color:tema.palette.corTextoLateral}}
+                sx={{textAlign: coluna.key == 'acoes' ? 'center' : 'left'}}>
                   {coluna.label}
                 </TableCell>
               ))}
@@ -47,33 +45,39 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar,
             ) : (
               linhas.map((linha) => (
                 <TableRow hover tabIndex={-1} key={linha.id} sx={{ '& .MuiTableCell-body': { padding: '8px' } }}>
-                  <TableCell align="center">
-                    
-                    {onEditar && (
-                      <IconButton aria-label="edit" color="primary" onClick={() => onEditar(linha)}>
-                        <EditIcon />
-                      </IconButton>
-                    )}
-
-                    {onDeletar && (
-                      <IconButton aria-label="delete" color="error" onClick={() => onDeletar(linha)}>
-                        <DeleteIcon />
-                      </IconButton>
-                    )}
-
-                    {onAdicionar && (
-                      <BotaoVariante
-                        variacaoBotao="botaoPadrao"
-                        startIcon={<AddCircleOutlineIcon />}
-                        sx={{ width: '100px', height: '30px' }}
-                        onClick={() => onAdicionar(linha)}
-                      >
-                        ADD
-                      </BotaoVariante>
-                    )}
-                  </TableCell>
-
                   {colunas.map((coluna) => {
+
+                    if(coluna.key === 'acoes'){
+                      return(
+                        <TableCell align='center'>
+                    
+                          {onEditar && (
+                            <IconButton aria-label="edit" color="primary" onClick={() => onEditar(linha)}>
+                              <EditIcon />
+                            </IconButton>
+                          )}
+
+                          {onDeletar && (
+                            <IconButton aria-label="delete" color="error" onClick={() => onDeletar(linha)}>
+                              <DeleteIcon />
+                            </IconButton>
+                          )}
+
+                          {onAdicionar && (
+                            <BotaoVariante
+                              variacaoBotao="botaoPadrao"
+                              startIcon={<AddCircleOutlineIcon />}
+                              sx={{ width: '100px', height: '30px' }}
+                              onClick={() => onAdicionar(linha)}
+                            >
+                              ADD
+                            </BotaoVariante>
+                          )}
+                        </TableCell>
+                      )
+                    }
+
+
                     const value = linha[coluna.key];
                     return <TableCell key={coluna.key}>{value}</TableCell>;
                   })}

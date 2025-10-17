@@ -11,7 +11,7 @@ import EditarPecasDrawer from '../../components/EditarPecasDrawer';
 import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 import { ModalErro } from '../../components/ModalErro';
 import { listarConsignatarios } from "../../services/consignatario";
-import { getLoteById, updateLote } from "../../services/lote";
+import { getLoteById, } from "../../services/lote";
 //import useUsers from '../../hooks/useUsers';
 
 export function TelaEditarLote() {
@@ -60,6 +60,7 @@ export function TelaEditarLote() {
     );
 
     const NomeColunasNovoLote = [
+        { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
         { key: 'descricao', label: 'DESCRICAO', minWidth: 200 },
         { key: 'valor', label: 'VALOR', minWidth: 60 },
         { key: 'quantidade', label: 'QTD', minWidth: 60 },
