@@ -6,99 +6,89 @@ import {
   validarDescricao, validarQuantidade, validarCodigoDeBarras, validarValor, validarMargem,
   calcularValorVenda, calcularMargemLucro 
 } from "../utils/validacoes";
+import LabelComInputVariante from "./LabelComInputVariante";
 import { ModalErro } from "./ModalErro";
 import { editarPeca } from "../services/pecas";
 
 export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
-  const [descricao, setDescricao] = useState('');
-  const [categoria, setCategoria] = useState('');
-  const [quantidade, setQuantidade] = useState('');
-  const [palavras_chave, setPalavrasChave] = useState('');
-  const [codigo_de_barras, setCodigoDeBarras] = useState('');
-  const [valorDeRepasse, setValorDeRepasse] = useState('');
-  const [margem_lucro, setMargemLucro] = useState('');
-  const [valorDeVenda, setValorDeVenda] = useState('');
-  const [valorMinimo, setValorMinimo] = useState('');
+  const tema = useTheme();
+  const isSmallScreen = useMediaQuery('(max-width:600px)');
+
+  const [form, setForm] = useState({
+    descricao: '',
+    categoria: '',
+    quantidade: '',
+    palavras_chave: '',
+    codigo_de_barras: '',
+    valorDeRepasse: '',
+    margem_lucro: '',
+    valorDeVenda: '',
+    valorMinimo: ''
+  });
   const [erros, setErros] = useState({});
   const [erroGeral, setErroGeral] = useState('');
   const [abrirModalErro, setAbrirModalErro] = useState(false);
 
-  const tema = useTheme();
-  const isSmallScreen = useMediaQuery('(max-width:600px)');
+  const somenteNumeros = (valor) => valor.replace(/\D/g, "");
 
   useEffect(() => {
-    if (peca) {
-      setDescricao(peca.descricao || '');
-      setCategoria(peca.categoria || '');
-      setQuantidade(peca.quantidade || '');
-      setPalavrasChave(peca.palavras_chave || '');
-      setCodigoDeBarras(peca.codigo_de_barras || '');
-      setValorDeRepasse(peca.valorDeRepasse || '');
-      setMargemLucro(peca.margem_lucro || '');
-      setValorDeVenda(peca.valorDeVenda || '');
-      setValorMinimo(peca.valorMinimo || '');
-    }
+    if (peca) setForm({
+      descricao: peca.descricao || '',
+      categoria: peca.categoria || '',
+      quantidade: peca.quantidade || '',
+      palavras_chave: peca.palavras_chave || '',
+      codigo_de_barras: peca.codigo_de_barras || '',
+      valorDeRepasse: peca.valorDeRepasse || '',
+      margem_lucro: peca.margem_lucro || '',
+      valorDeVenda: peca.valorDeVenda || '',
+      valorMinimo: peca.valorMinimo || ''
+    });
   }, [peca]);
 
-  useEffect(() => {
-    setErros({
-      descricao: !descricao ? "Descrição é obrigatória" : descricao && !validarDescricao(descricao) ? "Descrição deve ter ao menos 3 caracteres" : "",
-      quantidade: !quantidade ? "Quantidade obrigatória" : quantidade && !validarQuantidade(quantidade) ? "Quantidade deve ser maior que 0" : "",
-      codigo_de_barras: codigo_de_barras && !validarCodigoDeBarras(codigo_de_barras) ? "Código de barras inválido" : "",
-      valorDeRepasse: !valorDeRepasse ? "Valor de repasse é obrigatório" : valorDeRepasse && !validarValor(valorDeRepasse) ? "Valor de repasse inválido" : "",
-      valorDeVenda: !valorDeVenda ? "Valor de venda é obrigatório" : valorDeVenda && !validarValor(valorDeVenda) ? "Valor de venda inválido" : "",
-      margem_lucro: margem_lucro && !validarMargem(margem_lucro) ? "Margem inválida" : ""
-    });
-  }, [descricao, quantidade, codigo_de_barras, valorDeRepasse, valorDeVenda, margem_lucro]);
+  const handleChange = (campo, valor) => {
+    setForm(prev => ({ ...prev, [campo]: valor }));
+
+    setErros(prevErros => ({
+      ...prevErros,
+      descricao: campo === 'descricao' ? (!valor ? "Descrição é obrigatória" : !validarDescricao(valor) ? "Descrição deve ter ao menos 3 caracteres" : "") : prevErros.descricao,
+      quantidade: campo === 'quantidade' ? (!valor ? "Quantidade obrigatória" : !validarQuantidade(valor) ? "Quantidade deve ser maior que 0" : "") : prevErros.quantidade,
+      codigo_de_barras: campo === 'codigo_de_barras' ? (valor && !validarCodigoDeBarras(valor) ? "Código de barras inválido" : "") : prevErros.codigo_de_barras,
+      valorDeRepasse: campo === 'valorDeRepasse' ? (!valor ? "Valor de repasse é obrigatório" : !validarValor(valor) ? "Valor de repasse inválido" : "") : prevErros.valorDeRepasse,
+      valorDeVenda: campo === 'valorDeVenda' ? (!valor ? "Valor de venda é obrigatório" : !validarValor(valor) ? "Valor de venda inválido" : "") : prevErros.valorDeVenda,
+      margem_lucro: campo === 'margem_lucro' ? (valor && !validarMargem(valor) ? "Margem inválida" : "") : prevErros.margem_lucro
+    }));
+  };
 
   const resetForm = () => {
-    setDescricao(''); setCategoria(''); setQuantidade('');
-    setPalavrasChave(''); setCodigoDeBarras('');
-    setValorDeRepasse(''); setMargemLucro('');
-    setValorDeVenda(''); setValorMinimo('');
+    setForm({
+      descricao: '',
+      categoria: '',
+      quantidade: '',
+      palavras_chave: '',
+      codigo_de_barras: '',
+      valorDeRepasse: '',
+      margem_lucro: '',
+      valorDeVenda: '',
+      valorMinimo: ''
+    });
     setErros({});
     setErroGeral('');
   };
 
-  const somenteNumeros = (valor) => valor.replace(/\D/g, "");
-
   const atualizarValorVenda = (novoRepasse, novaMargem) => {
-    const venda = calcularValorVenda(novoRepasse || valorDeRepasse, novaMargem || margem_lucro);
-    setValorDeVenda(venda.toString());
+    const venda = calcularValorVenda(novoRepasse ?? form.valorDeRepasse, novaMargem ?? form.margem_lucro);
+    handleChange('valorDeVenda', venda.toString());
   };
 
   const atualizarMargem = (novoVenda, novoRepasse) => {
-    const margem = calcularMargemLucro(novoRepasse || valorDeRepasse, novoVenda || valorDeVenda);
-    setMargemLucro(margem.toString());
+    const margem = calcularMargemLucro(novoRepasse ?? form.valorDeRepasse, novoVenda ?? form.valorDeVenda);
+    handleChange('margem_lucro', margem.toString());
   };
 
   const handleSalvar = async () => {
-
-    const possuiErro = Object.values(erros).some(msg => msg !== "");
-    if (possuiErro) {
-      setErroGeral("Corrija os erros antes de salvar.");
-      setAbrirModalErro(true);
-      return;
-    }
-
-  const pecaAtualizada = {
-      ...peca, 
-      descricao,
-      categoria,
-      quantidade,
-      palavras_chave,
-      codigo_de_barras,
-      valorDeRepasse,
-      margem_lucro,
-      valorDeVenda,
-      valorMinimo,
-    };
-
     try {
-      const resp = await editarPeca(peca.id, pecaAtualizada);
-
+      const resp = await editarPeca(peca.id, form);
       if (onSave) onSave(resp.data);
-
       resetForm();
       onClose();
     } catch (erro) {
@@ -108,69 +98,63 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
     }
   };
 
-
-
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
       <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
-          
+
           <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}>EDITAR PEÇA</Typography>
           <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>Informações Gerais</Typography>
 
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
-            <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Descrição</Typography>
-            <InputVariante value={descricao} onChange={e => setDescricao(e.target.value)} size="small"
+          <LabelComInputVariante label="Descrição" obrigatorio>
+            <InputVariante value={form.descricao} onChange={e => handleChange('descricao', e.target.value)} size="small"
               error={!!erros.descricao} helperText={erros.descricao} />
-          </Box>
+          </LabelComInputVariante>
+
+          <LabelComInputVariante label="Categoria">
+            <InputVariante value={form.categoria} onChange={e => handleChange('categoria', e.target.value)} size="small"/>
+          </LabelComInputVariante>
 
           <Box sx={{ display: "flex", gap: 2 }}>
-            <Box sx={{ flex: 3, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Categoria</Typography>
-              <InputVariante value={categoria} onChange={e => setCategoria(e.target.value)} size="small"/>
-            </Box>
-            <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>QTD</Typography>
-              <InputVariante value={quantidade} onChange={e => setQuantidade(somenteNumeros(e.target.value))} size="small"
+            <LabelComInputVariante label="Quantidade" obrigatorio>
+              <InputVariante value={form.quantidade} onChange={e => handleChange('quantidade', somenteNumeros(e.target.value))} size="small"
                 error={!!erros.quantidade} helperText={erros.quantidade} />
-            </Box>
-          </Box>
+            </LabelComInputVariante>
 
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.2 }}>
-            <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Códigos de Barras</Typography>
-            <InputVariante value={codigo_de_barras} onChange={e => setCodigoDeBarras(somenteNumeros(e.target.value))} size="small"
-              error={!!erros.codigo_de_barras} helperText={erros.codigo_de_barras} />
+            <LabelComInputVariante label="Código de Barras">
+              <InputVariante value={form.codigo_de_barras} onChange={e => handleChange('codigo_de_barras', somenteNumeros(e.target.value))} size="small"
+                error={!!erros.codigo_de_barras} helperText={erros.codigo_de_barras} />
+            </LabelComInputVariante>
           </Box>
 
           <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>Informações de valor</Typography>
+
           <Box sx={{ display: "flex", gap: 2 }}>
-            <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Valor repasse</Typography>
-              <InputVariante value={valorDeRepasse} onChange={e => { setValorDeRepasse(somenteNumeros(e.target.value)); atualizarValorVenda(somenteNumeros(e.target.value), margem_lucro); }} size="small"
+            <LabelComInputVariante label="Valor de Repasse" obrigatorio>
+              <InputVariante value={form.valorDeRepasse} onChange={e => { handleChange('valorDeRepasse', somenteNumeros(e.target.value)); atualizarValorVenda(somenteNumeros(e.target.value), form.margem_lucro); }} size="small"
                 error={!!erros.valorDeRepasse} helperText={erros.valorDeRepasse} />
-            </Box>
-            <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Margem Lucro</Typography>
-              <InputVariante value={margem_lucro} onChange={e => { setMargemLucro(somenteNumeros(e.target.value)); atualizarValorVenda(valorDeRepasse, somenteNumeros(e.target.value)); }} size="small"
+            </LabelComInputVariante>
+
+            <LabelComInputVariante label="Margem de Lucro">
+              <InputVariante value={form.margem_lucro} onChange={e => { handleChange('margem_lucro', somenteNumeros(e.target.value)); atualizarValorVenda(form.valorDeRepasse, somenteNumeros(e.target.value)); }} size="small"
                 error={!!erros.margem_lucro} helperText={erros.margem_lucro} />
-            </Box>
+            </LabelComInputVariante>
           </Box>
 
           <Box sx={{ display: "flex", gap: 2 }}>
-            <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Valor de Venda</Typography>
-              <InputVariante value={valorDeVenda} onChange={e => { setValorDeVenda(somenteNumeros(e.target.value)); atualizarMargem(somenteNumeros(e.target.value), valorDeRepasse); }} size="small"
+            <LabelComInputVariante label="Valor de Venda" obrigatorio>
+              <InputVariante value={form.valorDeVenda} onChange={e => { handleChange('valorDeVenda', somenteNumeros(e.target.value)); atualizarMargem(somenteNumeros(e.target.value), form.valorDeRepasse); }} size="small"
                 error={!!erros.valorDeVenda} helperText={erros.valorDeVenda} />
-            </Box>
-            <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
-              <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '20px' : '24px', color: tema.palette.corTextoSegundario }}>Valor mínimo</Typography>
-              <InputVariante value={valorMinimo} onChange={e => setValorMinimo(somenteNumeros(e.target.value))} size="small" />
-            </Box>
+            </LabelComInputVariante>
+
+            <LabelComInputVariante label="Valor Mínimo">
+              <InputVariante value={form.valorMinimo} onChange={e => handleChange('valorMinimo', somenteNumeros(e.target.value))} size="small" />
+            </LabelComInputVariante>
           </Box>
 
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
+        <Box sx={{ display: 'flex', gap: 2, padding: 3 }}>
           <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={handleSalvar} size='large'>Salvar</BotaoVariante>
           <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }} size='large'>Cancelar</BotaoVariante>
         </Box>
