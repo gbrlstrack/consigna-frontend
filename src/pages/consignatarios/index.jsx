@@ -22,6 +22,20 @@ export function TelaConsignatarios() {
   const [abrirModalErro, setAbrirModalErro] = useState(false);
   const [erroGeral, setErroGeral] = useState('');
 
+  const NomeColunaConsignatarios = [
+    { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
+    { key: 'nome', label: 'NOME', minWidth: 250 },
+    { key: 'documento', label: 'CNPJ / CPF', minWidth: 175 },
+    { key: 'telefone', label: 'TELEFONE', minWidth: 170 },
+    { key: 'email', label: 'E-MAIL', minWidth: 220 },
+  ];
+
+  const consignatariosFiltrados = consignatarios.filter(c =>
+    NomeColunaConsignatarios.some(col =>
+    String(c[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
+    )
+  );
+
   async function atualizarListaConsignatarios() {
     try {
       const resp = await listarConsignatarios();
@@ -40,20 +54,6 @@ export function TelaConsignatarios() {
     atualizarListaConsignatarios();
   }, [])
   
-  const NomeColunaConsignatarios = [
-    { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
-    { key: 'nome', label: 'NOME', minWidth: 250 },
-    { key: 'documento', label: 'CNPJ / CPF', minWidth: 175 },
-    { key: 'telefone', label: 'TELEFONE', minWidth: 170 },
-    { key: 'email', label: 'E-MAIL', minWidth: 220 },
-  ];
-
-  const consignatariosFiltrados = consignatarios.filter(c =>
-    NomeColunaConsignatarios.some(col =>
-    String(c[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
-    )
-  );
-
   function handleDeletarConsignatario(id) {
     deletarConsignatario(id)
     .then(() => {atualizarListaConsignatarios()})
@@ -72,7 +72,6 @@ export function TelaConsignatarios() {
         
         <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />} sx={{ width:'120px' }} 
         onClick={() => setDrawerNovoOpen(true)}> NOVO </BotaoVariante>
-
       </Box>
 
       <Box marginBlockStart={'15px'}>
@@ -85,13 +84,8 @@ export function TelaConsignatarios() {
       onSave={() => {atualizarListaConsignatarios()}}/>
 
       {consignatarioEditar && (
-        <EditarConsignatarioDrawer
-          open={drawerEditarOpen}
-          consignatario={consignatarioEditar}
-          onClose={() => {
-            setDrawerEditarOpen(false);
-            setConsignatarioEditar(null);
-          }}
+        <EditarConsignatarioDrawer open={drawerEditarOpen} consignatario={consignatarioEditar}
+          onClose={() => { setDrawerEditarOpen(false); setConsignatarioEditar(null);}}
           onSave={async () => {
             await atualizarListaConsignatarios();
             setDrawerEditarOpen(false);
@@ -99,7 +93,6 @@ export function TelaConsignatarios() {
           }}
         />
       )}
-
       
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} 
       onConfirm={()=> {handleDeletarConsignatario(consignatarioDeletar.id); setAbrirModal(false)}}
