@@ -5,36 +5,66 @@ import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState,} from "react";
 import useLote from '../../hooks/useLote';
 import { ModalConfirmacao } from '../../components/ModalConfirmacao';
+import { SeletorOrdenacao } from '../../components/SeletorOrdenacao';
+import { BotaoFiltros } from '../../components/BotaoFiltros';
+import { ModalFiltros } from '../../components/ModalFiltrosLotes';
 
 export function TelaLotes() {
-  const navegacao = useNavigate();
-  const [pesquisa, setPesquisa] = useState("");
-  const { destroy, lotesList } = useLote();
 
+  const [pesquisa, setPesquisa] = useState("");
   const [abrirModal, setAbrirModal] = useState(false);
   const [loteDeletar, setLoteDeletar] = useState(null);
+  const [abrirModalFiltros, setAbrirModalFiltros] = useState(false);
+
+  const { destroy, lotesList } = useLote();
+  const navegacao = useNavigate();
 
   const nomeColunasLotes = [
     { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
     { key: 'id', label: 'N° LOTE', minWidth: 60 },
     { key: 'consignatario', label: 'CONSIGNATÁRIO', minWidth: 250 },
     { key: 'status', label: 'STATUS', minWidth: 80 },
-    { key: 'dataEntrada', label: 'DATA DE ENTRADA', minWidth: 60 },
-    { key: 'dataFechamento', label: 'DATA DE FECHAMENTO', minWidth: 60 }
+    { key: 'data_entrada', label: 'DATA DE ENTRADA', minWidth: 60 },
+    { key: 'data_fechamento', label: 'DATA DE FECHAMENTO', minWidth: 60 },
+    { key: 'valor_total', label:'VALOR TOTAL', minWidth:60}
   ];
+
+  const opcoesOrdenacao = [
+    { id: 1, por: "n° lote" },
+    { id: 2, por: "Consignatário" },
+    { id: 3, por: "Data de entrada" },
+    { id: 4, por: "Data de Fechamento" },
+  ];
+
+  const [ordenacaoSelecionada, setOrdenacaoSelecionada] = useState(opcoesOrdenacao[3])
+
+  const navegarNovoLote = () => {
+    navegacao('/novo-lote');
+  };
 
   const lotesFiltrados = lotesList?.filter(l =>
     nomeColunasLotes.some(col =>
       String(l[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
     )
-  ).map((lote) => ({ ...lote, consignatario: lote.consignatario.nome }));
+  ).map((lote) => ({ ...lote, consignatario: lote.consignatario.nome })) || [];
 
-  const navegarNovoLote = () => {
-    navegacao('/novo-lote');
-  };
+  const lotesOrdenados = [...lotesFiltrados].sort((a, b) => {
+    switch (ordenacaoSelecionada?.id) {
+      case 1: 
+        return a.id - b.id;
+      case 2: 
+        return a.consignatario.localeCompare(b.consignatario);
+      case 3: 
+        return new Date(b.data_entrada) - new Date(a.data_entrada);
+      case 4: 
+        return new Date(b.data_fechamento) - new Date(a.data_fechamento);
+      default:
+        return 0;
+    }
+  });
 
   const handleDeletarLote = () => {
     if (loteDeletar) {
@@ -51,12 +81,23 @@ export function TelaLotes() {
         <BarraPesquisa placeholder={'Pesquisar por Lotes...'} value={pesquisa}
           onChange={(e) => setPesquisa(e.target.value)} />
 
-        <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />}
+        <Box display={'flex'}flexDirection={'row'} gap={3}>
+
+          <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />}
           sx={{ width: '120px' }} onClick={navegarNovoLote}>NOVO</BotaoVariante>
+
+          <Typography fontStyle={'italic'} display={'flex'} alignItems={'center'} marginInlineEnd={'-15px'}>Ordenar por:</Typography>
+
+          <SeletorOrdenacao por={opcoesOrdenacao} value={ordenacaoSelecionada} onChange={setOrdenacaoSelecionada}/>
+
+          <BotaoFiltros onClick={()=> setAbrirModalFiltros(true)}></BotaoFiltros>
+
+        </Box>
+
       </Box>
 
-      <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={nomeColunasLotes} linhas={lotesFiltrados}
+      <Box marginBlockStart={'20px'}>
+        <TabelaDados colunas={nomeColunasLotes} linhas={lotesOrdenados}
           onEditar={(lote) => navegacao(`/editar-lote/${lote.id}`)}
           onDeletar={(lote) => { setLoteDeletar(lote); setAbrirModal(true); }}
           mensagemVazia={'Sem dados de lotes'} />
@@ -65,6 +106,8 @@ export function TelaLotes() {
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)}
         onConfirm={handleDeletarLote} titulo="Deletar Lote" mensagem="Deseja deletar este lote?" 
       />
+
+      <ModalFiltros open={abrirModalFiltros} onClose={() => setAbrirModalFiltros(false)} onApply={NaN}></ModalFiltros>
       
     </TelaLayoutBase>
   )
