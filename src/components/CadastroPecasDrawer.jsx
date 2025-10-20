@@ -7,8 +7,15 @@ import {
   calcularValorVenda, calcularMargemLucro 
 } from "../utils/validacoes";
 import LabelComInputVariante from "./LabelComInputVariante";
+import { ModalErro } from "./ModalErro";
+import { SeletorCategoria } from "./SeletorCategoria";
 
 export default function CadastroPecasDrawer({ open, onClose, onSave }) {
+
+  const [erros, setErros] = useState({});
+  const [erroGeral, setErroGeral] = useState('');
+  const [abrirModalErro, setAbrirModalErro] = useState(false);
+
   const tema = useTheme();
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
@@ -23,8 +30,6 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
     valorDeVenda: '',
     valorMinimo: ''
   });
-
-  const [erros, setErros] = useState({});
 
   const somenteNumeros = (valor) => valor.replace(/\D/g, "");
 
@@ -72,6 +77,14 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   };
 
   const handleSalvar = () => {
+
+    if (!validarDescricao(form.descricao) || !validarQuantidade(form.quantidade) ||
+        !validarValor(form.valorDeRepasse) || !validarValor(form.valorDeVenda)) {
+          setErroGeral("Preencha os campos obrigatórios corretamente.");
+          setAbrirModalErro(true);
+          return;
+        }
+
     if (onSave) onSave(form);
     resetForm();
     onClose();
@@ -90,19 +103,18 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           <Box sx={{display: 'flex', flexDirection: 'column', gap: 1}}>
             <Typography>* Campos obrigatórios</Typography>
 
-            <LabelComInputVariante label="Descrição" obrigatorio>
+            <LabelComInputVariante label="Descrição" obrigatorio={true}>
               <InputVariante value={form.descricao} onChange={e => handleChange('descricao', e.target.value)} size="small"
                 error={!!erros.descricao} helperText={erros.descricao} />
             </LabelComInputVariante>
           </Box>
 
           <LabelComInputVariante label="Categoria">
-            <InputVariante value={form.categoria} onChange={e => handleChange('categoria', e.target.value)} size="small" />
+            <SeletorCategoria value={form.categoria} onChange={e => handleChange('categoria', e.target.value)}/>
           </LabelComInputVariante>
 
-
           <Box sx={{ display: "flex", gap: 2 }}>
-            <LabelComInputVariante label="Quantidade" obrigatorio>
+            <LabelComInputVariante label="Quantidade" obrigatorio={true}>
               <InputVariante value={form.quantidade} 
               onChange={e => handleChange('quantidade', somenteNumeros(e.target.value))} 
               size="small" error={!!erros.quantidade} helperText={erros.quantidade} />
@@ -164,6 +176,10 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
         </Box>
 
       </Box>
+
+      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} 
+      titulo="ERRO" mensagem={erroGeral}></ModalErro>
     </Drawer>
+
   );
 }

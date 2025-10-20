@@ -23,7 +23,7 @@ export const validarQuantidade = (quantidade) => {
 };
 
 export const validarCodigoDeBarras = (codigo) => {
-  if (!codigo) return true; // opcional
+  if (!codigo) return true; 
   return /^\d+$/.test(codigo);
 };
 

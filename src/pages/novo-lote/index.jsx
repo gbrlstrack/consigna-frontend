@@ -1,4 +1,4 @@
-import { Box, Typography } from '@mui/material';
+import { Box, Input, Typography } from '@mui/material';
 import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
@@ -12,8 +12,12 @@ import useLote from '../../hooks/useLote';
 import useUsers from '../../hooks/useUsers';
 import EditarPecasDrawer from '../../components/EditarPecasDrawer';
 import { ModalErro } from '../../components/ModalErro';
+import LabelComInputVariante from '../../components/LabelComInputVariante';
+import { InputVariante } from '../../components/InputVariante';
+import { v4 } from 'uuid';
 
 export function TelaNovoLote() {
+
     const [drawerOpen, setDrawerOpen] = useState(false);
     const [consignatarios, setConsignatarios] = useState([]);
     const [consignatarioSelecionado, setConsignatarioSelecionado] = useState(null);
@@ -21,22 +25,13 @@ export function TelaNovoLote() {
     const [openConfirmRemover, setOpenConfirmRemover] = useState(false);
     const [pecaSelecionada, setPecaSelecionada] = useState(null);
     const [pecasCadastradas, setPecasCadastradas] = useState([]);
-    const { save } = useLote();
-    const { userList } = useUsers();
     const [abrirModalErro, setAbrirModalErro] = useState(false);
     const [erroGeral, setErroGeral] = useState('');
     const [pecaEditar, setPecaEditar] = useState(null)
     const [drawerEditarOpen, setDrawerEditarOpen] = useState(false)
 
-    useEffect(() => {
-        listarConsignatarios()
-            .then(resp => setConsignatarios(resp.data))
-            .catch(erro => console.log(erro));
-    }, []);
-
-    const quantidadePecas = pecasCadastradas.reduce(
-        (total, peca) => total + (peca.quantidade ?? 1), 0
-    );
+    const { save } = useLote();
+    const { userList } = useUsers();
 
     const NomeColunasNovoLote = [
         { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
@@ -47,7 +42,32 @@ export function TelaNovoLote() {
         { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
     ];
 
-    const handleSavePeca = (novaPeca) => setPecasCadastradas(prev => [...prev, novaPeca]);
+    async function consignatariosAlfabetico() {
+        try {
+        const resp = await listarConsignatarios();
+        const ordenados = resp.data.sort((a, b) =>
+            a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
+        );
+        setConsignatarios(ordenados);
+        } catch (erro) {
+        console.error("Erro ao listar consignatários:", erro);
+        setErroGeral("Erro ao carregar lista de consignatários");
+        setAbrirModalErro(true);
+        }
+    }
+
+    useEffect(() => {
+        consignatariosAlfabetico();
+    }, []);
+
+    const quantidadePecas = pecasCadastradas.reduce(
+        (total, peca) => total + (parseInt(peca.quantidade) ?? 1), 0
+    );
+
+    const handleSavePeca = (novaPeca) => {
+        const novaComId = { ...novaPeca, localId: v4() };
+        setPecasCadastradas(prev => [...prev, novaComId]);
+    };
 
     const handleSaveLote = () => {
 
@@ -79,7 +99,7 @@ export function TelaNovoLote() {
     };
 
     const removerPeca = () => {
-        setPecasCadastradas(prev => prev.filter(p => p.id !== pecaSelecionada.id));
+        setPecasCadastradas(prev => prev.filter(p => p.localId !== pecaSelecionada.localId));
         setOpenConfirmRemover(false);
         setPecaSelecionada(null);
     };
@@ -103,6 +123,12 @@ export function TelaNovoLote() {
                     >ADICIONAR PEÇAS</BotaoVariante>
 
                     <CadastroPecasDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} onSave={handleSavePeca} />
+
+                    <Box display='flex' flexDirection='column'>
+                        <Typography variant='body1'>Data de Entrada</Typography>
+                        <InputVariante disabled value={new Date().toLocaleDateString('pt-BR')} 
+                        size='small' sx={{width:'150px'}}/>
+                    </Box>
 
                 </Box>
 
@@ -132,7 +158,9 @@ export function TelaNovoLote() {
             {pecaEditar && (
                 <EditarPecasDrawer open={drawerEditarOpen} onClose={() => setDrawerEditarOpen(false)} peca={pecaEditar}
                 onSave={(pecaAtualizada) => {
-                    setPecasCadastradas(prev => prev.map(p => p.id === pecaAtualizada.id ? pecaAtualizada : p));
+                    setPecasCadastradas(prev =>
+                        prev.map(p => p.localId === pecaAtualizada.localId ? pecaAtualizada : p)
+                    );
                 }}/>
             )}
 

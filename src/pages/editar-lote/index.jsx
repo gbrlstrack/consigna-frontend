@@ -26,7 +26,6 @@ export function TelaEditarLote() {
     const [pecaSelecionada, setPecaSelecionada] = useState(null);
     const [consignatarios, setConsignatarios] = useState([]);
     const [consignatarioSelecionado, setConsignatarioSelecionado] = useState(null);
-
     const [openConfirmRemover, setOpenConfirmRemover] = useState(false);
     const [abrirModalErro, setAbrirModalErro] = useState(false);
     const [erroGeral, setErroGeral] = useState('');
@@ -56,7 +55,7 @@ export function TelaEditarLote() {
     }, [id]);
 
     const quantidadePecas = pecasCadastradas.reduce(
-        (total, peca) => total + (peca.quantidade ?? 1), 0
+        (total, peca) => total + (parseInt(peca.quantidade) ?? 1), 0
     );
 
     const NomeColunasNovoLote = [
