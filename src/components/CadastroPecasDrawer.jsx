@@ -33,6 +33,20 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
   const somenteNumeros = (valor) => valor.replace(/\D/g, "");
 
+  const somenteNumerosDecimais = (valor) => {
+
+    let novoValor = valor.replace(/[^0-9.,]/g, '');
+
+    const partes = novoValor.split(/[,.]/);
+
+    if (partes.length > 2) {
+      novoValor = partes[0] + ',' + partes.slice(1).join('');
+    }
+
+    return novoValor;
+  };
+
+
   const handleChange = (campo, valor) => {
     setForm(prev => {
       const novoForm = { ...prev, [campo]: valor };
@@ -67,13 +81,19 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   };
 
   const atualizarValorVenda = (novoRepasse, novaMargem) => {
-    const venda = calcularValorVenda(novoRepasse ?? form.valorDeRepasse, novaMargem ?? form.margem_lucro);
-    handleChange('valorDeVenda', venda.toString());
+    const repasseNormalizado = (novoRepasse ?? form.valorDeRepasse).toString().replace(',', '.');
+    const margemNormalizada = (novaMargem ?? form.margem_lucro).toString().replace(',', '.');
+
+    const venda = calcularValorVenda(repasseNormalizado, margemNormalizada);
+    handleChange('valorDeVenda', venda ? venda.replace('.', ',') : '');
   };
 
   const atualizarMargem = (novoVenda, novoRepasse) => {
-    const margem = calcularMargemLucro(novoRepasse ?? form.valorDeRepasse, novoVenda ?? form.valorDeVenda);
-    handleChange('margem_lucro', margem.toString());
+    const vendaNormalizada = (novoVenda ?? form.valorDeVenda).toString().replace(',', '.');
+    const repasseNormalizado = (novoRepasse ?? form.valorDeRepasse).toString().replace(',', '.');
+
+    const margem = calcularMargemLucro(repasseNormalizado, vendaNormalizada);
+    handleChange('margem_lucro', margem ? margem.replace('.', ',') : '');
   };
 
   const handleSalvar = () => {
@@ -98,7 +118,6 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
             CADASTRO DE PEÇAS</Typography>
           <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>
             Informações Gerais</Typography>
-
 
           <Box sx={{display: 'flex', flexDirection: 'column', gap: 1}}>
             <Typography>* Campos obrigatórios</Typography>
@@ -134,16 +153,16 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
             <LabelComInputVariante label="Valor de Repasse" obrigatorio>
               <InputVariante value={form.valorDeRepasse} onChange={e => { 
-                handleChange('valorDeRepasse', somenteNumeros(e.target.value)); 
-                atualizarValorVenda(somenteNumeros(e.target.value), form.margem_lucro); 
+                handleChange('valorDeRepasse', somenteNumerosDecimais(e.target.value)); 
+                atualizarValorVenda(somenteNumerosDecimais(e.target.value), form.margem_lucro); 
               }} size="small"
                 error={!!erros.valorDeRepasse} helperText={erros.valorDeRepasse} />
             </LabelComInputVariante>
 
             <LabelComInputVariante label="Margem de Lucro">
               <InputVariante value={form.margem_lucro} onChange={e => { 
-                handleChange('margem_lucro', somenteNumeros(e.target.value)); 
-                atualizarValorVenda(form.valorDeRepasse, somenteNumeros(e.target.value)); 
+                handleChange('margem_lucro', somenteNumerosDecimais(e.target.value)); 
+                atualizarValorVenda(form.valorDeRepasse, somenteNumerosDecimais(e.target.value)); 
               }} size="small"
                 error={!!erros.margem_lucro} helperText={erros.margem_lucro} />
             </LabelComInputVariante>
@@ -154,15 +173,15 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
             
             <LabelComInputVariante label="Valor de Venda" obrigatorio>
               <InputVariante value={form.valorDeVenda} onChange={e => { 
-                handleChange('valorDeVenda', somenteNumeros(e.target.value)); 
-                atualizarMargem(somenteNumeros(e.target.value), form.valorDeRepasse); 
+                handleChange('valorDeVenda', somenteNumerosDecimais(e.target.value)); 
+                atualizarMargem(somenteNumerosDecimais(e.target.value), form.valorDeRepasse); 
               }} size="small"
                 error={!!erros.valorDeVenda} helperText={erros.valorDeVenda} />
             </LabelComInputVariante>
           
             <LabelComInputVariante label="Valor Mínimo">
               <InputVariante value={form.valorMinimo} onChange={e => 
-                handleChange('valorMinimo', somenteNumeros(e.target.value))} size="small" />
+                handleChange('valorMinimo', somenteNumerosDecimais(e.target.value))} size="small" />
             </LabelComInputVariante>
         
           </Box>

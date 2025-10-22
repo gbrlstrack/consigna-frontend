@@ -29,30 +29,55 @@ export const validarCodigoDeBarras = (codigo) => {
 
 export const validarValor = (valor) => {
   if (!valor) return false;
-  const numero = Number(valor.toString().replace(',', '.'));
+
+  const valorLimpo = valor
+    .toString()
+    .trim()
+    .replace(/\s/g, '')
+    .replace(/\./g, '')
+    .replace(',', '.');        
+
+  const numero = parseFloat(valorLimpo);
   return !isNaN(numero) && numero > 0;
 };
 
 export const validarMargem = (margem) => {
-  if (!margem && margem !== 0) return true; 
-  const numero = Number(margem.toString().replace(',', '.'));
+  if (!margem && margem !== 0) return true;
+
+  const margemLimpa = margem
+    .toString()
+    .trim()
+    .replace(/\s/g, '')
+    .replace(/\./g, '')
+    .replace(',', '.');
+
+  const numero = parseFloat(margemLimpa);
   return !isNaN(numero) && numero >= 0;
 };
 
 export const calcularValorVenda = (repasse, margem) => {
+  if (!repasse || !margem) return '';
+
   const r = parseFloat(repasse.toString().replace(',', '.'));
   const m = parseFloat(margem.toString().replace(',', '.'));
+
   if (!isNaN(r) && !isNaN(m)) {
     return (r * (1 + m / 100)).toFixed(2);
   }
+
   return '';
 };
 
 export const calcularMargemLucro = (repasse, venda) => {
+  if (!repasse || !venda) return '';
+
   const r = parseFloat(repasse.toString().replace(',', '.'));
   const v = parseFloat(venda.toString().replace(',', '.'));
+
   if (!isNaN(r) && !isNaN(v) && r > 0) {
     return (((v - r) / r) * 100).toFixed(2);
   }
+
   return '';
 };
+
