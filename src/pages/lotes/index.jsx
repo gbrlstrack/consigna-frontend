@@ -39,7 +39,7 @@ export function TelaLotes() {
     { id: 4, por: "Data de Fechamento" },
   ];
 
-  const [ordenacaoSelecionada, setOrdenacaoSelecionada] = useState(opcoesOrdenacao[3])
+  const [ordenacaoSelecionada, setOrdenacaoSelecionada] = useState(opcoesOrdenacao[2])
 
   const navegarNovoLote = () => {
     navegacao('/novo-lote');

@@ -1,59 +1,104 @@
-import { Box, Typography } from "@mui/material";
-import { useState } from "react";
-import { CardUsuarios } from "../../components/CardUsuarios";
-import { BotaoVariante } from "../../components/BotaoVariante";
-import { TelaLayoutBase } from "../../layouts/TelaLayoutBase";
+import { Box } from "@mui/material";
+import { useState, useEffect } from "react";
+import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
+import { BarraPesquisa } from '../../components/BarraPesquisa';
+import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-import useUsers from "../../hooks/useUsers";
+import { TabelaDados } from '../../components/TabelaDados';
+import { ModalConfirmacao } from "../../components/ModalConfirmacao";
+import { ModalErro } from "../../components/ModalErro";
+import { getUsers} from "../../services/users";
+import ModalNovoUsuario from "../../components/ModalNovoUsuario";
+import ModalEditarUsuario from "../../components/ModalEditarUsuario";
 
 export function TelaUsuarios() {
-  const [novo, setNovo] = useState(false);
-  const { userList, save, update, destroy } = useUsers()
-  const adicionarUsuario = () => {
-    setNovo(true);
-  };
+  const [abrirModalNovo, setAbrirModalNovo] = useState(false);
+  const [abrirModalEditar, setAbrirModalEditar] = useState(false);
+  const [pesquisa, setPesquisa] = useState("");
+  const [usuarios, setUsuarios] = useState([]);
+  const [usuarioEditar, setUsuarioEditar] = useState(null);
+  const [abrirModalDelete, setAbrirModalDelete] = useState(false);
+  const [usuarioDeletar, setUsuarioDeletar] = useState(null);
+  const [abrirModalErro, setAbrirModalErro] = useState(false);
+  const [erroGeral, setErroGeral] = useState('');
 
-  const salvarUsuario = (usuarioSalvo) => {
-    if (usuarioSalvo.id) {
-      update(usuarioSalvo.id, usuarioSalvo)
-      return;
+  const NomeColunaUsuarios = [
+    { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
+    { key: 'nome', label: 'NOME', minWidth: 250 },
+    { key: 'usuario', label: 'USUÁRIO', minWidth: 175 },
+    { key: 'email', label: 'E-MAIL', minWidth: 220 },
+  ];
+
+  const usuariosFiltrados = usuarios.filter(u =>
+    NomeColunaUsuarios.some(col =>
+      String(u[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
+    )
+  );
+
+  async function atualizarListaUsuarios() {
+    try {
+      const resp = await getUsers();
+      const ordenados = resp.data.sort((a, b) =>
+        a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
+      );
+      setUsuarios(ordenados);
+    } catch (erro) {
+      console.error(erro);
+      setErroGeral("Erro ao carregar lista de usuários");
+      setAbrirModalErro(true);
     }
-    save(usuarioSalvo)
-    setNovo(false)
-  };
-
-  const handleClickDelete = (id) => {
-    destroy(id)
   }
 
-  return (
-    <TelaLayoutBase titulo={'USÚARIOS'} subtitulo={'/REDEFINIR SENHA'}>
+  useEffect(() => {
+    atualizarListaUsuarios();
+  }, []);
 
+  return (
+    <TelaLayoutBase titulo={'USUÁRIOS'} subtitulo={'/ALTERAR SENHA'}>
       <Box display={'flex'} flexDirection={'column'} gap={'4vh'}>
+        <BarraPesquisa placeholder={'Pesquisar por usuário...'} value={pesquisa}
+          onChange={(e) => setPesquisa(e.target.value)} />
 
         <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />}
-          sx={{ width: '120px' }} onClick={adicionarUsuario}>NOVO</BotaoVariante>
-
-        <Box>
-          {novo && (
-            <CardUsuarios
-              key={'index'}
-              novo={novo}
-              onSalvar={(usuarioSalvo) => salvarUsuario(usuarioSalvo)}
-            />
-          )}
-          {userList?.map((usuario, index) => (
-            <CardUsuarios
-              onDelete={handleClickDelete}
-              key={index}
-              usuario={usuario}
-              onSalvar={(usuarioSalvo) => salvarUsuario(usuarioSalvo, index)}
-            />
-          ))}
-        </Box>
-
+          sx={{ width: '120px' }} onClick={() => setAbrirModalNovo(true)}>
+          NOVO
+        </BotaoVariante>
       </Box>
-    </TelaLayoutBase>
-  )
-}
 
+      <Box marginBlockStart={'15px'}>
+        <TabelaDados colunas={NomeColunaUsuarios} linhas={usuariosFiltrados}
+          onEditar={(linha) => { setUsuarioEditar(linha); setAbrirModalEditar(true) }}
+          onDeletar={(linha) => { setAbrirModalDelete(true); setUsuarioDeletar(linha) }}
+          mensagemVazia={'Sem usuários cadastrados'} />
+      </Box>
+
+      {abrirModalNovo && (
+        <ModalNovoUsuario
+          open={abrirModalNovo}
+          onClose={() => setAbrirModalNovo(false)}
+          onSave={() => { atualizarListaUsuarios(); setAbrirModalNovo(false); }}
+        />
+      )}
+
+      {usuarioEditar && (
+        <ModalEditarUsuario
+          open={abrirModalEditar}
+          usuario={usuarioEditar}
+          onClose={() => { setAbrirModalEditar(false); setUsuarioEditar(null); }}
+          onSave={() => {
+            atualizarListaUsuarios();
+            setAbrirModalEditar(false);
+            setUsuarioEditar(null);
+          }}
+        />
+      )}  
+
+      <ModalErro
+        open={abrirModalErro}
+        onClose={() => setAbrirModalErro(false)}
+        titulo="ERRO"
+        mensagem={erroGeral}
+      />
+    </TelaLayoutBase>
+  );
+}

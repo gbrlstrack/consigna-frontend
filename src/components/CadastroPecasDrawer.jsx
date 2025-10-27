@@ -97,19 +97,26 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   };
 
   const handleSalvar = () => {
+    if (
+      !validarDescricao(form.descricao) ||
+      !validarQuantidade(form.quantidade) ||
+      !validarValor(form.valorDeRepasse) ||
+      !validarValor(form.valorDeVenda)
+    ) {
+      setErroGeral("Preencha os campos obrigatórios corretamente.");
+      setAbrirModalErro(true);
+      return;
+    }
 
-    if (!validarDescricao(form.descricao) || !validarQuantidade(form.quantidade) ||
-        !validarValor(form.valorDeRepasse) || !validarValor(form.valorDeVenda)) {
-          setErroGeral("Preencha os campos obrigatórios corretamente.");
-          setAbrirModalErro(true);
-          return;
-        }
+    const dadosParaSalvar = {
+      ...form,
+      valorMinimo: form.valorMinimo === '' ? form.valorDeRepasse : form.valorMinimo
+    };
 
-    if (onSave) onSave(form);
+    if (onSave) onSave(dadosParaSalvar);
     resetForm();
     onClose();
   };
-
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
       <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex', flexDirection: 'column' }}>

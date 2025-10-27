@@ -10,6 +10,7 @@ import { useState, useEffect } from "react";
 import { TabelaPecasSaidas } from '../../components/TabelaPecasSaidas';
 import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 import { listarPecas, pecaSaida } from '../../services/pecas';
+import { SeletorOrdenacao } from '../../components/SeletorOrdenacao';
 
 export function TelaSaidas() {
 
@@ -22,7 +23,7 @@ export function TelaSaidas() {
 
   useEffect(() => {
     listarPecas()
-      .then((resp) => { setPecasDisponiveis(resp.data) })
+      .then((resp) => {setPecasDisponiveis(resp.data) })
       .catch((erro) => console.log(erro));
   }, [])
 
@@ -40,8 +41,18 @@ export function TelaSaidas() {
     { key: 'quantidade', label: 'QTD', minWidth: 60 },
     { key: 'codigo', label: 'CÓDIGO', minWidth: 120 },
     { key: 'valorDeRepasse', label: 'VALOR REPASSE', minWidth: 60 },
+    { key: 'ValorMinimo', label: 'VALOR MIN', minWidth: 60 },
     { key: 'loteId', label: 'LOTE', minWidth: 60 },
   ];
+
+  const opcoesOrdenacao = [
+    { id: 1, por: "Descrição" },
+    { id: 2, por: "Valor de venda" },
+    { id: 3, por: "Codigo de barras" },
+    { id: 4, por: "n° do lote" },
+  ];
+  
+  const [ordenacaoSelecionada, setOrdenacaoSelecionada] = useState(opcoesOrdenacao[0])
 
   const valorTotal = pecasAdicionadas.reduce(
     (total, p) => total + p.quantidade * p.valorDeVenda, 0
@@ -52,11 +63,26 @@ export function TelaSaidas() {
     currency: 'BRL',
   }).format(valorTotal);
 
-  const pecasDisponiveisFiltradas = pecasDisponiveis.filter(p =>
+  const pecasFiltradas = pecasDisponiveis?.filter(p =>
     nomeColunasSaidas.some(col =>
-      String(p[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
+      String(p[col.key] ?? '').toLowerCase().includes(pesquisa.toLowerCase())
     )
-  )
+  ) || [];
+
+  const pecasDisponiveisOrdenadas = [...pecasFiltradas].sort((a, b) => {
+    switch (ordenacaoSelecionada?.id) {
+      case 1: 
+        return a.descricao.localeCompare(b.descricao);
+      case 2: 
+        return a.valorDeVenda - b.valorDeVenda;
+      case 3: 
+        return String(a.codigo).localeCompare(String(b.codigo));
+      case 4: 
+        return (a.loteId || 0) - (b.loteId || 0);
+      default:
+        return 0;
+    }
+  });
 
   const adicionarPeca = (peca) => {
     setPecasAdicionadas(prev => {
@@ -80,16 +106,15 @@ export function TelaSaidas() {
     setAbrirModal(false);
   };
 
-  const alterarValor = (peca, novoValor) => {
+  const alterarQtd = (peca, novaQtd, novaQtdStr) => {
     setPecasAdicionadas(prev =>
-      prev.map(p => p.id === peca.id ? { ...p, valor: novoValor } : p)
+      prev.map(p => p.id === peca.id ? { ...p, quantidade: novaQtd, quantidadeStr: novaQtdStr } : p)
     );
   };
 
-  const alterarQtd = (peca, novaQtd) => {
-    const qtd = isNaN(novaQtd) || novaQtd < 1 ? 1 : novaQtd;
+  const alterarValor = (peca, novoValor, novoValorStr) => {
     setPecasAdicionadas(prev =>
-      prev.map(p => p.id === peca.id ? { ...p, quantidade: qtd } : p)
+      prev.map(p => p.id === peca.id ? { ...p, valorDeVenda: novoValor, valorDeVendaStr: novoValorStr } : p)
     );
   };
 
@@ -108,16 +133,23 @@ export function TelaSaidas() {
 
         <Typography variant='h6' color='corTextoPrimario'>Peças Disponíveis</Typography>
 
-        <BarraPesquisa placeholder={'Pesquisar por Peças...'} value={pesquisa}
+        <Box display={'flex'} flexDirection={'row'} alignItems={'center'} gap={2}>
+
+          <BarraPesquisa placeholder={'Pesquisar por Peças...'} value={pesquisa}
           onChange={(e) => setPesquisa(e.target.value)}></BarraPesquisa>
 
-        <TabelaDados onAdicionar={adicionarPeca} colunas={nomeColunasSaidas} linhas={pecasDisponiveisFiltradas}
+          <Typography fontStyle={'italic'} display={'flex'} alignItems={'center'} marginInlineEnd={'-12px'}>Ordenar por:</Typography>   
+          <SeletorOrdenacao por={opcoesOrdenacao} value={ordenacaoSelecionada} onChange={setOrdenacaoSelecionada}/>
+
+        </Box>
+
+        <TabelaDados onAdicionar={adicionarPeca} colunas={nomeColunasSaidas} linhas={pecasDisponiveisOrdenadas}
           mensagemVazia={'Sem dados de peças'}></TabelaDados>
 
       </Box>
 
       <Box marginBlockStart={'15px'} display={'flex'} flexDirection={'column'} gap={'2vh'}>
-        <Typography variant='h6' color='corTextoPrimario'>Registro da Saída</Typography>
+        <Typography variant='h6' color='corTextoPrimario'>Carrinho de saída</Typography>
 
         <TabelaPecasSaidas onAlterarQtd={alterarQtd} onDeletar={removerPeca} colunas={nomeColunasSaidas}
           linhas={pecasAdicionadas} mensagemVazia={'Nenhuma peça adicionada'} onAlterarValor={alterarValor} />
@@ -145,4 +177,3 @@ export function TelaSaidas() {
     </TelaLayoutBase>
   )
 }
-

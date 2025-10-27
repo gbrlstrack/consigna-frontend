@@ -42,7 +42,6 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
     });
   };
 
-
   const handleTipoPessoa = (event, newTipo) => {
     if (newTipo !== null) {
       setForm(prev => ({ ...prev, tipoDocumento: newTipo, documento: '' }));

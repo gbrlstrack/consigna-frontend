@@ -6,7 +6,7 @@ import LabelComInputVariante from "./LabelComInputVariante";
 import { useState } from "react";
 import { Autocomplete, Box, TextField, useTheme } from "@mui/material";
 
-export  function DrawerCadastroCategoria({ open, onClose, onSave }) {
+export  function ModalCadastroCategoria({ open, onClose, onSave }) {
 
     const [nomeCategoria, setNomeCategoria] = useState('');
 
@@ -86,7 +86,7 @@ export function SeletorCategoria() {
         )}
       />
 
-      <DrawerCadastroCategoria
+      <ModalCadastroCategoria
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         onSave={(novaCategoria) => {

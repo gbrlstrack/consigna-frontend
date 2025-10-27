@@ -8,6 +8,23 @@ import DeleteIcon from '@mui/icons-material/Delete';
 export function TabelaPecasSaidas({ colunas, linhas, onAlterarQtd, onAlterarValor, onDeletar, mensagemVazia }) {
   const tema = useTheme();
 
+  const normalizarQuantidade = (linha, valorStr) => {
+    if (valorStr === "") return { valor: 0, valorStr: "" };
+    let qtd = parseInt(valorStr);
+    if (isNaN(qtd)) qtd = 1;
+    if (linha.quantidadeDisponivel != null && qtd > linha.quantidadeDisponivel) qtd = linha.quantidadeDisponivel;
+    if (qtd < 1) qtd = 1;
+    return { valor: qtd, valorStr: qtd.toString() };
+  };
+
+  const normalizarValor = (linha, valorStr) => {
+    if (valorStr === "") return { valor: 0, valorStr: "" };
+    let valor = parseFloat(valorStr);
+    if (isNaN(valor)) valor = 0;
+    if (linha.valorMinimo != null && valor < linha.valorMinimo) valor = linha.valorMinimo;
+    return { valor, valorStr: valor.toString() };
+  };
+
   return (
     <Paper sx={{ width: '98%', overflow: 'hidden', backgroundColor: tema.palette.corSegundaria }}>
       <TableContainer sx={{ maxHeight: 440 }}>
@@ -68,22 +85,28 @@ export function TabelaPecasSaidas({ colunas, linhas, onAlterarQtd, onAlterarValo
                             size="small"
                             sx={{ width: '70px' }}
                             inputProps={{ min: 1 }}
-                            onChange={(e) => onAlterarQtd(linha, parseInt(e.target.value) || 1)}
+                            onChange={(e) => {
+                              const { valor, valorStr } = normalizarQuantidade(linha, e.target.value);
+                              onAlterarQtd(linha, valor, valorStr);
+                            }}
                           />
                         </TableCell>
                       );
                     }
 
-                    if (coluna.key === 'valor') {
+                    if (coluna.key === 'valorDeVenda') {
                       return (
                         <TableCell key={coluna.key}>
                           <TextField
                             type="number"
-                            value={linha.valor}
+                            value={linha.valorDeVenda}
                             size="small"
                             sx={{ width: '90px' }}
                             inputProps={{ step: 0.01, min: 0 }}
-                            onChange={(e) => onAlterarValor(linha, parseFloat(e.target.value) || 0)}
+                            onChange={(e) => {
+                              const { valor, valorStr } = normalizarValor(linha, e.target.value);
+                              onAlterarValor(linha, valor, valorStr);
+                            }}
                           />
                         </TableCell>
                       );
