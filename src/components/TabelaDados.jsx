@@ -5,12 +5,15 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { BotaoVariante } from './BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { Margin } from '@mui/icons-material';
+import { TablePagination } from '@mui/material';
 
-export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar, mensagemVazia }) {
+export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanhoPagina, setTamanhoPagina,
+  onEditar, onDeletar, onAdicionar, mensagemVazia }) {
+
   const tema = useTheme();
 
   return (
-    <Paper sx={{ width: '98%', overflow: 'hidden', backgroundColor: tema.palette.corSegundaria }}>
+    <Paper sx={{ width: '98%', overflow: 'hidden', backgroundColor: tema.palette.corSegundaria, marginBlockEnd:'25px' }}>
       <TableContainer sx={{ maxHeight: 440 }}>
         <Table stickyHeader>
           <TableHead>
@@ -87,6 +90,21 @@ export function TabelaDados({ colunas, linhas, onEditar, onDeletar, onAdicionar,
           </TableBody>
         </Table>
       </TableContainer>
+
+      <TablePagination
+        count={total}       
+        page={pagina}
+        onPageChange={(e, novaPagina) => setPagina(novaPagina)}
+        rowsPerPage={tamanhoPagina}
+        onRowsPerPageChange={(e) => {
+          setTamanhoPagina(parseInt(e.target.value, 10));
+          setPagina(0);
+        }}
+        labelRowsPerPage="Por página:"
+        rowsPerPageOptions={[10, 20, 50]}
+        marginBottom={2}
+      />
+
     </Paper>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { Box } from '@mui/material';
 import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 import { BarraPesquisa } from '../../components/BarraPesquisa';
@@ -21,6 +21,9 @@ export function TelaConsignatarios() {
   const [consignatarioEditar, setConsignatarioEditar] = useState(null);
   const [abrirModalErro, setAbrirModalErro] = useState(false);
   const [erroGeral, setErroGeral] = useState('');
+  const [pagina, setPagina] = useState(0);
+  const [tamanhoPagina, setTamanhoPagina] = useState(10);
+  const [totalElementos, setTotalElementos] = useState(0);
 
   const NomeColunaConsignatarios = [
     { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
@@ -30,29 +33,27 @@ export function TelaConsignatarios() {
     { key: 'email', label: 'E-MAIL', minWidth: 220 },
   ];
 
-  const consignatariosFiltrados = consignatarios.filter(c =>
+  /*const consignatariosFiltrados = consignatarios.filter(c =>
     NomeColunaConsignatarios.some(col =>
     String(c[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
     )
-  );
+  );*/
 
-  async function atualizarListaConsignatarios() {
+  const atualizarListaConsignatarios = useCallback(async () => {
     try {
-      const resp = await listarConsignatarios();
-      const ordenados = resp.data.sort((a, b) =>
-        a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
-      );
-      setConsignatarios(ordenados);
+      const resp = await listarConsignatarios(pagina, tamanhoPagina, "nome,asc");
+      setConsignatarios(resp.data.content);
+      setTotalElementos(resp.data.totalElements);
     } catch (erro) {
       console.error("Erro ao listar consignatários:", erro);
       setErroGeral("Erro ao carregar lista de consignatários");
       setAbrirModalErro(true);
     }
-  }
+  }, [pagina, tamanhoPagina]);
 
   useEffect(() => {
     atualizarListaConsignatarios();
-  }, [])
+  }, [atualizarListaConsignatarios])
   
   function handleDeletarConsignatario(id) {
     deletarConsignatario(id)
@@ -75,9 +76,17 @@ export function TelaConsignatarios() {
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={NomeColunaConsignatarios} linhas={consignatariosFiltrados} 
-        onEditar={(linha) => {setConsignatarioEditar(linha); setDrawerEditarOpen(true)}} 
-        onDeletar={(linha) => {setAbrirModal(true); setConsignatarioDeletar(linha)}} mensagemVazia={'Sem dados de consignatários'}/>
+        <TabelaDados
+        colunas={NomeColunaConsignatarios}
+        linhas={consignatarios}
+        total={totalElementos}
+        pagina={pagina}
+        setPagina={setPagina}
+        tamanhoPagina={tamanhoPagina}
+        setTamanhoPagina={setTamanhoPagina}
+        onEditar={(linha) => {setConsignatarioEditar(linha); setDrawerEditarOpen(true)}}
+        onDeletar={(linha) => {setAbrirModal(true); setConsignatarioDeletar(linha)}}
+        mensagemVazia="Sem dados de consignatários"/>
       </Box>
 
       <NovoConsignatarioDrawer open={drawerNovoOpen} onClose={() => setDrawerNovoOpen(false) } 
