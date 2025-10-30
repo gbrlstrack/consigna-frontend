@@ -4,7 +4,7 @@ export const TelaLayoutBase = ( { children, titulo, subtitulo }) => {
     return(
         <Box height={'100%'} display={"flex"} flexDirection={'column'}>
             <Box display={'flex'} flexDirection={'row'} marginBlockStart={'4vh'} alignItems={'flex-end'}>
-                <Typography variant='h4' color='corTextoPrimario' fontWeight='bold'>
+                <Typography variant='h4' color='corTextoPrimario'>
                     {titulo}
                 </Typography>
 

@@ -3,13 +3,40 @@ import logo from '../../assets/logoConsigna.svg';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import { InputVariante } from '../../components/InputVariante';
 import { useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { login } from '../../services/login';
+import { ModalErro } from '../../components/ModalErro';
+import { Visibility, VisibilityOff } from '@mui/icons-material';
+import { IconButton, InputAdornment } from '@mui/material';
+import { useTheme } from '@mui/material';
 
 export function TelaLogin() {
 
-  const navegacao = useNavigate();
+  const [usuario, setUsuario] = useState('');
+  const [senha, setSenha] = useState('');
+  const [erro, setErro] = useState('');
+  const [modalErroAberto, setModalErroAberto] = useState(false);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
 
-  const entrar = () => {
-    navegacao('/consignatarios');
+  const navegacao = useNavigate();
+  const tema = useTheme();
+
+  const alternarVisibilidadeSenha = () => {
+    setMostrarSenha(!mostrarSenha);
+  };
+
+  const entrar = async () => {
+
+    try{
+      const response = await login(usuario, senha);
+      const token = response.data.token;
+      localStorage.setItem('token', token);
+      navegacao('/consignatarios');
+    } catch (error) {
+      console.error('Erro ao fazer login:', error);
+      setErro('Usuário ou senha inválidos.');
+      setModalErroAberto(true);
+    }
   };
 
   return (
@@ -41,13 +68,23 @@ export function TelaLogin() {
           <Typography variant="body1" color="corTextoPrimario" fontWeight="bold">
             Usuário
           </Typography>
-          <InputVariante fullWidth sx={{ mb: 2 }} />
+          <InputVariante fullWidth sx={{ mb: 2 }} value={usuario} onChange={(e) => setUsuario(e.target.value)}/>
 
           <Typography variant="body1" color="corTextoPrimario" fontWeight="bold">
             Senha
           </Typography>
-          
-          <InputVariante type="password" fullWidth />
+          <InputVariante type={mostrarSenha ? "text" : "password"} fullWidth value={senha}
+            onChange={(e) => setSenha(e.target.value)}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end" >
+                  <IconButton onClick={alternarVisibilidadeSenha} sx={{ color: tema.palette.corTextoPrimario }}>
+                    {mostrarSenha ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              )
+            }}
+          />
 
           <Link href="#" underline="hover" sx={{ fontSize: '0.8rem', display: 'block', mb: 4 }}>
             Esqueci minha senha
@@ -58,6 +95,9 @@ export function TelaLogin() {
           </BotaoVariante>
         </Paper>
       </Box>
+
+      <ModalErro titulo={'Erro no login'} mensagem={erro} open={modalErroAberto}
+      onClose={()=>setModalErroAberto(false)}></ModalErro>
 
     </Box>
   )

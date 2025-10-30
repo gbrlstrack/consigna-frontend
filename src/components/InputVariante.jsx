@@ -16,8 +16,8 @@ export const InputVariante = styled(TextField) ((cores) => ({
     borderRadius: '0',
   },
 
-  '& .MuiInputBase-input': {
-    backgroundColor: cores.theme.palette.corTextoLateral,
+  '& .MuiOutlinedInput-root': {
+    backgroundColor: cores.theme.palette.corTextoLateral, // deixa TODO o input branco
     borderRadius: '0',
   },
 
