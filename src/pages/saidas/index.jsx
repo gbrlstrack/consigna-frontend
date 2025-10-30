@@ -23,7 +23,7 @@ export function TelaSaidas() {
 
   useEffect(() => {
     listarPecas()
-      .then((resp) => {setPecasDisponiveis(resp.data) })
+      .then((resp) => {setPecasDisponiveis(resp.data.content) })
       .catch((erro) => console.log(erro));
   }, [])
 

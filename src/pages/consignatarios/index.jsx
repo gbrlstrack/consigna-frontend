@@ -21,6 +21,7 @@ export function TelaConsignatarios() {
   const [consignatarioEditar, setConsignatarioEditar] = useState(null);
   const [abrirModalErro, setAbrirModalErro] = useState(false);
   const [erroGeral, setErroGeral] = useState('');
+  const [typingTimeout, setTypingTimeout] = useState(null)
 
   const NomeColunaConsignatarios = [
     { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
@@ -32,14 +33,14 @@ export function TelaConsignatarios() {
 
   const consignatariosFiltrados = consignatarios.filter(c =>
     NomeColunaConsignatarios.some(col =>
-    String(c[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
+      String(c[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
     )
   );
 
-  async function atualizarListaConsignatarios() {
+  async function atualizarListaConsignatarios(searchTerm) {
     try {
-      const resp = await listarConsignatarios();
-      const ordenados = resp.data.sort((a, b) =>
+      const resp = await listarConsignatarios(0, 20, searchTerm);
+      const ordenados = resp.data.content.sort((a, b) =>
         a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
       );
       setConsignatarios(ordenados);
@@ -53,39 +54,55 @@ export function TelaConsignatarios() {
   useEffect(() => {
     atualizarListaConsignatarios();
   }, [])
-  
+
   function handleDeletarConsignatario(id) {
     deletarConsignatario(id)
-    .then(() => {atualizarListaConsignatarios()})
-    .catch((erro) => {
-      console.log(erro);
-      setErroGeral('Erro ao deletar consignatario. Tente novamente')
-      setAbrirModalErro(true)
-    });
+      .then(() => { atualizarListaConsignatarios() })
+      .catch((erro) => {
+        console.log(erro);
+        setErroGeral('Erro ao deletar consignatario. Tente novamente')
+        setAbrirModalErro(true)
+      });
   };
+
+  const handleSearch = (evt) => {
+    const searchTerm = evt.target.value;
+
+    // Se já existe um timeout em execução, cancela ele
+    if (typingTimeout) clearTimeout(typingTimeout);
+
+    // Cria um novo timeout que só vai rodar se o usuário parar de digitar
+    const timeout = setTimeout(() => {
+      atualizarListaConsignatarios(searchTerm);
+    }, 500); // espera 500ms
+
+    // Salva esse timeout no estado
+    setTypingTimeout(timeout);
+  }
 
   return (
     <TelaLayoutBase titulo={'CONSIGNATÁRIOS'} subtitulo={'/FORNECEDORES'}>
       <Box display={'flex'} flexDirection={'column'} gap={'4vh'}>
-        <BarraPesquisa placeholder={'Pesquisar por consignatario...'} value={pesquisa}
-          onChange={(e) => setPesquisa(e.target.value)}/>
-        
-        <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />} sx={{ width:'120px' }} 
-        onClick={() => setDrawerNovoOpen(true)}> NOVO </BotaoVariante>
+        <BarraPesquisa placeholder={'Pesquisar por consignatario...'} 
+          onChange={handleSearch}
+        />
+
+        <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />} sx={{ width: '120px' }}
+          onClick={() => setDrawerNovoOpen(true)}> NOVO </BotaoVariante>
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={NomeColunaConsignatarios} linhas={consignatariosFiltrados} 
-        onEditar={(linha) => {setConsignatarioEditar(linha); setDrawerEditarOpen(true)}} 
-        onDeletar={(linha) => {setAbrirModal(true); setConsignatarioDeletar(linha)}} mensagemVazia={'Sem dados de consignatários'}/>
+        <TabelaDados colunas={NomeColunaConsignatarios} linhas={consignatariosFiltrados}
+          onEditar={(linha) => { setConsignatarioEditar(linha); setDrawerEditarOpen(true) }}
+          onDeletar={(linha) => { setAbrirModal(true); setConsignatarioDeletar(linha) }} mensagemVazia={'Sem dados de consignatários'} />
       </Box>
 
-      <NovoConsignatarioDrawer open={drawerNovoOpen} onClose={() => setDrawerNovoOpen(false) } 
-      onSave={() => {atualizarListaConsignatarios()}}/>
+      <NovoConsignatarioDrawer open={drawerNovoOpen} onClose={() => setDrawerNovoOpen(false)}
+        onSave={() => { atualizarListaConsignatarios() }} />
 
       {consignatarioEditar && (
         <EditarConsignatarioDrawer open={drawerEditarOpen} consignatario={consignatarioEditar}
-          onClose={() => { setDrawerEditarOpen(false); setConsignatarioEditar(null);}}
+          onClose={() => { setDrawerEditarOpen(false); setConsignatarioEditar(null); }}
           onSave={async () => {
             await atualizarListaConsignatarios();
             setDrawerEditarOpen(false);
@@ -93,13 +110,13 @@ export function TelaConsignatarios() {
           }}
         />
       )}
-      
-      <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)} 
-      onConfirm={()=> {handleDeletarConsignatario(consignatarioDeletar.id); setAbrirModal(false)}}
-      titulo="Deletar consignatario" mensagem="Deseja deletar esse consignatario?"></ModalConfirmacao>
 
-      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} 
-      titulo="ERRO" mensagem={erroGeral}></ModalErro>
+      <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)}
+        onConfirm={() => { handleDeletarConsignatario(consignatarioDeletar.id); setAbrirModal(false) }}
+        titulo="Deletar consignatario" mensagem="Deseja deletar esse consignatario?"></ModalConfirmacao>
+
+      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)}
+        titulo="ERRO" mensagem={erroGeral}></ModalErro>
 
     </TelaLayoutBase>
   );

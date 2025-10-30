@@ -11,7 +11,7 @@ const useLote = () => {
     useEffect(() => {
         setIsLoading(true);
         listarLotes()
-            .then((response) => setLotesList(response.data))
+            .then((response) => setLotesList(response.data.content))
             .catch((error) => console.error("Erro ao buscar lotes:", error))
             .finally(() => setIsLoading(false));
     }, [shouldReload]);

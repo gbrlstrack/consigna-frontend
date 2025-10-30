@@ -25,7 +25,7 @@ export function TelaUsuarios() {
   const NomeColunaUsuarios = [
     { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
     { key: 'nome', label: 'NOME', minWidth: 250 },
-    { key: 'usuario', label: 'USUÁRIO', minWidth: 175 },
+    { key: 'login', label: 'USUÁRIO', minWidth: 175 },
     { key: 'email', label: 'E-MAIL', minWidth: 220 },
   ];
 
@@ -38,7 +38,7 @@ export function TelaUsuarios() {
   async function atualizarListaUsuarios() {
     try {
       const resp = await getUsers();
-      const ordenados = resp.data.sort((a, b) =>
+      const ordenados = resp.data.content.sort((a, b) =>
         a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
       );
       setUsuarios(ordenados);

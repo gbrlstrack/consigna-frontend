@@ -1,7 +1,13 @@
 import api from './api';
 
-export async function listarConsignatarios() {
-  return api.get("/consignatario")
+export async function listarConsignatarios(page = 0, size = 20, searchTerm) {
+  return api.get(`/consignatario`, {
+    params: {
+      page,
+      size,
+      searchTerm
+    }
+  });
 }
 
 export async function deletarConsignatario(id) {

@@ -45,7 +45,7 @@ export function TelaNovoLote() {
     async function consignatariosAlfabetico() {
         try {
         const resp = await listarConsignatarios();
-        const ordenados = resp.data.sort((a, b) =>
+        const ordenados = resp.data.content.sort((a, b) =>
             a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
         );
         setConsignatarios(ordenados);
@@ -86,7 +86,7 @@ export function TelaNovoLote() {
         const loteData = {
             pecas: pecasCadastradas,
             consignatarioId: consignatarioSelecionado.id,
-            usuarioId: userList[0].id
+            usuarioId: userList.content[0].id
         };
         
         save(loteData);
