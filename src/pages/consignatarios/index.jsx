@@ -14,7 +14,7 @@ import { ModalErro } from "../../components/ModalErro";
 export function TelaConsignatarios() {
   const [drawerNovoOpen, setDrawerNovoOpen] = useState(false);
   const [drawerEditarOpen, setDrawerEditarOpen] = useState(false);
-  const [pesquisa, setPesquisa] = useState("");
+  //const [pesquisa, setPesquisa] = useState("");
   const [consignatarios, setConsignatarios] = useState([]);
   const [abrirModal, setAbrirModal] = useState(false);
   const [consignatarioDeletar, setConsignatarioDeletar] = useState(null);

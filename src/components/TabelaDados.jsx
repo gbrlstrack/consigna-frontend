@@ -1,5 +1,5 @@
-import React from 'react';
-import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, IconButton, Box, useTheme } from '@mui/material';
+import React from 'react'; 
+import { Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, IconButton, Box, useTheme, TableFooter } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { BotaoVariante } from './BotaoVariante';
@@ -52,7 +52,7 @@ export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanho
 
                     if(coluna.key === 'acoes'){
                       return(
-                        <TableCell align='center'>
+                        <TableCell align='center' key={'acoes'}>
                     
                           {onEditar && (
                             <IconButton aria-label="edit" color="primary" onClick={() => onEditar(linha)}>
@@ -87,23 +87,23 @@ export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanho
                 </TableRow>
               ))
             )}
-          </TableBody>
+          </TableBody>    
         </Table>
       </TableContainer>
 
-      <TablePagination
-        count={total}       
-        page={pagina}
-        onPageChange={(e, novaPagina) => setPagina(novaPagina)}
-        rowsPerPage={tamanhoPagina}
-        onRowsPerPageChange={(e) => {
-          setTamanhoPagina(parseInt(e.target.value, 10));
-          setPagina(0);
-        }}
-        labelRowsPerPage="Por página:"
-        rowsPerPageOptions={[10, 20, 50]}
-        marginBottom={2}
-      />
+          <TablePagination
+            component="div"
+            count={total}       
+            page={pagina}
+            onPageChange={(e, novaPagina) => setPagina(novaPagina)}
+            rowsPerPage={tamanhoPagina}
+            onRowsPerPageChange={(e) => {
+              setTamanhoPagina(parseInt(e.target.value, 10));
+              setPagina(0);
+            }}
+            labelRowsPerPage="Por página:"
+            rowsPerPageOptions={[10, 20, 50]}
+          /> 
 
     </Paper>
   );
