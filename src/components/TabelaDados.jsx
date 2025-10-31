@@ -8,7 +8,7 @@ import { Margin } from '@mui/icons-material';
 import { TablePagination } from '@mui/material';
 
 export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanhoPagina, setTamanhoPagina,
-  onEditar, onDeletar, onAdicionar, mensagemVazia }) {
+  onEditar, onDeletar, onAdicionar, onVisualizar, paginacao, mensagemVazia }) {
 
   const tema = useTheme();
 
@@ -55,13 +55,19 @@ export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanho
                         <TableCell align='center' key={'acoes'}>
                     
                           {onEditar && (
-                            <IconButton aria-label="edit" color="primary" onClick={() => onEditar(linha)}>
+                            <IconButton aria-label="edit" color={tema.palette.corTextoPrimario} onClick={() => onEditar(linha)}>
                               <EditIcon />
                             </IconButton>
                           )}
 
                           {onDeletar && (
                             <IconButton aria-label="delete" color="error" onClick={() => onDeletar(linha)}>
+                              <DeleteIcon />
+                            </IconButton>
+                          )}
+
+                          {onVisualizar && (
+                            <IconButton aria-label="visualizar" color={tema.palette.corTextoPrimario} onClick={() => onVisualizar(linha)}>
                               <DeleteIcon />
                             </IconButton>
                           )}
@@ -80,7 +86,6 @@ export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanho
                       )
                     }
 
-
                     const value = linha[coluna.key];
                     return <TableCell key={coluna.key}>{value}</TableCell>;
                   })}
@@ -91,19 +96,21 @@ export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanho
         </Table>
       </TableContainer>
 
-          <TablePagination
-            component="div"
-            count={total}       
-            page={pagina}
-            onPageChange={(e, novaPagina) => setPagina(novaPagina)}
-            rowsPerPage={tamanhoPagina}
-            onRowsPerPageChange={(e) => {
-              setTamanhoPagina(parseInt(e.target.value, 10));
-              setPagina(0);
-            }}
-            labelRowsPerPage="Por página:"
-            rowsPerPageOptions={[10, 20, 50]}
-          /> 
+      {paginacao && (
+        <TablePagination
+          component="div"
+          count={total}       
+          page={pagina}
+          onPageChange={(e, novaPagina) => setPagina(novaPagina)}
+          rowsPerPage={tamanhoPagina}
+          onRowsPerPageChange={(e) => {
+            setTamanhoPagina(parseInt(e.target.value, 10));
+            setPagina(0);
+          }}
+          labelRowsPerPage="Por página:"
+          rowsPerPageOptions={[10, 20, 50]}
+        /> 
+      )}
 
     </Paper>
   );

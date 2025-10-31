@@ -76,6 +76,7 @@ export function TelaConsignatarios() {
           colunas={NomeColunaConsignatarios}
           linhas={consignatarios}
           total={totalElementos}
+          paginacao={true}
           pagina={pagina}
           setPagina={setPagina}
           tamanhoPagina={tamanhoPagina}

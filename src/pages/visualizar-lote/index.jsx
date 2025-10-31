@@ -14,7 +14,7 @@ import { listarConsignatarios } from "../../services/consignatario";
 import { getLoteById, } from "../../services/lote";
 //import useUsers from '../../hooks/useUsers';
 
-export function TelaEditarLote() {
+export function TelaVisualizarLote() {
     const { id } = useParams();
     const navigate = useNavigate();
     //const { userList } = useUsers();

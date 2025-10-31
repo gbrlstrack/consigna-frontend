@@ -104,13 +104,14 @@ export function TelaLotes() {
             ...lote,
             consignatario: lote.consignatario?.nome ?? '-'
           }))}
+          paginacao={true}
           total={totalElements}
           pagina={page}
           setPagina={setPage}
           tamanhoPagina={size}
           setTamanhoPagina={setSize}
           mensagemVazia={'Sem dados de lotes'}
-          onEditar={(lote) => navegacao(`/editar-lote/${lote.id}`)}
+          onEditar={(lote) => navegacao(`/visualizar-lote/${lote.id}`)}
           onDeletar={(lote) => { setLoteDeletar(lote); setAbrirModal(true); }} 
         />
       </Box>
