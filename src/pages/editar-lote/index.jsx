@@ -97,7 +97,6 @@ export function TelaEditarLote() {
                     <TabelaDados
                         colunas={NomeColunasNovoLote}
                         linhas={pecasCadastradas}
-                        onEditar={(peca) => { setPecaEditar(peca); setDrawerEditarOpen(true); }}
                         mensagemVazia={'Sem peças cadastradas'}
                     />
                 </Box>
