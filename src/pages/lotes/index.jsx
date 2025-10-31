@@ -45,6 +45,7 @@ export function TelaLotes() {
     navegacao('/novo-lote');
   };
 
+  /*
   const lotesFiltrados = lotesList?.filter(l =>
     nomeColunasLotes.some(col =>
       String(l[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
@@ -64,7 +65,7 @@ export function TelaLotes() {
       default:
         return 0;
     }
-  });
+  }); */
 
   const handleDeletarLote = () => {
     if (loteDeletar) {
@@ -99,15 +100,18 @@ export function TelaLotes() {
       <Box marginBlockStart={'20px'}>
         <TabelaDados 
           colunas={nomeColunasLotes} 
-          linhas={lotesOrdenados}
-          onEditar={(lote) => navegacao(`/editar-lote/${lote.id}`)}
-          onDeletar={(lote) => { setLoteDeletar(lote); setAbrirModal(true); }}
-          mensagemVazia={'Sem dados de lotes'}
-          paginaAtual={page}
-          totalRegistros={totalElements}
+          linhas={lotesList?.map(lote => ({
+            ...lote,
+            consignatario: lote.consignatario?.nome ?? '-'
+          }))}
+          total={totalElements}
+          pagina={page}
+          setPagina={setPage}
           tamanhoPagina={size}
-          onPaginaChange={setPage}
-          onTamanhoPaginaChange={setSize} 
+          setTamanhoPagina={setSize}
+          mensagemVazia={'Sem dados de lotes'}
+          onEditar={(lote) => navegacao(`/editar-lote/${lote.id}`)}
+          onDeletar={(lote) => { setLoteDeletar(lote); setAbrirModal(true); }} 
         />
       </Box>
 

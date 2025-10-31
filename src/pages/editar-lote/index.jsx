@@ -19,7 +19,7 @@ export function TelaEditarLote() {
     const navigate = useNavigate();
     //const { userList } = useUsers();
 
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    //const [drawerOpen, setDrawerOpen] = useState(false);
     const [drawerEditarOpen, setDrawerEditarOpen] = useState(false);
     const [pecasCadastradas, setPecasCadastradas] = useState([]);
     const [pecaEditar, setPecaEditar] = useState(null);
@@ -88,24 +88,6 @@ export function TelaEditarLote() {
                         fornecedores={consignatarios}
                         value={consignatarioSelecionado}
                         desable={true}
-                    />
-                </Box>
-
-                <Box display={'flex'} flexDirection={'row'} gap={'3vh'}>
-                    <BotaoVariante
-                        variacaoBotao='botaoPadrao'
-                        startIcon={<AddCircleOutlineIcon />}
-                        sx={{ width: '170px', height: '40px', marginTop: 'auto' }}
-                        onClick={() => setDrawerOpen(true)}
-                        disabled={statusLote !== "ATIVO"}
-                    >
-                        ADICIONAR PEÇAS
-                    </BotaoVariante>
-
-                    <CadastroPecasDrawer
-                        open={drawerOpen}
-                        onClose={() => setDrawerOpen(false)}
-                        onSave={(novaPeca) => setPecasCadastradas(prev => [...prev, novaPeca])}
                     />
                 </Box>
 

@@ -11,7 +11,7 @@ import { ModalErro } from "./ModalErro";
 import { editarPeca } from "../services/pecas";
 import { SeletorCategoria } from "./SeletorCategoria";
 
-export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
+export default function EditarPecasDrawer({ open, onClose, onSave, peca, localEdit = true }) {
   const tema = useTheme();
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
@@ -106,7 +106,7 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
     handleChange('margem_lucro', margem ? margem.replace('.', ',') : '');
   };
 
-  const handleSalvar = async () => {
+  const handleSalvar = () => {
     if (!validarDescricao(form.descricao) || !validarQuantidade(form.quantidade) ||
         !validarValor(form.valorDeRepasse) || !validarValor(form.valorDeVenda)) {
       setErroGeral("Preencha os campos obrigatórios corretamente.");
@@ -114,17 +114,25 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
       return;
     }
 
-    try {
-      const resp = await editarPeca(peca.id, form);
-      if (onSave) onSave(resp.data);
-      resetForm();
+    const dadosAtualizados = { ...peca, ...form };
+
+    if (localEdit) {
+      onSave(dadosAtualizados);
       onClose();
-    } catch (erro) {
-      console.error("Erro ao editar peça", erro.response?.data || erro.message);
-      setErroGeral("Erro ao editar peça. Tente novamente.");
-      setAbrirModalErro(true);
+    } else {
+      editarPeca(peca.id, dadosAtualizados)
+        .then(resp => {
+          if (onSave) onSave(resp.data);
+          onClose();
+        })
+        .catch(erro => {
+          console.error("Erro ao editar peça", erro.response?.data || erro.message);
+          setErroGeral("Erro ao editar peça. Tente novamente.");
+          setAbrirModalErro(true);
+        });
     }
   };
+
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>

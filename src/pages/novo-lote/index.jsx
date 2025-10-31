@@ -157,6 +157,7 @@ export function TelaNovoLote() {
 
             {pecaEditar && (
                 <EditarPecasDrawer open={drawerEditarOpen} onClose={() => setDrawerEditarOpen(false)} peca={pecaEditar}
+                localEdit={true}
                 onSave={(pecaAtualizada) => {
                     setPecasCadastradas(prev =>
                         prev.map(p => p.localId === pecaAtualizada.localId ? pecaAtualizada : p)
