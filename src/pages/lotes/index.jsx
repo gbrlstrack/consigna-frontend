@@ -18,11 +18,8 @@ export function TelaLotes() {
   const [abrirModal, setAbrirModal] = useState(false);
   const [loteDeletar, setLoteDeletar] = useState(null);
   const [abrirModalFiltros, setAbrirModalFiltros] = useState(false);
-  //const [pagina, setPagina] = useState(0);
-  //const [tamanhoPagina, setTamanhoPagina] = useState(10);
-  //const [totalElementos, setTotalElementos] = useState(0);
+  const { destroy, lotesList, page, setPage, size, setSize, totalElements } = useLote();
 
-  const { destroy, lotesList } = useLote();
   const navegacao = useNavigate();
 
   const nomeColunasLotes = [
@@ -100,10 +97,18 @@ export function TelaLotes() {
       </Box>
 
       <Box marginBlockStart={'20px'}>
-        <TabelaDados colunas={nomeColunasLotes} linhas={lotesOrdenados}
+        <TabelaDados 
+          colunas={nomeColunasLotes} 
+          linhas={lotesOrdenados}
           onEditar={(lote) => navegacao(`/editar-lote/${lote.id}`)}
           onDeletar={(lote) => { setLoteDeletar(lote); setAbrirModal(true); }}
-          mensagemVazia={'Sem dados de lotes'} />
+          mensagemVazia={'Sem dados de lotes'}
+          paginaAtual={page}
+          totalRegistros={totalElements}
+          tamanhoPagina={size}
+          onPaginaChange={setPage}
+          onTamanhoPaginaChange={setSize} 
+        />
       </Box>
 
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)}

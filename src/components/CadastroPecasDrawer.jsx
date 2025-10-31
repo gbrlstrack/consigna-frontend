@@ -108,15 +108,21 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
       return;
     }
 
+    const converter = (v) => v ? parseFloat(v.toString().replace(',', '.')) : null;
+
     const dadosParaSalvar = {
       ...form,
-      valorMinimo: form.valorMinimo === '' ? form.valorDeRepasse : form.valorMinimo
+      valorDeRepasse: converter(form.valorDeRepasse),
+      margem_lucro: converter(form.margem_lucro),
+      valorDeVenda: converter(form.valorDeVenda),
+      valorMinimo: converter(form.valorMinimo === '' ? form.valorDeRepasse : form.valorMinimo)
     };
 
     if (onSave) onSave(dadosParaSalvar);
     resetForm();
     onClose();
   };
+
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
       <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex', flexDirection: 'column' }}>
