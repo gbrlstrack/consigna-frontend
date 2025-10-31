@@ -18,6 +18,9 @@ export function TelaLotes() {
   const [abrirModal, setAbrirModal] = useState(false);
   const [loteDeletar, setLoteDeletar] = useState(null);
   const [abrirModalFiltros, setAbrirModalFiltros] = useState(false);
+  //const [pagina, setPagina] = useState(0);
+  //const [tamanhoPagina, setTamanhoPagina] = useState(10);
+  //const [totalElementos, setTotalElementos] = useState(0);
 
   const { destroy, lotesList } = useLote();
   const navegacao = useNavigate();

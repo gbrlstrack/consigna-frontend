@@ -30,7 +30,6 @@ export default function EditarPecasDrawer({ open, onClose, onSave, peca }) {
   const [erroGeral, setErroGeral] = useState('');
   const [abrirModalErro, setAbrirModalErro] = useState(false);
 
-  // 🧮 Helpers
   const somenteNumeros = (valor) => valor.replace(/\D/g, "");
   const somenteNumerosDecimais = (valor) => {
     let novoValor = valor.replace(/[^0-9.,]/g, '');

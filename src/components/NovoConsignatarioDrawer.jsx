@@ -1,19 +1,16 @@
 import { useState } from "react";
-import {Drawer, Typography, Box, ToggleButton, ToggleButtonGroup,useMediaQuery, useTheme } from "@mui/material";
+import { Drawer, Typography, Box, useMediaQuery, useTheme } from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
 import { validarDocumento, validarEmail, validarNome, validarTelefone } from "../utils/validacoes";
 import { aplicarMascaraCNPJ, aplicarMascaraTelefone, aplicarMascaraCPF, removerMascara } from "../utils/mascaras";
-import { cadastrarConsignatario } from "../services/consignatario";
 import { ModalErro } from "./ModalErro";
 import LabelComInputVariante from "./LabelComInputVariante";
 import ToggleSeletor from "./ToogleSeletor";
 
-
 export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
- 
-  const [erros, setErros] = useState({});
 
+  const [erros, setErros] = useState({});
   const [erroGeral, setErroGeral] = useState('');
   const [abrirModalErro, setAbrirModalErro] = useState(false);
   const [form, setForm] = useState({
@@ -22,51 +19,44 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
     documento: '',
     telefone: '',
     email: '',
-  })
+  });
 
   const tema = useTheme();
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
   const handleChange = (campo, valor) => {
     setForm(prev => {
-      const novoForm = { ...prev, [campo]: valor };
+      const novo = { ...prev, [campo]: valor };
+
       setErros({
-        ...erros,
-        nome: campo === 'nome' ? (valor && !validarNome(valor) ? "Digite pelo menos 3 caracteres" : "") : erros.nome,
-        documento: campo === 'documento' ? (valor && !validarDocumento(valor, novoForm.tipoDocumento) ? "Documento inválido" : erros.documento) : erros.documento,
-        telefone: campo === 'telefone' ? (valor && !validarTelefone(valor) ? "Telefone inválido" : erros.telefone) : erros.telefone,
-        email: campo === 'email' ? (valor && !validarEmail(valor) ? "E-mail inválido" : erros.email) : erros.email,
+        nome: campo === 'nome' ? (!validarNome(valor) ? "Digite pelo menos 3 caracteres" : "") : erros.nome,
+        documento: campo === 'documento' ? (!validarDocumento(valor, novo.tipoDocumento) ? "Documento inválido" : "") : erros.documento,
+        telefone: campo === 'telefone' ? (!validarTelefone(valor) ? "Telefone inválido" : "") : erros.telefone,
+        email: campo === 'email' ? (!validarEmail(valor) ? "E-mail inválido" : "") : erros.email,
       });
 
-      return novoForm;
+      return novo;
     });
   };
 
-  const handleTipoPessoa = (event, newTipo) => {
-    if (newTipo !== null) {
-      setForm(prev => ({ ...prev, tipoDocumento: newTipo, documento: '' }));
-    }
-  };
 
   const resetForm = () => {
     setForm({
-      tipoDocumento: 'cpf',
       nome: '',
+      tipoDocumento: 'cnpj',
       documento: '',
       telefone: '',
-      email: ''
+      email: '',
     });
-    setErroGeral('');
     setErros({});
+    setErroGeral('');
   };
 
   const handleSalvar = async () => {
-    setErroGeral(""); 
-
     if (!validarNome(form.nome) || !validarDocumento(form.documento, form.tipoDocumento)) {
-      setErroGeral("Preencha os campos obrigatórios corretamente."); 
+      setErroGeral("Preencha os campos obrigatórios corretamente.");
       setAbrirModalErro(true);
-      return; 
+      return;
     }
 
     const novoConsignatario = {
@@ -78,8 +68,7 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
     };
 
     try {
-      const resposta = await cadastrarConsignatario(novoConsignatario);
-      if (onSave) onSave(resposta.data);
+      await onSave(novoConsignatario); 
       resetForm();
       onClose();
     } catch (erro) {
@@ -91,70 +80,58 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
 
   return (
     <Drawer anchor="right" open={open} onClose={onClose}>
-      <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '100vh', display: 'flex', flexDirection: 'column',}}>
+      <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '100vh', display: 'flex', flexDirection: 'column' }}>
         
-        <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }} >
+        <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
+          
+          <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}>
+            NOVO CONSIGNATÁRIO
+          </Typography>
 
-          <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', 
-          color: tema.palette.corTextoPrimario }}>NOVO CONSIGNATÁRIO</Typography>
-
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', 
-          color: tema.palette.corTextoPrimario }}>Dados principais</Typography>
-
-          <Box sx={{display: 'flex', flexDirection: 'column', gap: 1}}>
-            <Typography>* Campos obrigatórios</Typography>
-
-            <LabelComInputVariante label='Nome Completo' obrigatorio={true}>
-              <InputVariante value={form.nome} onChange={(e) => handleChange('nome', e.target.value)} size="small"
-              error={!!erros.nome} helperText={erros.nome}/>
-            </LabelComInputVariante>
-          </Box>
-
-          <LabelComInputVariante label='Pessoa física ou jurídica?' obrigatorio={true}>
-            <ToggleSeletor value={form.tipoDocumento} onChange={handleTipoPessoa}
-            options={[
-              {value:'cpf', label:'Física'},
-              {value:'cnpj', label:'Jurídica'},
-            ]}/>
+          <LabelComInputVariante label='Nome Completo' obrigatorio>
+            <InputVariante value={form.nome} onChange={(e) => handleChange('nome', e.target.value)} size="small"
+              error={!!erros.nome} helperText={erros.nome} />
           </LabelComInputVariante>
 
-          <LabelComInputVariante label={'CPF/CNPJ'} obrigatorio={true}>
+          <LabelComInputVariante label='Pessoa física ou jurídica?' obrigatorio>
+            <ToggleSeletor
+              value={form.tipoDocumento}
+              onChange={(e, val) => val && handleChange("tipoDocumento", val)}
+              options={[
+                { value: 'cpf', label: 'Física' },
+                { value: 'cnpj', label: 'Jurídica' }
+              ]}
+            />
+          </LabelComInputVariante>
+
+          <LabelComInputVariante label='CPF/CNPJ' obrigatorio>
             <InputVariante value={form.documento} size="small"
-            onChange={(e) => {
-              const valor = form.tipoDocumento === "cpf"
-                ? aplicarMascaraCPF(e.target.value)
-                : aplicarMascaraCNPJ(e.target.value);
-              handleChange('documento', valor);
-            }}
-            error={!!erros.documento} helperText={erros.documento}/>
+              onChange={(e) => handleChange("documento",
+                form.tipoDocumento === "cpf" ? aplicarMascaraCPF(e.target.value) : aplicarMascaraCNPJ(e.target.value)
+              )}
+              error={!!erros.documento} helperText={erros.documento} />
           </LabelComInputVariante>
 
-          <LabelComInputVariante label={'Telefone'}>
-            <InputVariante value={form.telefone} 
-            onChange={(e) => handleChange('telefone', aplicarMascaraTelefone(e.target.value))} size="small"
-            error={!!erros.telefone} helperText={erros.telefone}/>
+          <LabelComInputVariante label='Telefone'>
+            <InputVariante value={form.telefone} onChange={(e) => handleChange('telefone', aplicarMascaraTelefone(e.target.value))}
+              size="small" error={!!erros.telefone} helperText={erros.telefone} />
           </LabelComInputVariante>
 
-          <LabelComInputVariante label={'E-mail'}>
+          <LabelComInputVariante label='E-mail'>
             <InputVariante value={form.email} onChange={(e) => handleChange('email', e.target.value)} size="small"
-            error={!!erros.email} helperText={erros.email}/>
+              error={!!erros.email} helperText={erros.email} />
           </LabelComInputVariante>
 
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
-          <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={() => {handleSalvar()}}
-            size="large">Salvar</BotaoVariante>
-
-          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }}
-            size="large">Cancelar</BotaoVariante>
+        <Box sx={{ display: 'flex', gap: 2, padding: 3 }}>
+          <BotaoVariante variacaoBotao='botaoSalvar' onClick={handleSalvar}>Salvar</BotaoVariante>
+          <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => { resetForm(); onClose(); }}>Cancelar</BotaoVariante>
         </Box>
-        
       </Box>
 
-      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} 
-      titulo="ERRO" mensagem={erroGeral}></ModalErro>
-
+      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)}
+        titulo="ERRO" mensagem={erroGeral} />
     </Drawer>
   );
 }

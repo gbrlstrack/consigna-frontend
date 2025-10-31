@@ -1,10 +1,11 @@
 import api from './api';
 
-export async function listarConsignatarios(page = 0, size = 20, searchTerm) {
+export async function listarConsignatarios(page = 0, size = 20, sort, searchTerm) {
   return api.get(`/consignatario`, {
     params: {
       page,
       size,
+      sort,
       searchTerm
     }
   });

@@ -2,8 +2,8 @@ import api from '../services/api';
 
 const endpoint = "/lote"
 
-export async function listarLotes() {
-    return api.get(endpoint)
+export async function listarLotes(page = 0, size = 20, sort) {
+    return api.get(`/lote?page=${page}&size=${size}&sort=${sort}`)
 }
 
 export async function saveLote(data) {

@@ -1,10 +1,9 @@
-import { useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import { Drawer, Typography, Box, useMediaQuery, useTheme } from "@mui/material";
 import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
 import { validarDocumento, validarEmail, validarNome, validarTelefone } from "../utils/validacoes";
 import { aplicarMascaraCNPJ, aplicarMascaraTelefone, aplicarMascaraCPF, removerMascara } from "../utils/mascaras";
-import { editarConsignatario } from "../services/consignatario";
 import { ModalErro } from "./ModalErro";
 import LabelComInputVariante from "./LabelComInputVariante";
 import ToggleSeletor from "./ToogleSeletor";
@@ -24,7 +23,6 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
   const tema = useTheme();
   const isSmallScreen = useMediaQuery('(max-width:600px)');
 
-  
   useEffect(() => {
     if (consignatario) {
       setForm({
@@ -34,20 +32,22 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
         telefone: consignatario.telefone || '',
         email: consignatario.email || ''
       });
+      setErros({});
+      setErroGeral('');
     }
-  }, [consignatario]);
+  }, [consignatario, open]);
 
   const handleChange = (campo, valor) => {
     setForm(prev => {
       const novoForm = { ...prev, [campo]: valor };
 
-      setErros({
-        ...erros,
-        nome: campo === 'nome' ? (valor && !validarNome(valor) ? "Digite pelo menos 3 caracteres" : "") : erros.nome,
-        documento: campo === 'documento' ? (valor && !validarDocumento(valor, novoForm.tipoDocumento) ? "Documento inválido" : erros.documento) : erros.documento,
-        telefone: campo === 'telefone' ? (valor && !validarTelefone(valor) ? "Telefone inválido" : erros.telefone) : erros.telefone,
-        email: campo === 'email' ? (valor && !validarEmail(valor) ? "E-mail inválido" : erros.email) : erros.email,
-      });
+      setErros(prevErros => ({
+        ...prevErros,
+        nome: campo === 'nome' ? (!validarNome(valor) ? "Digite pelo menos 3 caracteres" : "") : prevErros.nome,
+        documento: campo === 'documento' ? (!validarDocumento(valor, novoForm.tipoDocumento) ? "Documento inválido" : prevErros.documento) : prevErros.documento,
+        telefone: campo === 'telefone' ? (!validarTelefone(valor) ? "Telefone inválido" : prevErros.telefone) : prevErros.telefone,
+        email: campo === 'email' ? (!validarEmail(valor) ? "E-mail inválido" : prevErros.email) : prevErros.email,
+      }));
 
       return novoForm;
     });
@@ -56,6 +56,7 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
   const handleTipoPessoa = (event, newTipo) => {
     if (newTipo !== null) {
       setForm(prev => ({ ...prev, tipoDocumento: newTipo, documento: '' }));
+      setErros(prev => ({ ...prev, documento: '' }));
     }
   };
 
@@ -72,15 +73,14 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
   };
 
   const handleSalvar = async () => {
-    setErroGeral('');
-
     if (!validarNome(form.nome) || !validarDocumento(form.documento, form.tipoDocumento)) {
       setErroGeral("Preencha os campos obrigatórios corretamente.");
       setAbrirModalErro(true);
       return;
     }
 
-    const updateConsignatario = {
+    const consignatarioAtualizado = {
+      id: consignatario.id,
       nome: form.nome,
       email: form.email,
       telefone: removerMascara(form.telefone),
@@ -89,8 +89,7 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
     };
 
     try {
-      const atualizado = await editarConsignatario(consignatario.id, updateConsignatario);
-      if (onSave) onSave(atualizado);
+      if (onSave) await onSave(consignatarioAtualizado);
       resetForm();
       onClose();
     } catch (erro) {
@@ -101,21 +100,18 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
   };
 
   return (
-    <Drawer anchor="right" open={open} onClose={onClose}>
+    <Drawer anchor="right" open={open} onClose={() => { resetForm(); onClose(); }}>
       <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '100vh', display: 'flex', flexDirection: 'column' }}>
+        
         <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
           <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}>
             EDITAR CONSIGNATÁRIO
           </Typography>
 
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>
-            Dados principais
-          </Typography>
-
           <Box sx={{display: 'flex', flexDirection: 'column', gap: 1}}>
             <Typography>* Campos obrigatórios</Typography>
 
-            <LabelComInputVariante label='Nome Completo' obrigatorio={true}>
+            <LabelComInputVariante label='Nome Completo' obrigatorio>
               <InputVariante
                 value={form.nome}
                 onChange={(e) => handleChange('nome', e.target.value)}
@@ -126,7 +122,7 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
             </LabelComInputVariante>
           </Box>
 
-          <LabelComInputVariante label='Pessoa física ou jurídica?' obrigatorio={true}>
+          <LabelComInputVariante label='Pessoa física ou jurídica?' obrigatorio>
             <ToggleSeletor
               value={form.tipoDocumento}
               onChange={handleTipoPessoa}
@@ -137,7 +133,7 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
             />
           </LabelComInputVariante>
 
-          <LabelComInputVariante label='CPF/CNPJ' obrigatorio={true}>
+          <LabelComInputVariante label='CPF/CNPJ' obrigatorio>
             <InputVariante
               value={form.documento}
               size="small"
@@ -175,19 +171,11 @@ export default function EditarConsignatarioDrawer({ open, onClose, onSave, consi
         </Box>
 
         <Box sx={{ display: 'flex', gap: 2, padding: 3 }}>
-          <BotaoVariante
-            variacaoBotao='botaoSalvar'
-            onClick={handleSalvar}
-            size="large"
-          >
+          <BotaoVariante variacaoBotao='botaoSalvar' onClick={handleSalvar} size="large">
             Salvar
           </BotaoVariante>
 
-          <BotaoVariante
-            variacaoBotao='botaoCancelar'
-            onClick={() => { resetForm(); onClose(); }}
-            size="large"
-          >
+          <BotaoVariante variacaoBotao='botaoCancelar' onClick={() => { resetForm(); onClose(); }} size="large">
             Cancelar
           </BotaoVariante>
         </Box>
