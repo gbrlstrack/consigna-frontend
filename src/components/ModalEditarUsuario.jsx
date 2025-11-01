@@ -3,16 +3,15 @@ import CloseIcon from '@mui/icons-material/Close';
 import { InputVariante } from "./InputVariante";
 import { BotaoVariante } from "./BotaoVariante";
 import LabelComInputVariante from "./LabelComInputVariante";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ModalErro } from "./ModalErro";
-import { updateUser } from "../services/users"; 
 
 export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, onSave }) {
 
   const [form, setForm] = useState({
-    nome: usuarioSelecionado?.nome || '',
-    usuario: usuarioSelecionado?.usuario || '',
-    email: usuarioSelecionado?.email || '',
+    nome: '',
+    login: '',
+    email: '',
     senhaAntiga: '',
     novaSenha: '',
   });
@@ -20,6 +19,19 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
   const [definirNovaSenha, setDefinirNovaSenha] = useState(false);
   const [erroGeral, setErroGeral] = useState('');
   const [abrirModalErro, setAbrirModalErro] = useState(false);
+
+  useEffect(() => {
+    if (usuarioSelecionado) {
+      setForm({
+        nome: usuarioSelecionado.nome || '',
+        login: usuarioSelecionado.usuario || '',
+        email: usuarioSelecionado.email || '',
+        senhaAntiga: '',
+        novaSenha: '',
+      });
+      setDefinirNovaSenha(false);
+    }
+  }, [usuarioSelecionado]);
 
   const handleChange = (campo, valor) => {
     setForm(prev => ({ ...prev, [campo]: valor }));
@@ -31,7 +43,7 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
     try {
       const dadosAtualizados = {
         nome: form.nome,
-        usuario: form.usuario,
+        login: form.login, 
         email: form.email,
       };
 
@@ -45,8 +57,7 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
         dadosAtualizados.novaSenha = form.novaSenha;
       }
 
-      const resposta = await updateUser(usuarioSelecionado.id, dadosAtualizados);
-      if (onSave) onSave(resposta.data);
+      await onSave(usuarioSelecionado.id, dadosAtualizados);
       onClose();
     } catch (erro) {
       console.error(erro);
@@ -57,6 +68,7 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+
       <DialogTitle
         sx={{
           display: "flex",
@@ -74,7 +86,7 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
       </DialogTitle>
 
       <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 2, pt: 1 }}>
-        
+
         <Box sx={{ display: "flex", gap: 2 }}>
           <LabelComInputVariante label="Nome" sx={{ flex: 1 }}>
             <InputVariante
@@ -87,7 +99,7 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
           <LabelComInputVariante label="Login" sx={{ flex: 1 }}>
             <InputVariante
               size="small"
-              value={form.usuario}
+              value={form.login}
               disabled
             />
           </LabelComInputVariante>
@@ -98,6 +110,7 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
             <InputVariante
               size="small"
               value={form.email}
+              onChange={e => handleChange('email', e.target.value)}
             />
           </LabelComInputVariante>
         </Box>

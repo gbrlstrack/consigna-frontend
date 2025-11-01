@@ -6,6 +6,7 @@ import { BotaoVariante } from './BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { Margin } from '@mui/icons-material';
 import { TablePagination } from '@mui/material';
+import { Visibility } from '@mui/icons-material';
 
 export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanhoPagina, setTamanhoPagina,
   onEditar, onDeletar, onAdicionar, onVisualizar, paginacao, mensagemVazia }) {
@@ -60,14 +61,14 @@ export function TabelaDados({ colunas, linhas, total, pagina, setPagina, tamanho
                             </IconButton>
                           )}
 
-                          {onDeletar && (
-                            <IconButton aria-label="delete" color="error" onClick={() => onDeletar(linha)}>
-                              <DeleteIcon />
+                          {onVisualizar && (
+                            <IconButton aria-label="visualizar" color={tema.palette.corTextoPrimario} onClick={() => onVisualizar(linha)}>
+                              <Visibility />
                             </IconButton>
                           )}
 
-                          {onVisualizar && (
-                            <IconButton aria-label="visualizar" color={tema.palette.corTextoPrimario} onClick={() => onVisualizar(linha)}>
+                          {onDeletar && (
+                            <IconButton aria-label="delete" color="error" onClick={() => onDeletar(linha)}>
                               <DeleteIcon />
                             </IconButton>
                           )}

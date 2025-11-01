@@ -14,8 +14,14 @@ function deleteUser(id) {
     return api.delete(`${endpoint}/${id}`)
 }
 
-function getUsers() {
-    return api.get(endpoint)
+function getUsers(page = 0, size = 20, sort = 'nome,asc') {
+    return api.get(endpoint,{
+        params:{
+        page,
+        size,
+        sort  
+        }
+    })
 }
 
 export { createUser, deleteUser, updateUser, getUsers }

@@ -5,13 +5,22 @@ import { BotaoVariante } from "./BotaoVariante";
 import LabelComInputVariante from "./LabelComInputVariante";
 import { useState } from "react";
 import { validarEmail } from "../utils/validacoes";
-import { createUser } from "../services/users";
 import { ModalErro } from "./ModalErro";
+import useUsers from "../hooks/useUsers";
+import { Visibility, VisibilityOff } from '@mui/icons-material';
+import { InputAdornment } from '@mui/material';
+import { IconButton as IconButtonMUI } from '@mui/material';
+import { useTheme } from '@mui/material';
+
 
 export default function ModalNovoUsuario({ open, onClose, onSave }) {
+
+  const { save } = useUsers();
+  const tema = useTheme();
+
   const [form, setForm] = useState({
     nome: '',
-    usuario: '',
+    login: '',
     senha: '',
     email: '',
   });
@@ -19,11 +28,16 @@ export default function ModalNovoUsuario({ open, onClose, onSave }) {
   const [erros, setErros] = useState({});
   const [erroGeral, setErroGeral] = useState('');
   const [abrirModalErro, setAbrirModalErro] = useState(false);
+  const [mostrarSenha, setMostrarSenha] = useState(false);
+
+  const alternarVisibilidadeSenha = () => {
+    setMostrarSenha(!mostrarSenha);
+  };
 
   const resetForm = () => {
     setForm({
       nome: '',
-      usuario: '',
+      login: '',
       senha: '',
       email: '',
     });
@@ -59,16 +73,16 @@ export default function ModalNovoUsuario({ open, onClose, onSave }) {
 
     if (!validarCampos()) return; 
 
-    try {
-      const resposta = await createUser(form);
-      if (onSave) onSave(resposta.data);
-      resetForm();
-      onClose();
-    } catch (erro) {
-      console.error(erro);
-      setErroGeral("Erro ao cadastrar usuário. Tente novamente.");
-      setAbrirModalErro(true);
-    }
+    save(form)
+      .then(() => {
+        resetForm();
+        if (onSave) onSave();
+        onClose();
+      })
+      .catch(() => {
+        setErroGeral("Erro ao cadastrar usuário. Tente novamente.");
+        setAbrirModalErro(true);
+      });
   };
 
   return (
@@ -113,11 +127,20 @@ export default function ModalNovoUsuario({ open, onClose, onSave }) {
         <LabelComInputVariante label="Senha">
           <InputVariante
             size="small"
-            type="password"
+            type={mostrarSenha ? "text" : "password"}
             value={form.senha}
             onChange={e => handleChange('senha', e.target.value)}
             error={!!erros.senha}
             helperText={erros.senha}
+            InputProps={{
+              endAdornment: (
+                <InputAdornment position="end" >
+                  <IconButton onClick={alternarVisibilidadeSenha} sx={{ color: tema.palette.corTextoPrimario }}>
+                    {mostrarSenha ? <VisibilityOff /> : <Visibility />}
+                  </IconButton>
+                </InputAdornment>
+              )
+            }}
           />
         </LabelComInputVariante>
 

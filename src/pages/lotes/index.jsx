@@ -111,7 +111,7 @@ export function TelaLotes() {
           tamanhoPagina={size}
           setTamanhoPagina={setSize}
           mensagemVazia={'Sem dados de lotes'}
-          onEditar={(lote) => navegacao(`/visualizar-lote/${lote.id}`)}
+          onVisualizar={(lote) => navegacao(`/visualizar-lote/${lote.id}`)}
           onDeletar={(lote) => { setLoteDeletar(lote); setAbrirModal(true); }} 
         />
       </Box>

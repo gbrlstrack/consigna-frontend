@@ -7,20 +7,22 @@ import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
 import { ModalConfirmacao } from "../../components/ModalConfirmacao";
 import { ModalErro } from "../../components/ModalErro";
-import { getUsers} from "../../services/users";
+//import { getUsers} from "../../services/users";
 import ModalNovoUsuario from "../../components/ModalNovoUsuario";
 import ModalEditarUsuario from "../../components/ModalEditarUsuario";
+import useUsers from "../../hooks/useUsers";
 
 export function TelaUsuarios() {
   const [abrirModalNovo, setAbrirModalNovo] = useState(false);
   const [abrirModalEditar, setAbrirModalEditar] = useState(false);
   const [pesquisa, setPesquisa] = useState("");
-  const [usuarios, setUsuarios] = useState([]);
+  //const [usuarios, setUsuarios] = useState([]);
   const [usuarioEditar, setUsuarioEditar] = useState(null);
-  const [abrirModalDelete, setAbrirModalDelete] = useState(false);
-  const [usuarioDeletar, setUsuarioDeletar] = useState(null);
+  //const [abrirModalDelete, setAbrirModalDelete] = useState(false);
+  //const [usuarioDeletar, setUsuarioDeletar] = useState(null);
   const [abrirModalErro, setAbrirModalErro] = useState(false);
   const [erroGeral, setErroGeral] = useState('');
+  const { userList, page, setPage, totalElements, size, setSize, loadUsers, update  } = useUsers();
 
   const NomeColunaUsuarios = [
     { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
@@ -29,12 +31,14 @@ export function TelaUsuarios() {
     { key: 'email', label: 'E-MAIL', minWidth: 220 },
   ];
 
+  /*
   const usuariosFiltrados = usuarios.filter(u =>
     NomeColunaUsuarios.some(col =>
       String(u[col.key ?? ""]).toLowerCase().includes(pesquisa.toLowerCase())
     )
-  );
+  );*/
 
+  /*
   async function atualizarListaUsuarios() {
     try {
       const resp = await getUsers();
@@ -51,7 +55,7 @@ export function TelaUsuarios() {
 
   useEffect(() => {
     atualizarListaUsuarios();
-  }, []);
+  }, []); */
 
   return (
     <TelaLayoutBase titulo={'USUÁRIOS'} subtitulo={'/ALTERAR SENHA'}>
@@ -66,30 +70,35 @@ export function TelaUsuarios() {
       </Box>
 
       <Box marginBlockStart={'15px'}>
-        <TabelaDados colunas={NomeColunaUsuarios} linhas={usuariosFiltrados}
+        <TabelaDados
+          colunas={NomeColunaUsuarios}
+          linhas={userList}
+          mensagemVazia="Sem usuários cadastrados"
+          paginacao
+          total={totalElements}
+          pagina={page}
+          setPagina={setPage}
+          tamanhoPagina={size}
+          setTamanhoPagina={setSize}
           onEditar={(linha) => { setUsuarioEditar(linha); setAbrirModalEditar(true) }}
-          onDeletar={(linha) => { setAbrirModalDelete(true); setUsuarioDeletar(linha) }}
-          mensagemVazia={'Sem usuários cadastrados'} />
+          //onDeletar={(linha) => { setUsuarioDeletar(linha); setAbrirModalDelete(true) }}
+        />
       </Box>
 
       {abrirModalNovo && (
         <ModalNovoUsuario
           open={abrirModalNovo}
           onClose={() => setAbrirModalNovo(false)}
-          onSave={() => { atualizarListaUsuarios(); setAbrirModalNovo(false); }}
+          onSave={() => { loadUsers(); setAbrirModalNovo(false); }}
         />
       )}
 
       {usuarioEditar && (
         <ModalEditarUsuario
           open={abrirModalEditar}
-          usuario={usuarioEditar}
+          usuarioSelecionado={usuarioEditar}
           onClose={() => { setAbrirModalEditar(false); setUsuarioEditar(null); }}
-          onSave={() => {
-            atualizarListaUsuarios();
-            setAbrirModalEditar(false);
-            setUsuarioEditar(null);
-          }}
+          onSave={update}
         />
       )}  
 
