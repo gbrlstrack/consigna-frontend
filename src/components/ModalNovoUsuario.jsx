@@ -55,8 +55,8 @@ export default function ModalNovoUsuario({ open, onClose, onSave }) {
     if (!form.nome || form.nome.trim().length < 3)
       novosErros.nome = "O nome deve ter pelo menos 3 caracteres";
 
-    if (!form.usuario || form.usuario.trim().length < 5)
-      novosErros.usuario = "O usuário deve ter pelo menos 5 caracteres";
+    if (!form.login || form.login.trim().length < 5)
+      novosErros.login = "O usuário deve ter pelo menos 5 caracteres";
 
     if (!form.senha || form.senha.trim().length < 6)
       novosErros.senha = "A senha deve ter pelo menos 6 caracteres";
@@ -117,10 +117,10 @@ export default function ModalNovoUsuario({ open, onClose, onSave }) {
         <LabelComInputVariante label="Login">
           <InputVariante
             size="small"
-            value={form.usuario}
-            onChange={e => handleChange('usuario', e.target.value)}
-            error={!!erros.usuario}
-            helperText={erros.usuario}
+            value={form.login}
+            onChange={e => handleChange('login', e.target.value)}
+            error={!!erros.login}
+            helperText={erros.login}
           />
         </LabelComInputVariante>
 
