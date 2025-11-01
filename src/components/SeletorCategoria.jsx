@@ -5,52 +5,56 @@ import { BotaoVariante } from "./BotaoVariante";
 import LabelComInputVariante from "./LabelComInputVariante";
 import { useState } from "react";
 import { Autocomplete, Box, TextField, useTheme } from "@mui/material";
+import useCategoria from "../hooks/useCategoria";
+import { useEffect } from "react";
 
-export  function ModalCadastroCategoria({ open, onClose, onSave }) {
+export function ModalCadastroCategoria({ open, onClose }) {
 
-    const [nomeCategoria, setNomeCategoria] = useState('');
+  const [nomeCategoria, setNomeCategoria] = useState('');
+  const { save } = useCategoria();
 
-    const handleSalvar = () => {
-        if (!nomeCategoria.trim()) return; 
-        onSave(nomeCategoria.trim()); 
-        setNomeCategoria('');
-        onClose();
-    }
+  const handleSalvar = async () => {
+  const nome = nomeCategoria.trim();
+  if (!nome) return;
 
-    return (
-        <Dialog open={open} onClose={onClose}>
+  const objeto = { nome }; 
 
-            <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-            CADASTRO DE CATEGORIA
+  await save(objeto); 
+  setNomeCategoria('');
+  onClose();
+};
 
-                <IconButton onClick={onClose}>
-                    <CloseIcon></CloseIcon>
-                </IconButton>
+  return (
+    <Dialog open={open} onClose={onClose}>
+      <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center"}}>
+        CADASTRO DE CATEGORIA
+        <IconButton onClick={onClose}><CloseIcon /></IconButton>
+      </DialogTitle>
 
-            </DialogTitle>
+      <DialogContent>
+        <LabelComInputVariante label="Nome da Categoria">
+          <InputVariante size="small" value={nomeCategoria} onChange={(e) => setNomeCategoria(e.target.value)} />
+        </LabelComInputVariante>
+      </DialogContent>
 
-            <DialogContent>
-                <LabelComInputVariante label="Nome da Categoria">
-                    <InputVariante size="small" value={nomeCategoria} onChange={e => setNomeCategoria(e.target.value)}/>
-                </LabelComInputVariante>
-            </DialogContent>
-
-            <DialogActions>
-                <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={handleSalvar}>Salvar</BotaoVariante>
-                <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={onClose}>Cancelar</BotaoVariante>
-            </DialogActions>
-
-        </Dialog>
-    );
-
+      <DialogActions>
+        <BotaoVariante variacaoBotao='botaoSalvar' onClick={handleSalvar}>Salvar</BotaoVariante>
+        <BotaoVariante variacaoBotao='botaoCancelar' onClick={onClose}>Cancelar</BotaoVariante>
+      </DialogActions>
+    </Dialog>
+  );
 }
 
-export function SeletorCategoria() {
-  const [categoriaSelecionada, setCategoriaSelecionada] = useState([]);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+export function SeletorCategoria({ value, onChange }) {
 
+  const { categoriasList, carregar } = useCategoria();
+  const [modalOpen, setModalOpen] = useState(false);
   const tema = useTheme();
-  const opcoesStatus = ["Aberto", "Fechado"];
+
+  useEffect(() => {
+    carregar();
+  }, [carregar]);
+
 
   const bordasVerdes = {
     '& .MuiOutlinedInput-notchedOutline': { borderColor: tema.palette.corPrimaria, borderRadius: 0 },
@@ -59,41 +63,39 @@ export function SeletorCategoria() {
     '& .MuiInputBase-input': { backgroundColor: tema.palette.corTextoLateral, borderRadius: 0 },
   };
 
-  const opcoesComAdicionar = ["+ Adicionar categoria", ...opcoesStatus];
+  const opcoes = [
+    { label: "+ Adicionar categoria", isAdd: true },
+    ...categoriasList.map(c => ({ label: c.nome }))
+  ];
 
   return (
     <>
       <Autocomplete
-        sx={bordasVerdes}
         multiple
-        options={opcoesComAdicionar}
-        value={categoriaSelecionada}
+        sx={bordasVerdes}
+        options={opcoes}
+        getOptionLabel={(option) => option.label}
+        value={(value || []).map(v => ({ label: v }))}
         onChange={(event, newValue) => {
-          if (newValue.includes("+ Adicionar categoria")) {
-            setDrawerOpen(true); 
-            setCategoriaSelecionada(prev => prev.filter(v => v !== "+ Adicionar categoria"));
-          } else {
-            setCategoriaSelecionada(newValue);
+          const ultima = newValue[newValue.length - 1];
+          if (ultima?.isAdd) {
+            setModalOpen(true);
+            return;
           }
+          onChange(newValue.map(v => v.label));
         }}
-        renderOption={(props, option) => (
-          <Box component="li" {...props}>
-            {option}
-          </Box>
-        )}
+        renderOption={(props, option) => {
+          const { key, ...rest } = props;
+          return <Box key={key} component="li" {...rest}>{option.label}</Box>;
+        }}
         renderInput={(params) => (
-          <TextField {...params} placeholder="Selecione as categorias" variant="outlined" size="small" />
+          <TextField {...params} placeholder="Selecione as categorias" size="small"/>
         )}
       />
 
-      <ModalCadastroCategoria
-        open={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        onSave={(novaCategoria) => {
-          setCategoriaSelecionada(prev => [...prev, novaCategoria]);
-          setDrawerOpen(false);
-        }}
-      />
+
+
+      <ModalCadastroCategoria open={modalOpen} onClose={() => setModalOpen(false)} />
     </>
   );
 }
