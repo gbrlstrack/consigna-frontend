@@ -7,6 +7,7 @@ import { ptBR } from "date-fns/locale/pt-BR";
 import { Autocomplete } from "@mui/material";
 import { useState } from "react";
 import { useTheme } from "@mui/material/styles";
+import { Help } from './Help';
 
 export function ModalRelatoriosPecas({ open, onClose, onApply }) {
   const [categoria, setCategoria] = useState([]);
@@ -47,7 +48,12 @@ export function ModalRelatoriosPecas({ open, onClose, onApply }) {
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
       <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        Filtros
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <span>Filtros</span>
+           <Help text="Selecione os filtros desejados para a geração do relatório."
+           PopperProps={{ disablePortal: true }}  
+           />
+        </Box>
         <IconButton onClick={onClose}>
           <CloseIcon />
         </IconButton>

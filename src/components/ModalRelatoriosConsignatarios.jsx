@@ -3,6 +3,7 @@ import { BotaoVariante } from "./BotaoVariante";
 import CloseIcon from "@mui/icons-material/Close";
 import { useState, useEffect } from "react";
 import { useTheme } from "@mui/material/styles";
+import { Help } from './Help';
 
 export function ModalRelatoriosConsignatarios({ open, onClose, onApply }) {
 const [nomeBusca, setNomeBusca] = useState("");
@@ -56,9 +57,19 @@ borderRadius: "0",
 },
 };
 
-return ( <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
-<DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-Filtros <IconButton onClick={onClose}> <CloseIcon /> </IconButton> </DialogTitle>
+ return ( 
+    <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
+      <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <span>Filtros</span>
+           <Help text="Selecione os filtros desejados para a geração do relatório."
+           PopperProps={{ disablePortal: true }}  
+           />
+        </Box>
+        <IconButton onClick={onClose}>
+          <CloseIcon />
+        </IconButton>
+      </DialogTitle>
 
   <DialogContent>
     <Box display="flex" flexDirection="column" gap={3} mt={1}>
