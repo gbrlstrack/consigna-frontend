@@ -31,15 +31,15 @@ export function TelaNovoLote() {
     const [drawerEditarOpen, setDrawerEditarOpen] = useState(false)
 
     const { save } = useLote();
-    const { userList } = useUsers();
+    const { currentUser } = useUsers();
 
     const NomeColunasNovoLote = [
         { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
         { key: 'descricao', label: 'DESCRICAO', minWidth: 200 },
-        { key: 'valor', label: 'VALOR', minWidth: 60 },
+        { key: 'valorDeVenda', label: 'VALOR', minWidth: 60 },
         { key: 'quantidade', label: 'QTD', minWidth: 60 },
         { key: 'codigo', label: 'CODIGO', minWidth: 120 },
-        { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
+        { key: 'valorDeRepasse', label: 'VALOR REPASSE', minWidth: 60 },
     ];
 
     async function consignatariosAlfabetico() {
@@ -86,7 +86,7 @@ export function TelaNovoLote() {
         const loteData = {
             pecas: pecasCadastradas,
             consignatarioId: consignatarioSelecionado.id,
-            usuarioId: userList.content[0].id
+            usuarioId: currentUser.id
         };
         
         save(loteData);

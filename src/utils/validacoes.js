@@ -1,3 +1,4 @@
+// validacoes.js
 
 export const validarNome = (nome) => nome.trim().length >= 3;
 
@@ -27,56 +28,57 @@ export const validarCodigoDeBarras = (codigo) => {
   return /^\d+$/.test(codigo);
 };
 
+// converte string/number/BRL para number decimal
+export const moedaParaNumero = (valor) => {
+  if (valor === null || valor === undefined || valor === '') return NaN;
+  if (typeof valor === 'number') return valor;
+
+  const str = String(valor).trim();
+  if (str === '') return NaN;
+
+  const limpo = str.replace(/\s/g, '').replace(/[R$]/g, '');
+  const semMilhar = limpo.replace(/\./g, '').replace(',', '.');
+
+  const numero = Number(semMilhar);
+  return isNaN(numero) ? NaN : numero;
+};
+
+// exibe como R$ 1.234,56
+export const formatarMoedaParaExibicao = (valor) => {
+  if (valor === null || valor === undefined || valor === '') return '';
+  const numero = typeof valor === 'number' ? valor : moedaParaNumero(valor);
+  if (isNaN(numero)) return '';
+  return numero.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+};
+
 export const validarValor = (valor) => {
-  if (!valor) return false;
-
-  const valorLimpo = valor
-    .toString()
-    .trim()
-    .replace(/\s/g, '')
-    .replace(/\./g, '')
-    .replace(',', '.');        
-
-  const numero = parseFloat(valorLimpo);
+  if (valor === '' || valor === null || valor === undefined) return false;
+  const numero = moedaParaNumero(valor);
   return !isNaN(numero) && numero > 0;
 };
 
 export const validarMargem = (margem) => {
-  if (!margem && margem !== 0) return true;
-
-  const margemLimpa = margem
-    .toString()
-    .trim()
-    .replace(/\s/g, '')
-    .replace(/\./g, '')
-    .replace(',', '.');
-
-  const numero = parseFloat(margemLimpa);
+  if (margem === '' || margem === null || margem === undefined) return true;
+  const numero = parseFloat(margem.toString().replace(',', '.'));
   return !isNaN(numero) && numero >= 0;
 };
 
 export const calcularValorVenda = (repasse, margem) => {
-  if (!repasse || !margem) return '';
-
-  const r = parseFloat(repasse.toString().replace(',', '.'));
+  if (repasse === null || repasse === undefined || repasse === '' || margem === '' || margem === null || margem === undefined) return '';
+  const r = moedaParaNumero(repasse);
   const m = parseFloat(margem.toString().replace(',', '.'));
-
   if (!isNaN(r) && !isNaN(m)) {
     return (r * (1 + m / 100)).toFixed(2);
   }
-
   return '';
 };
 
 export const calcularMargemLucro = (repasse, venda) => {
-  if (!repasse || !venda) return '';
-
-  const r = parseFloat(repasse.toString().replace(',', '.'));
-  const v = parseFloat(venda.toString().replace(',', '.'));
-
+  if (repasse === null || repasse === undefined || repasse === '' || venda === null || venda === undefined || venda === '') return '';
+  const r = moedaParaNumero(repasse);
+  const v = moedaParaNumero(venda);
   if (!isNaN(r) && !isNaN(v) && r > 0) {
     return (((v - r) / r) * 100).toFixed(2);
   }
-
   return '';
 };

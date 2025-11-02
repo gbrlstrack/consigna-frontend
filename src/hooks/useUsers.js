@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getUsers, deleteUser, createUser, updateUser } from "../services/users";
+import { getUsers, deleteUser, createUser, updateUser, getCurrentUser } from "../services/users";
 
 const useUsers = () => {
     const [userList, setUserList] = useState([]);
@@ -7,6 +7,7 @@ const useUsers = () => {
     const [size, setSize] = useState(10);
     const [isLoading, setIsLoading] = useState(true);
     const [totalElements, setTotalElements] = useState(0);
+    const [currentUser, setCurrentUser] = useState(null);
 
     const loadUsers = useCallback( () => {
         setIsLoading(true);
@@ -18,9 +19,18 @@ const useUsers = () => {
             .finally(() => setIsLoading(false));
     }, [page, size]);
 
+    const loadCurrentUser = useCallback(() => {
+        getCurrentUser()
+            .then(resp => {
+                setCurrentUser(resp.data);
+            })
+            .catch(err => console.error("Erro ao buscar usuário logado", err));
+    }, []);
+
     useEffect(() => {
         loadUsers();
-    },[loadUsers]);
+        loadCurrentUser();
+    },[loadUsers, loadCurrentUser]);
 
     function save(data) {
         setIsLoading(true);
@@ -43,7 +53,7 @@ const useUsers = () => {
             .finally(() => setIsLoading(false));
     }
 
-    return { userList, page, setPage, size, setSize, totalElements, save, destroy, update, isLoading, loadUsers };
+    return { userList, page, setPage, size, setSize, totalElements, save, destroy, update, isLoading, loadUsers, currentUser};
 
 };
 

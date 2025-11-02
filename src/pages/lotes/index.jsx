@@ -27,9 +27,9 @@ export function TelaLotes() {
     { key: 'id', label: 'N° LOTE', minWidth: 60 },
     { key: 'consignatario', label: 'CONSIGNATÁRIO', minWidth: 250 },
     { key: 'status', label: 'STATUS', minWidth: 80 },
-    { key: 'data_entrada', label: 'DATA DE ENTRADA', minWidth: 60 },
-    { key: 'data_fechamento', label: 'DATA DE FECHAMENTO', minWidth: 60 },
-    { key: 'valor_total', label:'VALOR TOTAL', minWidth:60}
+    { key: 'dataEntrada', label: 'DATA DE ENTRADA', minWidth: 60 },
+    { key: 'dataFechamento', label: 'DATA DE FECHAMENTO', minWidth: 60 },
+    { key: 'valorTotal', label:'VALOR TOTAL', minWidth:60}
   ];
 
   const opcoesOrdenacao = [
@@ -46,12 +46,6 @@ export function TelaLotes() {
   };
 
   /*
-  const lotesFiltrados = lotesList?.filter(l =>
-    nomeColunasLotes.some(col =>
-      String(l[col.key]).toLowerCase().includes(pesquisa.toLowerCase())
-    )
-  ).map((lote) => ({ ...lote, consignatario: lote.consignatario.nome })) || [];
-
   const lotesOrdenados = [...lotesFiltrados].sort((a, b) => {
     switch (ordenacaoSelecionada?.id) {
       case 1: 

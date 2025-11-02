@@ -27,6 +27,8 @@ export function TelaLogin() {
 
   const entrar = async () => {
 
+    localStorage.removeItem("token");
+
     try{
       const response = await login(usuario, senha);
       const token = response.data.token;

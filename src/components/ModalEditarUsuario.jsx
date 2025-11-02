@@ -24,7 +24,7 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
     if (usuarioSelecionado) {
       setForm({
         nome: usuarioSelecionado.nome || '',
-        login: usuarioSelecionado.usuario || '',
+        login: usuarioSelecionado.login || '',
         email: usuarioSelecionado.email || '',
         senhaAntiga: '',
         novaSenha: '',

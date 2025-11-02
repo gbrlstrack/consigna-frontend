@@ -19,6 +19,7 @@ export function MenuLateral( {children}) {
     const { DrawerAberto, togleDrawerAberto } = useMenuLateralContext();
 
     const logoff = () => {
+        localStorage.removeItem("token");
         navegacao('/login');
     };
 

@@ -4,14 +4,13 @@ import { BotaoVariante } from "./BotaoVariante";
 import { InputVariante } from "./InputVariante";
 import { 
   validarDescricao, validarQuantidade, validarCodigoDeBarras, validarValor, validarMargem,
-  calcularValorVenda, calcularMargemLucro 
+  calcularValorVenda, calcularMargemLucro, moedaParaNumero,
 } from "../utils/validacoes";
 import LabelComInputVariante from "./LabelComInputVariante";
 import { ModalErro } from "./ModalErro";
 import { SeletorCategoria } from "./SeletorCategoria";
 
 export default function CadastroPecasDrawer({ open, onClose, onSave }) {
-
   const [erros, setErros] = useState({});
   const [erroGeral, setErroGeral] = useState('');
   const [abrirModalErro, setAbrirModalErro] = useState(false);
@@ -21,7 +20,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
   const [form, setForm] = useState({
     descricao: '',
-    categoria: '',
+    categoria: [],
     quantidade: '',
     palavras_chave: '',
     codigo_de_barras: '',
@@ -32,20 +31,6 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   });
 
   const somenteNumeros = (valor) => valor.replace(/\D/g, "");
-
-  const somenteNumerosDecimais = (valor) => {
-
-    let novoValor = valor.replace(/[^0-9.,]/g, '');
-
-    const partes = novoValor.split(/[,.]/);
-
-    if (partes.length > 2) {
-      novoValor = partes[0] + ',' + partes.slice(1).join('');
-    }
-
-    return novoValor;
-  };
-
 
   const handleChange = (campo, valor) => {
     setForm(prev => {
@@ -80,20 +65,37 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
     setErros({});
   };
 
-  const atualizarValorVenda = (novoRepasse, novaMargem) => {
-    const repasseNormalizado = (novoRepasse ?? form.valorDeRepasse).toString().replace(',', '.');
-    const margemNormalizada = (novaMargem ?? form.margem_lucro).toString().replace(',', '.');
-
-    const venda = calcularValorVenda(repasseNormalizado, margemNormalizada);
-    handleChange('valorDeVenda', venda ? venda.replace('.', ',') : '');
+  const atualizarValorVenda = (repasse, margem) => {
+    if (repasse === "" || margem === "") return;
+    const venda = calcularValorVenda(repasse, margem);
+    handleChange('valorDeVenda', venda ? Number(venda) : '');
   };
 
-  const atualizarMargem = (novoVenda, novoRepasse) => {
-    const vendaNormalizada = (novoVenda ?? form.valorDeVenda).toString().replace(',', '.');
-    const repasseNormalizado = (novoRepasse ?? form.valorDeRepasse).toString().replace(',', '.');
+  const atualizarMargem = (venda, repasse) => {
+    if (venda === "" || repasse === "") return;
+    const margem = calcularMargemLucro(repasse, venda);
+    handleChange('margem_lucro', margem ? Number(margem) : '');
+  };
 
-    const margem = calcularMargemLucro(repasseNormalizado, vendaNormalizada);
-    handleChange('margem_lucro', margem ? margem.replace('.', ',') : '');
+
+  const handleMoedaChange = (campo, e) => {
+    let valor = e.target.value.replace(/\D/g, "");
+    if (valor === "") {
+      handleChange(campo, "");
+      return;
+    }
+
+    const numero = Number(valor) / 100;
+    handleChange(campo, numero);
+
+    if (campo === "valorDeRepasse") {
+      atualizarValorVenda(numero, form.margem_lucro || 0);
+      atualizarMargem(form.valorDeVenda || 0, numero);
+    }
+
+    if (campo === "valorDeVenda") {
+      atualizarMargem(numero, form.valorDeRepasse || 0);
+    }
   };
 
   const handleSalvar = () => {
@@ -108,14 +110,12 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
       return;
     }
 
-    const converter = (v) => v ? parseFloat(v.toString().replace(',', '.')) : null;
-
     const dadosParaSalvar = {
       ...form,
-      valorDeRepasse: converter(form.valorDeRepasse),
-      margem_lucro: converter(form.margem_lucro),
-      valorDeVenda: converter(form.valorDeVenda),
-      valorMinimo: converter(form.valorMinimo === '' ? form.valorDeRepasse : form.valorMinimo)
+      valorDeRepasse: moedaParaNumero(form.valorDeRepasse),
+      margem_lucro: form.margem_lucro === '' ? null : parseFloat(form.margem_lucro.toString().replace(',', '.')),
+      valorDeVenda: moedaParaNumero(form.valorDeVenda),
+      valorMinimo: form.valorMinimo === '' ? moedaParaNumero(form.valorDeRepasse) : moedaParaNumero(form.valorMinimo)
     };
 
     if (onSave) onSave(dadosParaSalvar);
@@ -127,15 +127,16 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
     <Drawer anchor="right" open={open} onClose={onClose}>
       <Box sx={{ width: isSmallScreen ? '90vw' : '600px', height: '1024px', display: 'flex', flexDirection: 'column' }}>
         <Box sx={{ padding: 3, flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 3 }}>
+
           <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}>
             CADASTRO DE PEÇAS</Typography>
-          <Typography sx={{ fontWeight: "400", fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>
+          <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>
             Informações Gerais</Typography>
 
           <Box sx={{display: 'flex', flexDirection: 'column', gap: 1}}>
             <Typography>* Campos obrigatórios</Typography>
 
-            <LabelComInputVariante label="Descrição" obrigatorio={true}>
+            <LabelComInputVariante label="Descrição" obrigatorio>
               <InputVariante value={form.descricao} onChange={e => handleChange('descricao', e.target.value)} size="small"
                 error={!!erros.descricao} helperText={erros.descricao} />
             </LabelComInputVariante>
@@ -146,72 +147,75 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           </LabelComInputVariante>
 
           <Box sx={{ display: "flex", gap: 2 }}>
-            <LabelComInputVariante label="Quantidade" obrigatorio={true}>
-              <InputVariante value={form.quantidade} 
-              onChange={e => handleChange('quantidade', somenteNumeros(e.target.value))} 
-              size="small" error={!!erros.quantidade} helperText={erros.quantidade} />
+            <LabelComInputVariante label="Quantidade" obrigatorio>
+              <InputVariante value={form.quantidade} onChange={e => handleChange('quantidade', somenteNumeros(e.target.value))}
+                size="small" error={!!erros.quantidade} helperText={erros.quantidade} />
             </LabelComInputVariante>
 
             <LabelComInputVariante label="Código de Barras">
-              <InputVariante value={form.codigo_de_barras} 
-              onChange={e => handleChange('codigo_de_barras', somenteNumeros(e.target.value))} 
-              size="small" error={!!erros.codigo_de_barras} helperText={erros.codigo_de_barras} />
+              <InputVariante value={form.codigo_de_barras} onChange={e => handleChange('codigo_de_barras', somenteNumeros(e.target.value))}
+                size="small" error={!!erros.codigo_de_barras} helperText={erros.codigo_de_barras} />
             </LabelComInputVariante>
           </Box>
 
-          <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}
-          >Informações de valor</Typography>
+          <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>
+            Informações de valor</Typography>
 
           <Box sx={{ display: "flex", gap: 2 }}>
 
             <LabelComInputVariante label="Valor de Repasse" obrigatorio>
-              <InputVariante value={form.valorDeRepasse} onChange={e => { 
-                handleChange('valorDeRepasse', somenteNumerosDecimais(e.target.value)); 
-                atualizarValorVenda(somenteNumerosDecimais(e.target.value), form.margem_lucro); 
-              }} size="small"
-                error={!!erros.valorDeRepasse} helperText={erros.valorDeRepasse} />
+              <InputVariante value={form.valorDeRepasse !== "" ? form.valorDeRepasse.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : ""}
+                onChange={e => { handleMoedaChange("valorDeRepasse", e); atualizarValorVenda(form.valorDeRepasse, form.margem_lucro); }}
+                size="small" error={!!erros.valorDeRepasse} helperText={erros.valorDeRepasse} />
             </LabelComInputVariante>
 
-            <LabelComInputVariante label="Margem de Lucro">
-              <InputVariante value={form.margem_lucro} onChange={e => { 
-                handleChange('margem_lucro', somenteNumerosDecimais(e.target.value)); 
-                atualizarValorVenda(form.valorDeRepasse, somenteNumerosDecimais(e.target.value)); 
-              }} size="small"
-                error={!!erros.margem_lucro} helperText={erros.margem_lucro} />
+            <LabelComInputVariante label="Margem de Lucro (%)">
+              <InputVariante value={form.margem_lucro} onChange={e => {
+                const novo = e.target.value.replace(/[^0-9,]/g, '');
+                handleChange('margem_lucro', novo);
+                atualizarValorVenda(form.valorDeRepasse, novo);
+              }} size="small" error={!!erros.margem_lucro} helperText={erros.margem_lucro} />
             </LabelComInputVariante>
 
           </Box>
 
           <Box sx={{ display: "flex", gap: 2 }}>
-            
+
             <LabelComInputVariante label="Valor de Venda" obrigatorio>
-              <InputVariante value={form.valorDeVenda} onChange={e => { 
-                handleChange('valorDeVenda', somenteNumerosDecimais(e.target.value)); 
-                atualizarMargem(somenteNumerosDecimais(e.target.value), form.valorDeRepasse); 
-              }} size="small"
-                error={!!erros.valorDeVenda} helperText={erros.valorDeVenda} />
+              <InputVariante
+                value={form.valorDeVenda !== "" ? form.valorDeVenda.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : ""}
+                onChange={e => {
+                  let valor = e.target.value.replace(/\D/g, "");
+                  if (valor === "") {
+                    handleChange("valorDeVenda", "");
+                    atualizarMargem("", form.valorDeRepasse);
+                    return;
+                  }
+                  const numero = Number(valor) / 100;
+                  handleChange("valorDeVenda", numero);
+                  atualizarMargem(numero, form.valorDeRepasse);
+                }}
+                size="small" error={!!erros.valorDeVenda} helperText={erros.valorDeVenda}
+              />
             </LabelComInputVariante>
-          
+
             <LabelComInputVariante label="Valor Mínimo">
-              <InputVariante value={form.valorMinimo} onChange={e => 
-                handleChange('valorMinimo', somenteNumerosDecimais(e.target.value))} size="small" />
+              <InputVariante value={form.valorMinimo !== "" ? form.valorMinimo.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : ""}
+                onChange={e => handleMoedaChange("valorMinimo", e)} size="small" />
             </LabelComInputVariante>
-        
+
           </Box>
 
         </Box>
 
         <Box sx={{ display: 'flex', gap: 2, padding: 3}}>
           <BotaoVariante variacaoBotao={'botaoSalvar'} onClick={handleSalvar} size='large'>Salvar</BotaoVariante>
-          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }} 
-          size='large'>Cancelar</BotaoVariante>
+          <BotaoVariante variacaoBotao={'botaoCancelar'} onClick={() => { resetForm(); onClose(); }} size='large'>Cancelar</BotaoVariante>
         </Box>
 
       </Box>
 
-      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} 
-      titulo="ERRO" mensagem={erroGeral}></ModalErro>
+      <ModalErro open={abrirModalErro} onClose={() => setAbrirModalErro(false)} titulo="ERRO" mensagem={erroGeral} />
     </Drawer>
-
   );
 }
