@@ -8,6 +8,7 @@ const useUsers = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [totalElements, setTotalElements] = useState(0);
     const [currentUser, setCurrentUser] = useState(null);
+    const [erro, setErro] = useState(null)
 
     const loadUsers = useCallback( () => {
         setIsLoading(true);
@@ -16,6 +17,7 @@ const useUsers = () => {
                 setUserList(resp.data.content);
                 setTotalElements(resp.data.totalElements); 
             })
+            .catch(setErro('Erro ao listar Usuarios'))
             .finally(() => setIsLoading(false));
     }, [page, size]);
 
@@ -53,7 +55,22 @@ const useUsers = () => {
             .finally(() => setIsLoading(false));
     }
 
-    return { userList, page, setPage, size, setSize, totalElements, save, destroy, update, isLoading, loadUsers, currentUser};
+    return { 
+        userList, 
+        page, 
+        setPage, 
+        size, 
+        setSize, 
+        totalElements, 
+        save, 
+        destroy, 
+        update, 
+        isLoading, 
+        loadUsers, 
+        currentUser, 
+        erro, 
+        setErro
+    };
 
 };
 

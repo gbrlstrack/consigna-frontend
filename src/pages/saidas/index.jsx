@@ -9,6 +9,8 @@ import { SeletorTipoSaida } from "../../components/SeletorTipoSaida";
 import { SeletorOrdenacao } from "../../components/SeletorOrdenacao";
 import { useState, useMemo } from "react";
 import usePeca from "../../hooks/usePeca";
+import { ModalErro } from "../../components/ModalErro";
+import { ErrorOutline } from "@mui/icons-material";
 
 export function TelaSaidas() {
   const {
@@ -20,6 +22,7 @@ export function TelaSaidas() {
     totalElements,
     isLoading,
     salvarSaida,
+    erro, setErro
   } = usePeca();
 
   const [tipos] = useState([
@@ -212,6 +215,9 @@ export function TelaSaidas() {
         titulo="Confirmar Limpeza"
         mensagem="Limpar peças adicionadas?"
       />
+
+      <ModalErro open={!!erro} onClose={()=>setErro(null)} titulo={"ERRO"} mensagem={erro}></ModalErro>
+
     </TelaLayoutBase>
   );
 }

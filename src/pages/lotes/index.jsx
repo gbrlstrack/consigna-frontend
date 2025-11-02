@@ -11,6 +11,7 @@ import { ModalConfirmacao } from '../../components/ModalConfirmacao';
 import { SeletorOrdenacao } from '../../components/SeletorOrdenacao';
 import { BotaoFiltros } from '../../components/BotaoFiltros';
 import { ModalFiltros } from '../../components/ModalFiltrosLotes';
+import {ModalErro} from '../../components/ModalErro'
 
 export function TelaLotes() {
 
@@ -18,7 +19,7 @@ export function TelaLotes() {
   const [abrirModal, setAbrirModal] = useState(false);
   const [loteDeletar, setLoteDeletar] = useState(null);
   const [abrirModalFiltros, setAbrirModalFiltros] = useState(false);
-  const { destroy, lotesList, page, setPage, size, setSize, totalElements } = useLote();
+  const { destroy, lotesList, page, setPage, size, setSize, totalElements, erro, setErro } = useLote();
 
   const navegacao = useNavigate();
 
@@ -44,22 +45,6 @@ export function TelaLotes() {
   const navegarNovoLote = () => {
     navegacao('/novo-lote');
   };
-
-  /*
-  const lotesOrdenados = [...lotesFiltrados].sort((a, b) => {
-    switch (ordenacaoSelecionada?.id) {
-      case 1: 
-        return a.id - b.id;
-      case 2: 
-        return a.consignatario.localeCompare(b.consignatario);
-      case 3: 
-        return new Date(b.data_entrada) - new Date(a.data_entrada);
-      case 4: 
-        return new Date(b.data_fechamento) - new Date(a.data_fechamento);
-      default:
-        return 0;
-    }
-  }); */
 
   const handleDeletarLote = () => {
     if (loteDeletar) {
@@ -113,6 +98,8 @@ export function TelaLotes() {
       <ModalConfirmacao open={abrirModal} onClose={() => setAbrirModal(false)}
         onConfirm={handleDeletarLote} titulo="Deletar Lote" mensagem="Deseja deletar este lote?" 
       />
+
+      <ModalErro open={!!erro} onClose={() => {setErro(null)}} titulo={"ERRO"} mensagem={erro}></ModalErro>
 
       <ModalFiltros open={abrirModalFiltros} onClose={() => setAbrirModalFiltros(false)} onApply={NaN}></ModalFiltros>
       

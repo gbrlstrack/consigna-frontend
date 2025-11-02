@@ -9,6 +9,7 @@ const useLote = () => {
   const [totalElements, setTotalElements] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [shouldReload, setShouldReload] = useState(false);
+  const [erro, setErro] = useState('');
 
   const navegacao = useNavigate();
 
@@ -19,7 +20,7 @@ const useLote = () => {
         setLotesList(response.data.content);
         setTotalElements(response.data.totalElements);
       })
-      .catch((error) => console.error("Erro ao buscar lotes:", error))
+      .catch(setErro('erro ao carregar lotes'))
       .finally(() => setIsLoading(false));
   }, [page, size, shouldReload]);
 
@@ -64,7 +65,9 @@ const useLote = () => {
     totalElements,
     isLoading,
     save,
-    destroy
+    destroy,
+    erro,
+    setErro
   };
 };
 

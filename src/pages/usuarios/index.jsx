@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { TelaLayoutBase } from '../../layouts/TelaLayoutBase';
 import { BarraPesquisa } from '../../components/BarraPesquisa';
 import { BotaoVariante } from '../../components/BotaoVariante';
@@ -20,9 +20,9 @@ export function TelaUsuarios() {
   const [usuarioEditar, setUsuarioEditar] = useState(null);
   //const [abrirModalDelete, setAbrirModalDelete] = useState(false);
   //const [usuarioDeletar, setUsuarioDeletar] = useState(null);
-  const [abrirModalErro, setAbrirModalErro] = useState(false);
-  const [erroGeral, setErroGeral] = useState('');
-  const { userList, page, setPage, totalElements, size, setSize, loadUsers, update  } = useUsers();
+  //const [abrirModalErro, setAbrirModalErro] = useState(false);
+  //const [erroGeral, setErroGeral] = useState('');
+  const { userList, page, setPage, totalElements, size, setSize, loadUsers, update, erro, setErro  } = useUsers();
 
   const NomeColunaUsuarios = [
     { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
@@ -103,10 +103,10 @@ export function TelaUsuarios() {
       )}  
 
       <ModalErro
-        open={abrirModalErro}
-        onClose={() => setAbrirModalErro(false)}
+        open={!!erro}
+        onClose={() => setErro(null)}
         titulo="ERRO"
-        mensagem={erroGeral}
+        mensagem={erro}
       />
     </TelaLayoutBase>
   );

@@ -8,6 +8,7 @@ const usePeca = () => {
   const [totalElements, setTotalElements] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [shouldReload, setShouldReload] = useState(false);
+  const [erro, setErro] = useState(false);
 
   useEffect(() => {
     setIsLoading(true);
@@ -16,7 +17,7 @@ const usePeca = () => {
         setPecasList(resp.data.content || []);
         setTotalElements(resp.data.totalElements || 0);
       })
-      .catch((err) => console.error("Erro ao listar peças:", err))
+      .catch(setErro("Erro ao listar peças"))
       .finally(() => setIsLoading(false));
   }, [page, size, shouldReload]);
 
@@ -42,7 +43,7 @@ const usePeca = () => {
 
     return pecaSaida(data)
       .then(() => setShouldReload((prev) => !prev))
-      .catch((err) => console.error("Erro ao registrar saída:", err))
+      .catch((err) => console.error("Erro ao registrar saída", err))
       .finally(() => setIsLoading(false));
   };
 
@@ -50,7 +51,7 @@ const usePeca = () => {
     setIsLoading(true);
     return editarPeca(id, normalizarPeca(dados))
       .then(() => setShouldReload((prev) => !prev))
-      .catch((err) => console.error("Erro ao editar peça:", err))
+      .catch((err) => console.error("Erro ao editar peça", err))
       .finally(() => setIsLoading(false));
   };
 
@@ -64,6 +65,8 @@ const usePeca = () => {
     isLoading,
     salvarSaida,
     editar,
+    erro,
+    setErro,
   };
 };
 
