@@ -5,6 +5,5 @@ export async function listarCategorias(sort = 'id,nome') {
 } 
 
 export async function cadastrarCategoria(dados) {
-    const nomeCodificado = encodeURIComponent(dados.nome);
-    return api.post(`/categoria?nome=${nomeCodificado}`);
+    return api.post(`/categoria?`,dados);
 }

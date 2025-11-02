@@ -32,6 +32,7 @@ export function TelaConsignatarios() {
     update,
     destroy,
     erro,
+    setErro,
     isLoading
   } = useConsignatarios();
 
@@ -111,7 +112,7 @@ export function TelaConsignatarios() {
         mensagem="Deseja realmente deletar esse consignatário?"
       />
 
-      <ModalErro open={!!erro} onClose={() => {}} titulo="ERRO" mensagem={erro} />
+      <ModalErro open={!!erro} onClose={() => {setErro(null)}} titulo="ERRO" mensagem={erro} />
 
     </TelaLayoutBase>
   );

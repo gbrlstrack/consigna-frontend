@@ -82,6 +82,7 @@ export default function useConsignatarios() {
     update,
     destroy,
     erro,
+    setErro,
     isLoading
   };
 }
