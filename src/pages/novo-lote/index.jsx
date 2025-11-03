@@ -87,7 +87,7 @@ export function TelaNovoLote() {
         const loteData = {
             pecas: pecasCadastradas,
             consignatarioId: consignatarioSelecionado.id,
-            usuarioId: currentUser?.id
+            usuarioId: currentUser
         };
         
         save(loteData);

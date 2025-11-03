@@ -12,7 +12,6 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
     nome: '',
     login: '',
     email: '',
-    senhaAntiga: '',
     novaSenha: '',
   });
 
@@ -26,7 +25,6 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
         nome: usuarioSelecionado.nome || '',
         login: usuarioSelecionado.login || '',
         email: usuarioSelecionado.email || '',
-        senhaAntiga: '',
         novaSenha: '',
       });
       setDefinirNovaSenha(false);
@@ -48,13 +46,12 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
       };
 
       if (definirNovaSenha) {
-        if (!form.senhaAntiga || !form.novaSenha) {
-          setErroGeral("Preencha os campos de senha antiga e nova senha.");
+        if (!form.novaSenha) {
+          setErroGeral("Preencha o campo de nova senha.");
           setAbrirModalErro(true);
           return;
         }
-        dadosAtualizados.senhaAntiga = form.senhaAntiga;
-        dadosAtualizados.novaSenha = form.novaSenha;
+        dadosAtualizados.senha = form.novaSenha;
       }
 
       await onSave(usuarioSelecionado.id, dadosAtualizados);
@@ -128,15 +125,6 @@ export default function ModalEditarUsuario({ open, onClose, usuarioSelecionado, 
 
         {definirNovaSenha && (
           <Box sx={{ display: "flex", gap: 2 }}>
-            <LabelComInputVariante label="Senha atual" sx={{ flex: 1 }}>
-              <InputVariante
-                size="small"
-                type="password"
-                value={form.senhaAntiga}
-                onChange={e => handleChange('senhaAntiga', e.target.value)}
-              />
-            </LabelComInputVariante>
-
             <LabelComInputVariante label="Nova senha" sx={{ flex: 1 }}>
               <InputVariante
                 size="small"

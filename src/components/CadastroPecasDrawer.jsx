@@ -54,7 +54,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   const resetForm = () => {
     setForm({
       descricao: '',
-      categoria: [],
+      categoria: null,
       quantidade: '',
       palavras_chave: '',
       codigo_de_barras: '',
@@ -113,6 +113,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
     const dadosParaSalvar = {
       ...form,
+      categoriaId: form.categoria?.id ?? null,
       valorDeRepasse: moedaParaNumero(form.valorDeRepasse),
       margem_lucro: form.margem_lucro === '' ? null : parseFloat(form.margem_lucro.toString().replace(',', '.')),
       valorDeVenda: moedaParaNumero(form.valorDeVenda),
@@ -148,7 +149,7 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
           </Box>
 
           <LabelComInputVariante label="Categoria">
-            <SeletorCategoria value={form.categoria} onChange={(lista) => handleChange('categoria', lista)}/>
+            <SeletorCategoria value={form.categoria} onChange={(cat) => handleChange('categoria', cat)} multi={false}/>
           </LabelComInputVariante>
 
           <Box sx={{ display: "flex", gap: 2 }}>

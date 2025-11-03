@@ -23,7 +23,7 @@ const useUsers = () => {
 
     const loadCurrentUser = useCallback(() => {
         const user = localStorage.getItem('idLogado');
-        if (user) setCurrentUser(user);
+        if (user) setCurrentUser(Number(user)); 
     }, []);
 
     useEffect(() => {
@@ -64,7 +64,8 @@ const useUsers = () => {
         update, 
         isLoading, 
         loadUsers, 
-        currentUser, 
+        currentUser,
+        setCurrentUser, 
         erro, 
         setErro,
     };

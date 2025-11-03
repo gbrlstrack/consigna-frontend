@@ -5,7 +5,7 @@ import { BarraPesquisa } from '../../components/BarraPesquisa';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import { TabelaDados } from '../../components/TabelaDados';
-import { ModalConfirmacao } from "../../components/ModalConfirmacao";
+//import { ModalConfirmacao } from "../../components/ModalConfirmacao";
 import { ModalErro } from "../../components/ModalErro";
 //import { getUsers} from "../../services/users";
 import ModalNovoUsuario from "../../components/ModalNovoUsuario";
@@ -26,6 +26,7 @@ export function TelaUsuarios() {
 
   const NomeColunaUsuarios = [
     { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
+    { key: 'id', label:'ID', minWidth: 30},
     { key: 'nome', label: 'NOME', minWidth: 250 },
     { key: 'login', label: 'USUÁRIO', minWidth: 175 },
     { key: 'email', label: 'E-MAIL', minWidth: 220 },
@@ -80,7 +81,10 @@ export function TelaUsuarios() {
           setPagina={setPage}
           tamanhoPagina={size}
           setTamanhoPagina={setSize}
-          onEditar={(linha) => { setUsuarioEditar(linha); setAbrirModalEditar(true) }}
+          onEditar={(linha) => {
+            setUsuarioEditar(linha);
+            setAbrirModalEditar(true);
+          }}
           //onDeletar={(linha) => { setUsuarioDeletar(linha); setAbrirModalDelete(true) }}
         />
       </Box>
