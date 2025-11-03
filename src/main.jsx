@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom";
 import { RotasApp } from './routes/index.jsx';
 import { MenuLateralProvider } from './provider/MenuLateralProvider.jsx';
 import { AppLayout } from './layouts/AppLayout.jsx';
+import { Toaster } from 'react-hot-toast';
 
 const theme = createTheme({
   typography: {
@@ -35,6 +36,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       <MenuLateralProvider>
         <AppLayout>
           <RotasApp />
+          <Toaster position="bottom-center" reverseOrder={false} />
         </AppLayout>
       </MenuLateralProvider>
       

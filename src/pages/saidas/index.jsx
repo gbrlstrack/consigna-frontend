@@ -11,6 +11,7 @@ import { useState, useMemo } from "react";
 import usePeca from "../../hooks/usePeca";
 import { ModalErro } from "../../components/ModalErro";
 import { ErrorOutline } from "@mui/icons-material";
+import { Toaster, toast } from "react-hot-toast";
 
 export function TelaSaidas() {
 
@@ -19,6 +20,7 @@ export function TelaSaidas() {
   const [abrirModal, setAbrirModal] = useState(false);
   const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
   const [typingTimeout, setTypingTimeout] = useState(null);
+  const [erroGeral, setErroGeral] = useState(null);
   const [ordenacaoSelecionada, setOrdenacaoSelecionada] = useState({
     id: 1,
     por: "Descrição",
@@ -109,7 +111,21 @@ export function TelaSaidas() {
   };
 
   const handleClickSave = () => {
-    salvarSaida(pecasAdicionadas, tipoSelecionado).then(() => limparPecas());
+    if (!tipoSelecionado) {
+      setErroGeral("Selecione o tipo de saída antes de salvar.");
+      return;
+    }
+
+    if (pecasAdicionadas.length === 0) {
+      setErroGeral("Adicione pelo menos uma peça antes de salvar.");
+      return;
+    }
+
+    salvarSaida(pecasAdicionadas, tipoSelecionado)
+      .then(() => {
+        limparPecas();
+        toast.success("Saída registrada");
+      });
   };
 
   return (
@@ -194,6 +210,7 @@ export function TelaSaidas() {
       />
 
       <ModalErro open={!!erro} onClose={()=>setErro(null)} titulo={"ERRO"} mensagem={erro}></ModalErro>
+      <ModalErro open={!!erroGeral} onClose={()=> setErroGeral(null)} titulo={"ERRO"} mensagem={erroGeral}></ModalErro>
 
     </TelaLayoutBase>
   );

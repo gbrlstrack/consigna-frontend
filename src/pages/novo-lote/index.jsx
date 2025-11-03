@@ -15,6 +15,7 @@ import { ModalErro } from '../../components/ModalErro';
 import LabelComInputVariante from '../../components/LabelComInputVariante';
 import { InputVariante } from '../../components/InputVariante';
 import { v4 } from 'uuid';
+import { LabelInputHelp } from '../../components/LabelInputHelp';
 
 export function TelaNovoLote() {
 
@@ -151,8 +152,14 @@ export function TelaNovoLote() {
                         <BotaoVariante variacaoBotao='botaoCancelar' sx={{ width: '100px' }} onClick={() => setOpenConfirmLimpar(true)}>LIMPAR</BotaoVariante>
 
                         <BotaoVariante onClick={handleSaveLote} variacaoBotao='botaoSalvar' sx={{ width: '100px' }}>SALVAR</BotaoVariante>
+
+                        <LabelInputHelp helpText={"Salvar e gerar recibo"}>
+                            <BotaoVariante onClick={handleSaveLote} variacaoBotao='botaoSalvar' sx={{ width: '150px' }}>
+                            SALVAR E GERAR</BotaoVariante>
+                        </LabelInputHelp>
                     </Box>
                 </Box>
+
             </Box>
 
             {pecaEditar && (
