@@ -9,7 +9,10 @@ const useCategoria = () => {
     const carregar = useCallback(() => {
         listarCategorias()
         .then((response) => {
-            setCategoriasList(response.data.content);
+            const ordenado = response.data.content.sort((a, b) =>
+                a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' })
+            );
+            setCategoriasList(ordenado);
         })    
         .catch((error) => console.error("Erro ao buscar categorias:", error));
     }, []);

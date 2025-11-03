@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getUsers, deleteUser, createUser, updateUser, getCurrentUser } from "../services/users";
+import { getUsers, deleteUser, createUser, updateUser } from "../services/users";
 
 const useUsers = () => {
     const [userList, setUserList] = useState([]);
@@ -17,16 +17,13 @@ const useUsers = () => {
                 setUserList(resp.data.content);
                 setTotalElements(resp.data.totalElements); 
             })
-            .catch(setErro('Erro ao listar Usuarios'))
+            .catch(()=> setErro('Erro ao listar Usuarios'))
             .finally(() => setIsLoading(false));
     }, [page, size]);
 
     const loadCurrentUser = useCallback(() => {
-        getCurrentUser()
-            .then(resp => {
-                setCurrentUser(resp.data);
-            })
-            .catch(err => console.error("Erro ao buscar usuário logado", err));
+        const user = localStorage.getItem('idLogado');
+        if (user) setCurrentUser(user);
     }, []);
 
     useEffect(() => {
@@ -69,7 +66,7 @@ const useUsers = () => {
         loadUsers, 
         currentUser, 
         erro, 
-        setErro
+        setErro,
     };
 
 };

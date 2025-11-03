@@ -15,11 +15,13 @@ import {ModalErro} from '../../components/ModalErro'
 
 export function TelaLotes() {
 
-  const [pesquisa, setPesquisa] = useState("");
+  //const [pesquisa, setPesquisa] = useState("");
   const [abrirModal, setAbrirModal] = useState(false);
   const [loteDeletar, setLoteDeletar] = useState(null);
   const [abrirModalFiltros, setAbrirModalFiltros] = useState(false);
-  const { destroy, lotesList, page, setPage, size, setSize, totalElements, erro, setErro } = useLote();
+  const [typingTimeout, setTypingTimeout] = useState(null);
+
+  const { destroy, lotesList, page, setPage, size, setSize, totalElements, erro, setErro, search } = useLote();
 
   const navegacao = useNavigate();
 
@@ -54,12 +56,23 @@ export function TelaLotes() {
     }
   };
 
+  const handleSearch = (evt) => {
+      const value = evt.target.value;
+
+      if (typingTimeout) clearTimeout(typingTimeout);
+
+      const timeout = setTimeout(() => {
+        search(value);
+      }, 500);
+
+      setTypingTimeout(timeout);
+  };
+
   return (
     <TelaLayoutBase titulo={'LOTES'} subtitulo={'/ENTRADAS'}>
       <Box display={'flex'} flexDirection={'column'} gap={'4vh'}>
 
-        <BarraPesquisa placeholder={'Pesquisar por Lotes...'} value={pesquisa}
-          onChange={(e) => setPesquisa(e.target.value)} />
+        <BarraPesquisa placeholder={'Pesquisar por Lotes...'} onChange={handleSearch} />
 
         <Box display={'flex'}flexDirection={'row'} gap={3}>
 

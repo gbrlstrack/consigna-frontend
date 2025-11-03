@@ -32,6 +32,8 @@ export function TelaLogin() {
     try{
       const response = await login(usuario, senha);
       const token = response.data.token;
+      const idLogado = response.data.id
+      localStorage.setItem('idLogado', idLogado)
       localStorage.setItem('token', token);
       navegacao('/consignatarios');
     } catch (error) {

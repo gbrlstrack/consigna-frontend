@@ -61,10 +61,10 @@ export function TelaVisualizarLote() {
     const NomeColunasNovoLote = [
         { key: 'acoes', label: 'AÇÕES', minWidth: 70 },
         { key: 'descricao', label: 'DESCRICAO', minWidth: 200 },
-        { key: 'valor', label: 'VALOR', minWidth: 60 },
+        { key: 'valorDeVenda', label: 'VALOR', minWidth: 60 },
         { key: 'quantidade', label: 'QTD', minWidth: 60 },
         { key: 'codigo', label: 'CODIGO', minWidth: 120 },
-        { key: 'repasse', label: 'VALOR REPASSE', minWidth: 60 },
+        { key: 'valorDeRepasse', label: 'VALOR REPASSE', minWidth: 60 },
     ];
 
     const voltar = () => {

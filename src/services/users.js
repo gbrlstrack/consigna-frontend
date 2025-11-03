@@ -24,8 +24,4 @@ function getUsers(page = 0, size = 20, sort = 'nome,asc') {
     })
 }
 
-function getCurrentUser() {
-    return api.get(`${endpoint}/?`) 
-}
-
-export { createUser, deleteUser, updateUser, getUsers, getCurrentUser }
+export { createUser, deleteUser, updateUser, getUsers }

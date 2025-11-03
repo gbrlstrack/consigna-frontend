@@ -10,19 +10,25 @@ const useLote = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [shouldReload, setShouldReload] = useState(false);
   const [erro, setErro] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
 
   const navegacao = useNavigate();
 
   useEffect(() => {
     setIsLoading(true);
-    listarLotes(page, size)
+    listarLotes(page, size, 'id,desc', searchTerm)
       .then((response) => {
         setLotesList(response.data.content);
         setTotalElements(response.data.totalElements);
       })
-      .catch(setErro('erro ao carregar lotes'))
+      .catch(() => setErro('erro ao carregar lotes'))
       .finally(() => setIsLoading(false));
-  }, [page, size, shouldReload]);
+  }, [page, size, shouldReload, searchTerm]);
+
+  const search = (valor) => {
+    setPage(0);
+    setSearchTerm(valor);
+  };
 
   const converterDecimal = (v) => v !== null && v !== undefined && v !== '' ? parseFloat(v.toString().replace(",", ".")) : null;
 
@@ -67,7 +73,8 @@ const useLote = () => {
     save,
     destroy,
     erro,
-    setErro
+    setErro,
+    search
   };
 };
 

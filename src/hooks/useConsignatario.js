@@ -20,7 +20,7 @@ export default function useConsignatarios() {
         setConsignatarios(resp.data.content);
         setTotalElementos(resp.data.totalElements);
       })
-      .catch(setErro("Erro ao carregar consignatários"))
+      .catch(() => setErro("Erro ao carregar consignatários"))
       .finally(() => setIsLoading(false));
 
   }, [pagina, tamanhoPagina, searchTerm]);

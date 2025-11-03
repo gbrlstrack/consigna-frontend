@@ -13,16 +13,20 @@ import { ModalErro } from "../../components/ModalErro";
 import { ErrorOutline } from "@mui/icons-material";
 
 export function TelaSaidas() {
+
+  const [tipoSelecionado, setTipoSelecionado] = useState(null);
+  //const [pesquisa, setPesquisa] = useState("");
+  const [abrirModal, setAbrirModal] = useState(false);
+  const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
+  const [typingTimeout, setTypingTimeout] = useState(null);
+  const [ordenacaoSelecionada, setOrdenacaoSelecionada] = useState({
+    id: 1,
+    por: "Descrição",
+  });
+
   const {
-    pecasList,
-    page,
-    setPage,
-    size,
-    setSize,
-    totalElements,
-    isLoading,
-    salvarSaida,
-    erro, setErro
+    pecasList, page, setPage, size, setSize, totalElements, isLoading,
+    salvarSaida, erro, setErro, search
   } = usePeca();
 
   const [tipos] = useState([
@@ -30,14 +34,17 @@ export function TelaSaidas() {
     { id: 2, nome: "Retorno" },
   ]);
 
-  const [tipoSelecionado, setTipoSelecionado] = useState(null);
-  const [pesquisa, setPesquisa] = useState("");
-  const [abrirModal, setAbrirModal] = useState(false);
-  const [pecasAdicionadas, setPecasAdicionadas] = useState([]);
-  const [ordenacaoSelecionada, setOrdenacaoSelecionada] = useState({
-    id: 1,
-    por: "Descrição",
-  });
+  const handleSearch = (evt) => {
+    const value = evt.target.value;
+
+    if (typingTimeout) clearTimeout(typingTimeout);
+
+    const timeout = setTimeout(() => {
+      search(value);
+    }, 500);
+
+    setTypingTimeout(timeout);
+  };
 
   const nomeColunasSaidas = [
     { key: "acoes", label: "AÇÕES", minWidth: 70 },
@@ -57,12 +64,11 @@ export function TelaSaidas() {
     { id: 4, por: "n° do lote" },
   ];
 
-  const valorTotal = useMemo(
-    () =>
-      pecasAdicionadas.reduce(
-        (total, p) => total + p.quantidade * p.valorDeVenda,
-        0
-      ),
+  const valorTotal = useMemo(() =>
+    pecasAdicionadas.reduce(
+      (total, p) => total + p.quantidade * p.valorDeVenda,
+      0
+    ),
     [pecasAdicionadas]
   );
 
@@ -70,32 +76,6 @@ export function TelaSaidas() {
     style: "currency",
     currency: "BRL",
   }).format(valorTotal);
-
-  /*
-  const pecasDisponiveisOrdenadas = useMemo(() => {
-    const filtradas = pecasList.filter((p) =>
-      nomeColunasSaidas.some((col) =>
-        String(p[col.key] ?? "")
-          .toLowerCase()
-          .includes(pesquisa.toLowerCase())
-      )
-    );
-
-    return filtradas.sort((a, b) => {
-      switch (ordenacaoSelecionada?.id) {
-        case 1:
-          return a.descricao.localeCompare(b.descricao);
-        case 2:
-          return a.valorDeVenda - b.valorDeVenda;
-        case 3:
-          return String(a.codigo).localeCompare(String(b.codigo));
-        case 4:
-          return (a.loteId || 0) - (b.loteId || 0);
-        default:
-          return 0;
-      }
-    });
-  }, [pecasList, pesquisa, ordenacaoSelecionada]); */
 
   const adicionarPeca = (peca) => {
     setPecasAdicionadas((prev) => {
@@ -141,10 +121,7 @@ export function TelaSaidas() {
 
         <Box display={"flex"} flexDirection={"row"} alignItems={"center"} gap={2}>
           <BarraPesquisa
-            placeholder={"Pesquisar por Peças..."}
-            value={pesquisa}
-            onChange={(e) => setPesquisa(e.target.value)}
-          />
+            placeholder={"Pesquisar por Peças..."} onChange={handleSearch}/>
 
           <Typography fontStyle={"italic"} display={"flex"} alignItems={"center"} marginInlineEnd={"-12px"}>
             Ordenar por:

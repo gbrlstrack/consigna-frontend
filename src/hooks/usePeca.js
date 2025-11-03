@@ -8,18 +8,24 @@ const usePeca = () => {
   const [totalElements, setTotalElements] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [shouldReload, setShouldReload] = useState(false);
-  const [erro, setErro] = useState(false);
+  const [erro, setErro] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     setIsLoading(true);
-    listarPecas(page, size)
+    listarPecas(page, size, 'descricao,asc', searchTerm)
       .then((resp) => {
         setPecasList(resp.data.content || []);
         setTotalElements(resp.data.totalElements || 0);
       })
-      .catch(setErro("Erro ao listar peças"))
+      .catch(() => setErro("Erro ao listar peças"))
       .finally(() => setIsLoading(false));
-  }, [page, size, shouldReload]);
+  }, [page, size, shouldReload, searchTerm]);
+
+  const search = (valor) => {
+    setPage(0);
+    setSearchTerm(valor);
+  };
 
   const converterDecimal = (v) =>
     v !== null && v !== undefined && v !== "" ? parseFloat(v.toString().replace(",", ".")) : null;
@@ -43,7 +49,7 @@ const usePeca = () => {
 
     return pecaSaida(data)
       .then(() => setShouldReload((prev) => !prev))
-      .catch((err) => console.error("Erro ao registrar saída", err))
+      .catch((e) => setErro("Erro ao registrar saida: ", e.message))
       .finally(() => setIsLoading(false));
   };
 
@@ -51,7 +57,7 @@ const usePeca = () => {
     setIsLoading(true);
     return editarPeca(id, normalizarPeca(dados))
       .then(() => setShouldReload((prev) => !prev))
-      .catch((err) => console.error("Erro ao editar peça", err))
+      .catch((e) => setErro("Erro ao editar peça: ", e.message))
       .finally(() => setIsLoading(false));
   };
 
@@ -67,6 +73,7 @@ const usePeca = () => {
     editar,
     erro,
     setErro,
+    search
   };
 };
 

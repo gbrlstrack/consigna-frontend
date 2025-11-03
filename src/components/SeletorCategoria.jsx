@@ -8,7 +8,7 @@ import { Autocomplete, Box, TextField, useTheme } from "@mui/material";
 import useCategoria from "../hooks/useCategoria";
 import { useEffect } from "react";
 
-export function ModalCadastroCategoria({ open, onClose }) {
+export function ModalCadastroCategoria({ open, onClose, onSaved }) {
 
   const [nomeCategoria, setNomeCategoria] = useState('');
   const { save } = useCategoria();
@@ -21,6 +21,7 @@ export function ModalCadastroCategoria({ open, onClose }) {
 
   await save(objeto); 
   setNomeCategoria('');
+  onSaved && onSaved();
   onClose();
 };
 
@@ -93,9 +94,7 @@ export function SeletorCategoria({ value, onChange }) {
         )}
       />
 
-
-
-      <ModalCadastroCategoria open={modalOpen} onClose={() => setModalOpen(false)} />
+      <ModalCadastroCategoria open={modalOpen} onClose={() => setModalOpen(false)} onSaved={carregar}/>
     </>
   );
 }

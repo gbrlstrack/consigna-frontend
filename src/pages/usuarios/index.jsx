@@ -15,7 +15,7 @@ import useUsers from "../../hooks/useUsers";
 export function TelaUsuarios() {
   const [abrirModalNovo, setAbrirModalNovo] = useState(false);
   const [abrirModalEditar, setAbrirModalEditar] = useState(false);
-  const [pesquisa, setPesquisa] = useState("");
+  //const [pesquisa, setPesquisa] = useState("");
   //const [usuarios, setUsuarios] = useState([]);
   const [usuarioEditar, setUsuarioEditar] = useState(null);
   //const [abrirModalDelete, setAbrirModalDelete] = useState(false);
@@ -60,8 +60,8 @@ export function TelaUsuarios() {
   return (
     <TelaLayoutBase titulo={'USUÁRIOS'} subtitulo={'/ALTERAR SENHA'}>
       <Box display={'flex'} flexDirection={'column'} gap={'4vh'}>
-        <BarraPesquisa placeholder={'Pesquisar por usuário...'} value={pesquisa}
-          onChange={(e) => setPesquisa(e.target.value)} />
+        {/* <BarraPesquisa placeholder={'Pesquisar por usuário...'} value={pesquisa}
+          onChange={(e) => setPesquisa(e.target.value)} /> */}
 
         <BotaoVariante variacaoBotao='botaoPadrao' startIcon={<AddCircleOutlineIcon />}
           sx={{ width: '120px' }} onClick={() => setAbrirModalNovo(true)}>
