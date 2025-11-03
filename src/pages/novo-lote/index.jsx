@@ -16,6 +16,7 @@ import LabelComInputVariante from '../../components/LabelComInputVariante';
 import { InputVariante } from '../../components/InputVariante';
 import { v4 } from 'uuid';
 import { LabelInputHelp } from '../../components/LabelInputHelp';
+import { gerarRlatorioUltimoLote } from '../../services/relatorios';
 
 export function TelaNovoLote() {
 
@@ -91,6 +92,7 @@ export function TelaNovoLote() {
         };
         
         save(loteData);
+        gerarRlatorioUltimoLote()
     };
 
     const limparPecas = () => {
