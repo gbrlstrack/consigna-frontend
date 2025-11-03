@@ -6,3 +6,11 @@ export async function login(usuario, senha) {
         senha: senha
     });
 }
+
+export async function validarToken(token) {
+    return api.post('/auth/validar-token', { token })
+}
+
+export async function forgotPassword(login) {
+    return api.post('/auth/solicitar-login', { login })
+}
