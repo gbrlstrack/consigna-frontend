@@ -9,6 +9,7 @@ import {
 import LabelComInputVariante from "./LabelComInputVariante";
 import { ModalErro } from "./ModalErro";
 import { SeletorCategoria } from "./SeletorCategoria";
+import { Help } from './Help';
 
 export default function CadastroPecasDrawer({ open, onClose, onSave }) {
   const [erros, setErros] = useState({});
@@ -130,8 +131,12 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
 
           <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', color: tema.palette.corTextoPrimario }}>
             CADASTRO DE PEÇAS</Typography>
-          <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>
-            Informações Gerais</Typography>
+          <Typography sx={{ display: "flex", alignItems: "center", gap: 1, fontWeight: "400", fontSize: isSmallScreen ? "24px" : "32px",
+                    color: tema.palette.corTextoPrimario }}>Informações Gerais
+                    <Help text="Principais informações da peça a ser cadastrada no lote."
+                          PopperProps={{ disablePortal: true }}
+                    />
+          </Typography>
 
           <Box sx={{display: 'flex', flexDirection: 'column', gap: 1}}>
             <Typography>* Campos obrigatórios</Typography>
@@ -158,8 +163,12 @@ export default function CadastroPecasDrawer({ open, onClose, onSave }) {
             </LabelComInputVariante>
           </Box>
 
-          <Typography sx={{ fontWeight: 400, fontSize: isSmallScreen ? '24px' : '32px', color: tema.palette.corTextoPrimario }}>
-            Informações de valor</Typography>
+          <Typography sx={{ display: "flex", alignItems: "center", gap: 1, fontWeight: "400", fontSize: isSmallScreen ? "24px" : "32px",
+                    color: tema.palette.corTextoPrimario }}> Informações de valor
+                    <Help text="Informações de valores relacionados à peça."
+                          PopperProps={{ disablePortal: true }}
+                    />
+          </Typography>
 
           <Box sx={{ display: "flex", gap: 2 }}>
 

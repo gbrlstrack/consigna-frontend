@@ -7,6 +7,7 @@ import { ptBR } from "date-fns/locale/pt-BR";
 import { Autocomplete } from "@mui/material";
 import { useState } from "react";
 import { useTheme } from "@mui/material/styles";
+import { Help } from './Help';
 
 export function ModalRelatoriosSaidas({ open, onClose, onApply }) {
   const [tipoSelecionado, setTipoSelecionado] = useState([]);
@@ -44,13 +45,18 @@ export function ModalRelatoriosSaidas({ open, onClose, onApply }) {
   };
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
-      <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        Filtros
-        <IconButton onClick={onClose}>
-          <CloseIcon />
-        </IconButton>
-      </DialogTitle>
+      <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth>
+        <DialogTitle sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <span>Filtros</span>
+             <Help text="Selecione os filtros desejados para a geração do relatório."
+             PopperProps={{ disablePortal: true }}  
+             />
+          </Box>
+          <IconButton onClick={onClose}>
+            <CloseIcon />
+          </IconButton>
+        </DialogTitle>
 
       <DialogContent>
         <Box display="flex" flexDirection="column" gap={3} mt={1}>

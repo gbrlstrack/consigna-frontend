@@ -11,12 +11,16 @@ import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { InputAdornment } from '@mui/material';
 import { IconButton as IconButtonMUI } from '@mui/material';
 import { useTheme } from '@mui/material';
+// import { useTheme } from '@mui/material';
+import { Help } from './Help';
+import { LabelInputHelp } from './LabelInputHelp';
 
 
 export default function ModalNovoUsuario({ open, onClose, onSave }) {
 
   const { save } = useUsers();
   const tema = useTheme();
+  // const tema = useTheme();
 
   const [form, setForm] = useState({
     nome: '',
@@ -104,28 +108,40 @@ export default function ModalNovoUsuario({ open, onClose, onSave }) {
       </DialogTitle>
 
       <DialogContent sx={{ display: "flex", flexDirection: "column", gap: 1.2, pt: 1 }}>
-        <LabelComInputVariante label="Nome">
-          <InputVariante
+        <LabelInputHelp 
+        label="Nome"
+        obrigatorio
+        helpText="Nome completo do usuário."
+        >
+        <InputVariante
             size="small"
             value={form.nome}
             onChange={e => handleChange('nome', e.target.value)}
             error={!!erros.nome}
             helperText={erros.nome}
-          />
-        </LabelComInputVariante>
+        />
+        </LabelInputHelp>
 
-        <LabelComInputVariante label="Login">
-          <InputVariante
+        <LabelInputHelp 
+        label="Login"
+        helpText="Insira um nome de usuário que será usado para o login. Mínimo: 5 caracteres."
+        >
+        <InputVariante
             size="small"
             value={form.login}
             onChange={e => handleChange('login', e.target.value)}
             error={!!erros.login}
             helperText={erros.login}
-          />
-        </LabelComInputVariante>
+        />
+        </LabelInputHelp>
 
-        <LabelComInputVariante label="Senha">
-          <InputVariante
+
+        <LabelInputHelp 
+        label="Senha" 
+        obrigatorio
+        helpText="Insira uma senha para o login. Mínimo: 6 caracteres"
+        >
+        <InputVariante
             size="small"
             type={mostrarSenha ? "text" : "password"}
             value={form.senha}
@@ -133,26 +149,32 @@ export default function ModalNovoUsuario({ open, onClose, onSave }) {
             error={!!erros.senha}
             helperText={erros.senha}
             InputProps={{
-              endAdornment: (
-                <InputAdornment position="end" >
-                  <IconButton onClick={alternarVisibilidadeSenha} sx={{ color: tema.palette.corTextoPrimario }}>
+            endAdornment: (
+                <InputAdornment position="end">
+                <IconButton onClick={alternarVisibilidadeSenha}>
                     {mostrarSenha ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
+                </IconButton>
                 </InputAdornment>
-              )
+            )
             }}
-          />
-        </LabelComInputVariante>
+        />
+        </LabelInputHelp>
 
-        <LabelComInputVariante label="Email">
-          <InputVariante
+        <LabelInputHelp 
+        label="Email" 
+        obrigatorio
+        helpText="Insira o e-mail do usuário."
+        >
+        <InputVariante
             size="small"
+            type="email"
             value={form.email}
             onChange={e => handleChange('email', e.target.value)}
             error={!!erros.email}
             helperText={erros.email}
-          />
-        </LabelComInputVariante>
+        />
+        </LabelInputHelp>
+
       </DialogContent>
 
       <DialogActions sx={{ justifyContent: "flex-end", px: 3, pb: 2 }}>

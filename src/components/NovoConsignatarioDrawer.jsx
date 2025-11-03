@@ -7,6 +7,7 @@ import { aplicarMascaraCNPJ, aplicarMascaraTelefone, aplicarMascaraCPF, removerM
 import { ModalErro } from "./ModalErro";
 import LabelComInputVariante from "./LabelComInputVariante";
 import ToggleSeletor from "./ToogleSeletor";
+import { Help } from './Help';
 
 export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
 
@@ -88,10 +89,24 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
             NOVO CONSIGNATÁRIO
           </Typography>
 
-          <LabelComInputVariante label='Nome Completo' obrigatorio>
-            <InputVariante value={form.nome} onChange={(e) => handleChange('nome', e.target.value)} size="small"
-              error={!!erros.nome} helperText={erros.nome} />
-          </LabelComInputVariante>
+          <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', 
+          color: tema.palette.corTextoPrimario }}>NOVO CONSIGNATÁRIO</Typography>
+
+          <Typography sx={{ display: "flex", alignItems: "center", gap: 1, fontWeight: "400", fontSize: isSmallScreen ? "24px" : "32px",
+          color: tema.palette.corTextoPrimario }}>Dados principais
+          <Help text="Preencha as informações do consignatário nos campos a seguir."
+                PopperProps={{ disablePortal: true }}
+          />
+          </Typography>
+
+          <Box sx={{display: 'flex', flexDirection: 'column', gap: 1}}>
+            <Typography>* Campos obrigatórios</Typography>
+
+            <LabelComInputVariante label='Nome Completo' obrigatorio={true}>
+              <InputVariante value={form.nome} onChange={(e) => handleChange('nome', e.target.value)} size="small"
+              error={!!erros.nome} helperText={erros.nome}/>
+            </LabelComInputVariante>
+          </Box>
 
           <LabelComInputVariante label='Pessoa física ou jurídica?' obrigatorio>
             <ToggleSeletor
