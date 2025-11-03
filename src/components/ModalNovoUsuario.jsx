@@ -9,8 +9,8 @@ import { ModalErro } from "./ModalErro";
 import useUsers from "../hooks/useUsers";
 import { Visibility, VisibilityOff } from '@mui/icons-material';
 import { InputAdornment } from '@mui/material';
-import { IconButton as IconButtonMUI } from '@mui/material';
-import { useTheme } from '@mui/material';
+//import { IconButton as IconButtonMUI } from '@mui/material';
+//import { useTheme } from '@mui/material';
 // import { useTheme } from '@mui/material';
 import { Help } from './Help';
 import { LabelInputHelp } from './LabelInputHelp';
@@ -19,7 +19,6 @@ import { LabelInputHelp } from './LabelInputHelp';
 export default function ModalNovoUsuario({ open, onClose, onSave }) {
 
   const { save } = useUsers();
-  const tema = useTheme();
   // const tema = useTheme();
 
   const [form, setForm] = useState({

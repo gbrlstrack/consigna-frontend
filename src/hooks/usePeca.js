@@ -39,11 +39,11 @@ const usePeca = () => {
 
   const salvarSaida = (pecasAdicionadas, tipoSelecionado) => {
     setIsLoading(true);
-    const status = tipoSelecionado?.nome === "Retorno" ? "DEVOLVIDO_DONO" : "VENDIDO";
+    const tipoSaida = tipoSelecionado?.nome === "Retorno" ? "RETORNO" : "VENDIDO";
 
     const data = pecasAdicionadas.map((peca) => ({
       id: peca.id,
-      status,
+      tipo: tipoSaida,
       quantidade: peca.quantidade,
     }));
 

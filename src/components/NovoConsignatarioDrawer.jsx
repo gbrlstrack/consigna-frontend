@@ -89,9 +89,6 @@ export default function NovoConsignatarioDrawer({ open, onClose, onSave }) {
             NOVO CONSIGNATÁRIO
           </Typography>
 
-          <Typography sx={{ fontWeight: "bold", fontSize: isSmallScreen ? '32px' : '40px', 
-          color: tema.palette.corTextoPrimario }}>NOVO CONSIGNATÁRIO</Typography>
-
           <Typography sx={{ display: "flex", alignItems: "center", gap: 1, fontWeight: "400", fontSize: isSmallScreen ? "24px" : "32px",
           color: tema.palette.corTextoPrimario }}>Dados principais
           <Help text="Preencha as informações do consignatário nos campos a seguir."

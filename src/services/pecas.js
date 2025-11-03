@@ -1,5 +1,5 @@
 import api from '../services/api';
-const endpoint = "/pecas";
+const endpoint = "/peca";
 
 export async function listarPecas(page = 0, size = 10, sort , descricao) {
   return api.get(endpoint, {

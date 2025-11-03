@@ -32,7 +32,6 @@ export function TelaLotes() {
     { key: 'status', label: 'STATUS', minWidth: 80 },
     { key: 'dataEntrada', label: 'DATA DE ENTRADA', minWidth: 60 },
     { key: 'dataFechamento', label: 'DATA DE FECHAMENTO', minWidth: 60 },
-    { key: 'valorTotal', label:'VALOR TOTAL', minWidth:60}
   ];
 
   const opcoesOrdenacao = [

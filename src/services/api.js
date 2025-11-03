@@ -24,7 +24,8 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (error.response && error.response.status === 401 /*|| error.response.status === 403*/ ) {
+      alert("Sua sessão expirou, faça login novamente.");
       logout(); 
     }
     return Promise.reject(error);
