@@ -2,7 +2,7 @@ import { Grid, Box, Typography, Paper, Link } from '@mui/material';
 import logo from '../../assets/logoConsigna.svg';
 import { BotaoVariante } from '../../components/BotaoVariante';
 import { InputVariante } from '../../components/InputVariante';
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import { useState } from 'react';
 import { login } from '../../services/login';
 import { ModalErro } from '../../components/ModalErro';
@@ -42,6 +42,17 @@ export function TelaLogin() {
       setModalErroAberto(true);
     }
   };
+
+  const esqueciSenha = async () => {
+
+    if(!usuario){
+      setErro("Digite um usuario");
+      setModalErroAberto(true);
+      return
+    }
+
+    navegacao('/esqueci-senha');
+  }
 
   return (
 
@@ -90,7 +101,8 @@ export function TelaLogin() {
             }}
           />
 
-          <Link href="#" underline="hover" sx={{ fontSize: '0.8rem', display: 'block', mb: 4 }}>
+          <Link href="#" underline="hover" sx={{ fontSize: '0.8rem', display: 'block', mb: 4 }}
+          onClick={esqueciSenha}>
             Esqueci minha senha
           </Link>
 

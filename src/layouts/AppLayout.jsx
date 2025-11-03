@@ -3,7 +3,7 @@ import { MenuLateral } from "../components/MenuLateral";
 
 export function AppLayout({ children }) {
     const location = useLocation();
-    const esconderMenu = location.pathname === "/login";
+    const esconderMenu = location.pathname === "/login" || location.pathname === "/esqueci-senha";
 
     return (
         <>
