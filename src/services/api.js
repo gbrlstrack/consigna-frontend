@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: "greasy-baboon-consigna-f4f369a9.koyeb.app/",
   timeout: 5000,
   headers: { "Content-Type": "application/json" }
 });
